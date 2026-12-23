@@ -294,3 +294,18 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 /* keyboard focus must not look like the Easy guide's yellow pulse */
 .dock :focus-visible { outline-color: var(--linen); }
 @media (min-width: 900px) { .guide.brief p { justify-content: center; gap: 24px; } }
+
+/* who is in the bed */
+.cast { border: 0; margin: 14px 0; padding: 0; }
+.cast legend { font: 800 1.05rem var(--display); padding: 0; margin-bottom: 8px; }
+.faces { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.face { display: grid; justify-items: center; gap: 4px; padding: 4px 2px 6px; min-height: 44px; border: 2px solid transparent; border-radius: 10px; background: none; color: var(--ink); font: 700 .85rem var(--text); cursor: pointer; }
+.face img { width: 100%; max-width: 76px; height: auto; aspect-ratio: 1; border-radius: 50%; background: var(--curtain); object-fit: cover; }
+.face[aria-pressed='true'] { border-color: var(--ink); background: #fff; }
+.face:focus-visible { outline-color: #9A6B00; }
+.cast .blurb { margin: 6px 0 0; font-size: .9rem; min-height: 1.4em; }
+.flirty { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: .95rem; cursor: pointer; }
+.flirty input { width: 22px; height: 22px; accent-color: var(--ink); }
+.slip.prof { display: flex; align-items: center; gap: 8px; background: #FFF6DC; border-left: 5px solid var(--rub); }
+.slip.prof img, .prof-note img { border-radius: 50%; background: var(--curtain); flex: none; }
+.prof-note { display: flex; align-items: center; gap: 10px; margin: 12px 0; padding: 10px 12px; background: #FFF6DC; border-radius: 10px; }

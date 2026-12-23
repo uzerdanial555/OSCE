@@ -3,8 +3,11 @@ import { PHRASES, STATIONS } from '../content';
 import { createEngine, resolveNote, resolveSound, START_POSE, type Engine } from '../engine';
 import { getBest, getStreak, pickDrill, saveReport, type Drill } from '../engine/storage';
 import type {
-  Action, Pose, ActResult, AudioAPI, Mode, PatientCase, Phrase, PressInfo, Report, SceneAPI, Station, Target, Tool, View,
+  Action, Pose, ActResult, AudioAPI, Mode, PatientCase, Phrase, PressInfo, Report, SceneAPI, CharacterId, Station, Target, Tool, View,
 } from '../types';
+import { CAST, cast, reply, setCast, voice } from './cast';
+import { flirt, resetFlirt } from './flirt';
+import { prof, PROF_NAME, resetProfs, type Moment } from './profs';
 import { FAKE, loadDeps } from './deps';
 import { h, icon } from './dom';
 import { partName, VIEWS } from './names';
@@ -24,14 +27,15 @@ const LEVELS: [Level, string, string][] = [
 const SYSTEM: Record<Station['id'], string> = { cvs: 'Cardio', resp: 'Resp', abdo: 'Abdo' };
 const CRUMB = 'three-hearts-ui';
 
-interface Prefs { level: Level; muted: boolean; coached: boolean }
-const prefs: Prefs = { level: 'practice', muted: false, coached: false };
+interface Prefs { level: Level; muted: boolean; coached: boolean; who: CharacterId; flirty: boolean }
+const prefs: Prefs = { level: 'practice', muted: false, coached: false, who: 'regular', flirty: true };
 try { Object.assign(prefs, JSON.parse(localStorage.getItem(CRUMB) ?? '{}')); } catch { /* optional */ }
+setCast(prefs.who);
 const keep = () => { try { localStorage.setItem(CRUMB, JSON.stringify(prefs)); } catch { /* optional */ } };
 
 interface Run {
   station: Station; patient: PatientCase; mode: Mode; drill?: Drill;
-  engine: Engine | null; round?: OfferRound; said: Set<string>; dx: string; lost: string[];
+  engine: Engine | null; round?: OfferRound; said: Set<string>; dx: string; lost: string[]; maxed?: boolean; fumbles: number;
 }
 
 export async function startApp(root: HTMLElement): Promise<void> {
@@ -85,7 +89,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
   addEventListener('pointerdown', (e) => { pointer = { x: e.clientX, y: e.clientY }; }, { capture: true, passive: true });
 
   const quiet = () => run?.mode === 'exam';
-  const say = (text: string) => { live.textContent = ''; live.textContent = text; };
+  const say = (text: string) => { live.textContent = ''; live.textContent = voice(text); };
 
   // ---------- panels ----------
   function screen(kind: string, label: string, ...kids: Node[]): HTMLElement {
@@ -181,9 +185,9 @@ export async function startApp(root: HTMLElement): Promise<void> {
   }
 
   // ---------- examiner's card ----------
-  function card(station: Station, drill?: Drill) {
+  function card(station: Station, drill?: Drill, same?: PatientCase) {
     const pool = station.cases.filter((c) => c.id !== lastPatient);
-    const patient = pool[Math.floor(Math.random() * pool.length)] ?? station.cases[0];
+    const patient = same ?? pool[Math.floor(Math.random() * pool.length)] ?? station.cases[0];
     lastPatient = patient.id;
     const mode = (): Mode => (drill ? 'drill' : prefs.level);
     root.dataset.phase = 'card';
@@ -195,6 +199,20 @@ export async function startApp(root: HTMLElement): Promise<void> {
       h('div', { class: 'index-card' },
         h('h2', {}, `${station.title}${drill ? ' drill' : ''}`),
         h('p', { class: 'stem' }, patient.stem),
+        h('fieldset', { class: 'cast' },
+          h('legend', {}, 'Who is in the bed?'),
+          h('div', { class: 'faces' }, ...CAST.map((c) => h('button', {
+            type: 'button', class: 'face', 'data-who': c.id, 'aria-pressed': String(c.id === prefs.who),
+            onclick: () => {
+              prefs.who = c.id; keep(); setCast(c.id); audio.sfx('select');
+              card(station, drill, patient);
+              layer.querySelector<HTMLElement>(`[data-who=${c.id}]`)?.focus({ preventScroll: true });
+            },
+          }, h('img', { src: `/patients/${c.id}.png`, alt: '', width: '72', height: '72' }), h('span', {}, c.name)))),
+          h('p', { class: 'blurb' }, cast().blurb),
+          h('label', { class: 'flirty' },
+            h('input', { type: 'checkbox', checked: prefs.flirty, onchange: (e: Event) => { prefs.flirty = (e.target as HTMLInputElement).checked; keep(); } }),
+            h('span', {}, 'Patient flirts back'))),
         h('p', { class: 'rules' }, rules),
         h('div', { class: 'row' },
           h('button', { type: 'button', class: 'btn', onclick: () => (drill ? home() : level(station)) }, 'Back'),
@@ -221,7 +239,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
       const [ic, name, body] = tips[i];
       art.replaceChildren(icon(ic, 'ico big'));
       title.textContent = name;
-      text.textContent = body;
+      text.textContent = voice(body);
       [...pips.children].forEach((p, n) => p.classList.toggle('on', n <= i));
       forward.textContent = i < tips.length - 1 ? 'Next' : 'Start';
       clearTimeout(timer);
@@ -235,16 +253,17 @@ export async function startApp(root: HTMLElement): Promise<void> {
   // ---------- the bedside ----------
   function begin(station: Station, patient: PatientCase, mode: Mode, drill?: Drill) {
     root.dataset.phase = 'bedside';
-    scene.load(patient);
+    scene.load(patient, prefs.who);
     scene.setPose(drill?.pose ?? START_POSE[station.id]);
     if (drill?.exposed) scene.setExposed(true);
     if (drill?.view) scene.setView(drill.view);
     run = {
-      station, patient, mode, drill, said: new Set(), dx: '', lost: [],
+      station, patient, mode, drill, said: new Set(), dx: '', lost: [], fumbles: 0,
       engine: createEngine({ station, patient, mode, now: () => performance.now(), ...(drill ? { startAt: drill.startAt } : {}) }),
     };
     lastActed = performance.now();
     slips.replaceChildren();
+    resetFlirt(); resetProfs();
     buildHud();
     buildDock();
     guideKey = ''; wanted = null;
@@ -324,6 +343,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
     if (performance.now() - lastActed > 25_000 && !root.classList.contains('has-panel')) {
       lastActed = performance.now();
       scene.react(scene.ctx.exposed ? 'shiver' : 'sigh');
+      chat('idle', 1200);
     }
   }
 
@@ -495,6 +515,32 @@ export async function startApp(root: HTMLElement): Promise<void> {
     setTimeout(() => el.remove(), ms);
     say(text);
   }
+  /** One of the professors at the back says something kind. */
+  function pep(m: Moment, delay = 500) {
+    if (quiet()) return;
+    const who = run, p = prof(m, performance.now());
+    if (!p) return;
+    setTimeout(() => {
+      if (run !== who || !run?.engine) return;
+      scene.cheer(m === 'max' || m === 'revive' ? 3 : m === 'roll' || m === 'half' ? 2 : 1, p.who);
+      const el = h('p', { class: 'slip prof' }, h('img', { src: `/patients/prof-${p.who}.png`, alt: '', width: '34', height: '34' }), h('span', {}, h('b', {}, `${PROF_NAME[p.who]}: `), p.line));
+      for (const old of slips.querySelectorAll('.prof')) old.remove();
+      slips.append(el);
+      while (slips.children.length > 2) slips.firstElementChild!.remove();
+      setTimeout(() => el.remove(), 4200);
+      say(`${PROF_NAME[p.who]}: ${p.line}`);
+    }, delay);
+  }
+  /** The patient tries their luck. Waits a beat so it never covers a clinical sign for long. */
+  function chat(key: string, delay = 900) {
+    const who = run, line = prefs.flirty && who ? flirt(prefs.who, key, performance.now()) : null;
+    if (!line) return;
+    setTimeout(() => {
+      if (run !== who || !run?.engine || run.engine.state.dead || press) return;
+      scene.react('talk');
+      slip('bubble', line, Math.max(3800, line.length * 75));
+    }, delay);
+  }
   function pop(kind: string, text: string) {
     const el = fx.appendChild(h('div', { class: `pop ${kind}` }, text));
     const inStage = stage.getBoundingClientRect();
@@ -531,12 +577,14 @@ export async function startApp(root: HTMLElement): Promise<void> {
     if (!quiet()) feedback(r, a, after.done.length - before.done.length);
     updateHud();
     refreshGuide();
+    if ((r.kind === 'step' || r.kind === 'outOfFlow') && r.stepId && a.kind !== 'speech') chat(r.stepId);
 
     if (after.dead) { if (run.mode !== 'exam') flatline(); else stopped(); }
     else if (run.drill && run.drill.weak.every((id) => after.done.includes(id))) conclude();
     return r;
   }
 
+  const isDead = () => !!run?.engine?.state.dead;
   function feedback(r: ActResult, a: Action, completed: number) {
     switch (r.kind) {
       case 'step': {
@@ -546,6 +594,10 @@ export async function startApp(root: HTMLElement): Promise<void> {
         pop(used >= 4 ? 'good hot' : 'good', `+${r.points}${completed > 1 ? ' double' : used >= 4 ? ' on a roll' : ''}`);
         combo.classList.remove('bump'); void combo.offsetWidth; combo.classList.add('bump');
         say(`Plus ${r.points}`);
+        if (used >= 5 && !run!.maxed) { run!.maxed = true; pep('max'); }
+        else if (run!.engine!.state.done.length === Math.floor(run!.station.steps.length / 2)) pep('half');
+        else if (used === 3) pep('roll');
+        run!.fumbles = 0;
         break;
       }
       case 'outOfFlow':
@@ -558,6 +610,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
       case 'notYet':
         audio.setFlow(1);
         if (r.message) slip('nope', r.message, 2600);
+        if (++run!.fumbles === 3) pep('stumble', 1500);
         break;
       case 'unsafe':
         audio.sfx(run!.mode === 'practice' ? 'bad' : 'heartLost');
@@ -565,6 +618,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
         scene.react(r.unsafe === 'pressedTender' ? 'wince' : 'shock');
         if (run!.mode !== 'practice') breakHeart();
         slip('unsafe', r.message ?? 'That was unsafe.', 5000);
+        if (!isDead()) pep('heart', 2600);
         break;
       case 'stray':
         audio.setFlow(1);
@@ -586,7 +640,8 @@ export async function startApp(root: HTMLElement): Promise<void> {
     if (p.effect) scene.applyEffect(p.effect);
     refreshGuide();
     scene.react('talk');
-    slip('bubble', p.reply, 3800);
+    slip('bubble', reply(p), 3800);
+    if (p.id === 'introduce') chat('greet', 4000); else if (p.id === 'thank' || p.id === 'comfortable') chat('bye', 4000);
   }
 
   function hint() {
@@ -662,7 +717,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
                 if (!current.engine!.resuscitate()) return;
                 audio.sfx('defib');
                 closePanel();
-                void scene.revive();
+                void scene.revive().then(() => { pep('revive', 200); chat('revive', 3500); });
                 audio.startMonitor(current.patient.heartRate, current.patient.irregular);
                 updateHud();
               },

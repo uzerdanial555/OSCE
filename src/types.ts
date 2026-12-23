@@ -157,6 +157,13 @@ export interface Guide {
 }
 /** engine.guide(): Guide | null */
 
+/** ---------- characters ---------- */
+
+/** Who plays the patient. 'regular' = the look that comes with the case. */
+export type CharacterId = 'regular' | 'vivian' | 'marcus' | 'mochi';
+
+export type ProfId = 'checks' | 'stripes' | 'redtie';
+
 /** ---------- scene ---------- */
 
 export interface PressInfo { tool: Exclude<Tool, 'move'>; target: Target; ctx: Context; screen: { x: number; y: number } }
@@ -173,7 +180,7 @@ export interface SceneEvents {
 export interface SceneAPI {
   readonly ctx: Context;
   on<K extends keyof SceneEvents>(k: K, fn: SceneEvents[K]): () => void;
-  load(c: PatientCase): void;                   // resets patient, gown on, supine, view 'side'
+  load(c: PatientCase, who?: CharacterId): void;                   // resets patient, gown on, supine, view 'side'
   setTool(t: Tool): void;
   setView(v: View): void;
   setPose(p: Pose): void;                       // used by drills to start mid-routine
@@ -184,6 +191,8 @@ export interface SceneAPI {
   setEnabled(b: boolean): void;                 // ignore input while a panel is open
   die(): Promise<void>;                         // cartoon: monitor flatlines, a little soul floats up
   revive(): Promise<void>;                      // defib jolt
+  cheer(level: 1 | 2 | 3, who?: ProfId): void;  // the professors at the back: nod, clap, jump
+  profPos(who: ProfId): { x: number; y: number; visible: boolean };
   screenPos(t: Target): { x: number; y: number; visible: boolean }; // client px; used by tests and FX
   start(): void; stop(): void; dispose(): void;
 }

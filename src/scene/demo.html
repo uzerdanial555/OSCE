@@ -8,7 +8,7 @@ import { STATIONS } from '../content/index.ts';
 import { TARGETS } from '../types.ts';
 const q = new URLSearchParams(location.search); if (q.has('bare')) document.body.className = 'bare';
 const cases = STATIONS.flatMap((s) => s.cases), scene = createScene(document.getElementById('c')), log = [];
-const t0 = performance.now(); scene.load(cases.find((c) => c.id === q.get('case')) ?? cases[0]); console.log('load ms', Math.round(performance.now() - t0));
+const t0 = performance.now(); scene.load(cases.find((c) => c.id === q.get('case')) ?? cases[0], q.get('who') ?? 'regular'); console.log('load ms', Math.round(performance.now() - t0));
 Object.assign(window, { scene, cases, TARGETS, bestView, log });
 scene.on('action', (a) => { log.push(a); document.getElementById('log').textContent = [a.kind, a.tool, a.target ?? a.pose, a.gesture, a.to, a.dir].filter(Boolean).join(' '); });
 if (!q.has('hold')) scene.start();
@@ -18,5 +18,6 @@ for (const v of ['side', 'foot', 'footLow', 'kneel', 'head', 'hands', 'chest', '
 for (const p of ['supine', 'semi', 'sitForward', 'leftLateral', 'rightLateral']) add(p, () => scene.setPose(p));
 add('gown', () => scene.setExposed(!scene.ctx.exposed)); add('armsOut', () => scene.applyEffect('armsOut')); add('die', () => scene.die().then(() => scene.revive()));
 for (const r of ['wince', 'relief', 'giggle', 'sigh', 'shiver', 'happy', 'shock', 'talk']) add(r, () => scene.react(r));
+for (const w of ['regular', 'vivian', 'marcus', 'mochi']) add(w, () => scene.load(cases[0], w));
 window.ready = true;
 </script></body></html>

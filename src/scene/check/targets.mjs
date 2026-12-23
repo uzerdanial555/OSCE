@@ -1,4 +1,4 @@
-// Proves every Target can really be pressed. Usage: node src/scene/check/targets.mjs [case ...]; writes docs/SCENE.md with --write.
+// Proves every Target can really be pressed. Usage: node src/scene/check/targets.mjs [case[:character] ...], e.g. abdo-cld:mochi; writes docs/SCENE.md with --write.
 import { chromium } from 'playwright-core';
 import { createServer } from 'vite';
 import { writeFileSync } from 'node:fs';
@@ -23,9 +23,9 @@ const combos = [
 const links = [['hands', 'semi', 'wristR', 'wristL'], ['hands', 'supine', 'wristL', 'wristR'], ['abdomen', 'supine', 'flankR', 'lumbarR'], ['abdomen', 'supine', 'flankL', 'lumbarL'], ['abdomen', 'supine', 'rif', 'rhc'], ['abdomen', 'supine', 'rif', 'lhc'], ['chest', 'semi', 'antLowerR', 'antLowerL'], ['back', 'sitForward', 'postMidR', 'postMidL'], ['back', 'sitForward', 'postBaseR', 'postBaseL'], ['abdomen', 'supine', 'umbilical', 'flankL', 'percuss']];
 const views = ['side', 'foot', 'footLow', 'kneel', 'head', 'hands', 'chest', 'abdomen', 'back', 'legs'], poses = ['supine', 'semi', 'sitForward', 'leftLateral', 'rightLateral'];
 let bad = 0; const reach = {}; const fail = (m) => { bad++; console.log('FAIL', m); };
-for (const kase of cases) for (const [name, width, height] of [['390x844', 390, 844], ['1440x900', 1440, 900]]) {
-  const page = await browser.newPage({ viewport: { width, height } }); page.on('pageerror', (e) => fail('page error ' + e.message));
-  await page.goto(`${base}?bare&hold&case=${kase}`); await page.waitForFunction('window.ready', null, { timeout: 60000 });
+for (const entry of cases) for (const [name, width, height] of [['390x844', 390, 844], ['1440x900', 1440, 900]]) {
+  const [kase, who = 'regular'] = entry.split(':'); const page = await browser.newPage({ viewport: { width, height } }); page.on('pageerror', (e) => fail('page error ' + e.message));
+  await page.goto(`${base}?bare&hold&case=${kase}&who=${who}`); await page.waitForFunction('window.ready', null, { timeout: 60000 });
   const set = (view, pose, exposed, tool, fx) => page.evaluate(([v, p, x, t, e]) => { scene.settle(scene.ctx.armsOut ? 21 : 0); scene.setPose(p); scene.setExposed(x); scene.setView(v); scene.setTool(t); if (e) scene.applyEffect(e); scene.settle(2.5); log.length = 0; }, [view, pose, exposed, tool, fx]);
   const pos = (t) => page.evaluate((x) => scene.screenPos(x), t), last = () => page.evaluate(() => log[log.length - 1] ?? null);
   const press = async (t, tool, tag) => {
@@ -40,7 +40,7 @@ for (const kase of cases) for (const [name, width, height] of [['390x844', 390, 
     return true;
   };
   for (const [view, pose, targets, fx, forced] of combos) for (const t of targets) {
-    const tool = forced ?? (REGION.has(t) || ['face', 'neck'].includes(t) ? 'look' : 'hand'), tag = `${kase} ${name} ${view}/${pose}/${tool}`;
+    const tool = forced ?? (REGION.has(t) || ['face', 'neck'].includes(t) ? 'look' : 'hand'), tag = `${entry} ${name} ${view}/${pose}/${tool}`;
     await set(view, pose, t !== 'gown', tool, fx); if (await press(t, tool, tag)) ((reach[t] ??= {})[name] ??= new Set()).add(view);
   }
   for (const [view, pose, a, b, tool = 'hand'] of links) {
@@ -58,12 +58,12 @@ for (const kase of cases) for (const [name, width, height] of [['390x844', 390, 
   // Real touch input goes the same way as the mouse.
   { await set('chest', 'semi', true, 'bell'); const p = await pos('mitral'), c = await page.context().newCDPSession(page); await c.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: p.x, y: p.y }] }); await page.waitForTimeout(400); await c.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); const r = await last(); if (r?.target !== 'mitral' || r.gesture !== 'hold') fail(`${name} touch: ${JSON.stringify(r)}`); }
   // Hit areas: how many pixels wide is each small target in its best view?
-  if (kase === cases[0] && width === 390) {
+  if (entry === cases[0] && width === 390) {
     const small = await page.evaluate(() => { const out = []; for (const t of TARGETS) { if (['handrub', 'gown'].includes(t)) continue; out.push(t); } return out; });
     const sizes = {}; for (const t of small) { const pose = t.startsWith('post') || t === 'back' || t === 'sacrum' ? 'sitForward' : nine.concat('flankR', 'flankL', 'renalR', 'renalL', 'abdomen').includes(t) ? 'supine' : 'semi', tool = REGION.has(t) ? 'look' : 'hand'; const view = await page.evaluate(([a, b]) => bestView(a, b), [t, pose]); await set(view, pose, true, tool); sizes[t] = await page.evaluate(([x, k]) => { const s = scene.screenPos(x); let n = 0; for (let i = -60; i <= 60; i += 4) for (let j = -60; j <= 60; j += 4) if (scene.probe(s.x + i, s.y + j, k) === x) n++; return Math.round(Math.sqrt(n * 16)); }, [t, tool]); if (sizes[t] < 44) console.log(`note: ${t} is about ${sizes[t]} px across at 390 wide (${view})`); }
   }
   // Coverage table: every view and pose where a target is on show.
-  if (kase === cases[0]) for (const pose of poses) for (const view of views) { await set(view, pose, true, 'hand'); const seen = await page.evaluate((h) => TARGETS.filter((t) => { const s = scene.screenPos(t); return s.visible && s.y > h * 0.1 && s.y < h * 0.77; }), height); for (const t of seen) { const k = `${pose}`; (((reach[t] ??= {}).all ??= {})[k] ??= new Map()).set(view, (((reach[t].all[k].get(view)) ?? 0) + 1)); } }
+  if (entry === cases[0]) for (const pose of poses) for (const view of views) { await set(view, pose, true, 'hand'); const seen = await page.evaluate((h) => TARGETS.filter((t) => { const s = scene.screenPos(t); return s.visible && s.y > h * 0.1 && s.y < h * 0.77; }), height); for (const t of seen) { const k = `${pose}`; (((reach[t] ??= {}).all ??= {})[k] ??= new Map()).set(view, (((reach[t].all[k].get(view)) ?? 0) + 1)); } }
   await page.close();
 }
 const all = await (async () => { const p = await browser.newPage(); await p.goto(base + '?hold'); await p.waitForFunction('window.ready'); return p.evaluate(() => TARGETS.map((t) => [t, bestView(t, 'semi')])); })();

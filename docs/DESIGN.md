@@ -45,3 +45,12 @@ Best grades are kept per station and per difficulty.
    - It should feel fast and tactile: cards tilt with the drag, stamp OFFER / SKIP, examiner nods or raises an eyebrow.
 3. Order at the end: Finish -> swipe round -> findings and diagnosis -> debrief.
 4. While examining, the guide, section count and Finish prompt ignore offers.
+
+## Characters (added on request)
+The student picks who plays the patient. The case (history, signs, diagnosis) is unchanged; the character is a simulated patient acting it.
+- regular: the case's own look, a notch cuter.
+- vivian: 44, glamorous and self-assured. Styled long wavy hair, defined brows, lashes, lipstick, small earrings, elegant womanly figure. Under the gown she wears a plain full-coverage sports top and shorts, which always stay on.
+- marcus: 32, handsome, strong jaw, good hair, light stubble, broad shoulders, clearly defined chest and abs, shorts.
+- mochi: an original fluffy cat person: big ears that twitch, tail, whiskers, muzzle, cream-and-ginger fur, pink toe beans, shorts. Purrs instead of giggling.
+Tone: attractive or adorable, never sexualised. No suggestive poses, expressions, camera angles or reactions; being examined gets the same reactions as everyone else. All are adults.
+Signs (icterus, clubbing, red palms, distension and so on) must still read on every character.
