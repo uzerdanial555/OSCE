@@ -45,3 +45,26 @@ Best grades are kept per station and per difficulty.
    - It should feel fast and tactile: cards tilt with the drag, stamp OFFER / SKIP, examiner nods or raises an eyebrow.
 3. Order at the end: Finish -> swipe round -> findings and diagnosis -> debrief.
 4. While examining, the guide, section count and Finish prompt ignore offers.
+
+## Characters (added on request)
+The student picks who plays the patient. The case (history, signs, diagnosis) is unchanged; the character is a simulated patient acting it.
+- regular: the case's own look, a notch cuter.
+- vivian: 44, glamorous and self-assured. Styled long wavy hair, defined brows, lashes, lipstick, small earrings, elegant womanly figure. Under the gown she wears a plain full-coverage sports top and shorts, which always stay on.
+- marcus: 32, handsome, strong jaw, good hair, light stubble, broad shoulders, clearly defined chest and abs, shorts.
+- mochi: an original fluffy cat person: big ears that twitch, tail, whiskers, muzzle, cream-and-ginger fur, pink toe beans, shorts. Purrs instead of giggling.
+Tone: attractive or adorable, never sexualised. No suggestive poses, expressions, camera angles or reactions; being examined gets the same reactions as everyone else. All are adults.
+Signs (icterus, clubbing, red palms, distension and so on) must still read on every character.
+
+# Version 2: all 19 stations on the NUS sheet
+Contract: src/types.ts. Groups on the ward board: Medical (cvs, resp, abdo, thyroid, posturalbp), Neuro (cranial, ulneuro, llneuro), Joints (hand, spine), Surgical (breast, arterial, venous, hernia, lumps), Talking (history, badl, iadl, amt).
+- One pattern covers most new steps: ask him to do something (phrase with an `act`), then look at or handle the right place while he does it (Match.act).
+- Tone = phrase 'goFloppy' (act relax) then wiggle the joint on each side. Power = phrase 'resistMe' (act resist) then wiggle the joint on each side: back and forth covers both directions.
+- Reflexes = hammer tap on the tendon, both sides, back to back. He jerks. If absent, phrase 'clenchTeeth' (act clench) and repeat.
+- Sensation = cotton or pin taps on matching left and right dermatomes, back to back.
+- Eye movements = phrase 'followFinger' then one hand drag through all four field points. His eyes follow the finger.
+- Pupils = torch hold on each eye; swinging = torch link from eye to eye.
+- Time passing = hold the wall clock.
+- 'both sides' always means pairs.
+- Breast and hernia use a plain grey-green skills-lab manikin with moulded, featureless training surfaces and shorts. No character, no flirting, clinical tone. The character picker is hidden there.
+- Talking stations: topic cards fan out face up, mixed with decoys. Drag a card onto the patient to ask it; he answers aloud in a speech bubble; then drop his answer in the right tray (Independent / Assistance / Dependent and so on). Order is soft. Same hearts, hints and grades. Rude or irrelevant cards cost combo.
+- The first screen stays "Which system today?", grouped, short and scannable on a phone.
