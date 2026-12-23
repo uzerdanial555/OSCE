@@ -390,9 +390,9 @@ export class Patient {
     T('postMidR', 0.055, bk(-0.082, 0.385)); T('postMidL', 0.055, bk(0.082, 0.385));
     T('postBaseR', 0.055, bk(-0.082, 0.292)); T('postBaseL', 0.055, bk(0.082, 0.292));
     T('sacrum', 0.065, bk(0, 0.062));
-    const col = 0.084, rows = [0.232, 0.145, 0.058];
+    const lum = 0.092 - this.look.curves * 0.013, col = 0.084, rows = [0.232, 0.145, 0.058];
     T('rhc', 0.052, this.front(-col, rows[0])); T('epigastric', 0.05, this.front(0, rows[0] + 0.006)); T('lhc', 0.052, this.front(col, rows[0]));
-    T('lumbarR', 0.05, this.front(-col - 0.008, rows[1] - 0.008)); T('umbilical', 0.05, this.front(0, rows[1])); T('lumbarL', 0.05, this.front(col + 0.008, rows[1] - 0.008));
+    T('lumbarR', 0.05, this.front(-lum, rows[1] - 0.008)); T('umbilical', 0.05, this.front(0, rows[1])); T('lumbarL', 0.05, this.front(lum, rows[1] - 0.008));
     T('rif', 0.052, this.front(-col, rows[2])); T('suprapubic', 0.05, this.front(0, rows[2] - 0.004)); T('lif', 0.052, this.front(col, rows[2]));
     T('renalR', 0.034, this.front(-0.046, 0.189)); T('renalL', 0.034, this.front(0.046, 0.189));
     const fl = 74 - this.look.distended * 24;
