@@ -28,7 +28,7 @@ export const HERNIA_PHRASES: Phrase[] = [
 
 export const hernia: Station & { fairOffers: string[] } = {
   id: 'hernia', group: 'surgical', short: 'Hernia', kit: ['look', 'hand', 'percuss', 'diaphragm', 'bell', 'move', 'hammer', 'cotton'], startPose: 'supine', exposure: 'legs', manikin: true,
-  swipe: { prompt: 'To complete my examination, I would like to...' }, fairOffers: ['offerPR', 'offerGenitalia', 'offerHernia', 'offerPeakFlow', 'offerSputum', 'offerAbdoMass', 'offerVitals'],
+  swipe: { prompt: 'To complete my examination, I would like to...' }, fairOffers: ['offerPR', 'offerGenitalia', 'offerHernia', 'offerPeakFlow', 'offerSputum', 'offerAbdoMass', 'offerNodeRegions', 'offerVitals'],
   title: 'Inguinal hernia', tagline: '13 steps, practised on the skills-lab manikin.', parMs: 5 * 60_000,
   sections: ['Set up', 'Inspect', 'Palpate', 'Reduce and control', 'Listen', 'Wrap up'],
   steps: [

@@ -28,13 +28,14 @@ const c = (p: Omit<PatientCase, 'signs' | 'sounds' | 'notes'> & Partial<PatientC
 });
 
 export const ARTERIAL_PHRASES: Phrase[] = [
+  { id: 'offerUpperPulses', category: 'Offer', text: 'Examine the carotid and upper limb pulses', reply: 'Examiner: "Noted. Carry on."' },
   { id: 'offerAAA', category: 'Offer', text: 'Examine the abdomen for an abdominal aortic aneurysm', reply: 'Examiner: "No pulsatile mass. Carry on."' },
   { id: 'offerBruits', category: 'Offer', text: 'Auscultate the heart, and listen for visceral and peripheral bruits', reply: 'Examiner: "Noted. Carry on."' },
 ];
 
 export const arterial: Station & { fairOffers: string[] } = {
   id: 'arterial', group: 'surgical', short: 'Arterial', kit: ['look', 'hand', 'percuss', 'diaphragm', 'move', 'hammer', 'cotton', 'tourniquet'], startPose: 'semi', exposure: 'legs',
-  swipe: { prompt: 'To complete my examination, I would like to...' }, fairOffers: ['offerAbdoMass', 'offerArterial', 'offerVenousDoppler', 'offerFundoscopy', 'offerRadioFemoral', 'offerUrine', 'offerVitals'],
+  swipe: { prompt: 'To complete my examination, I would like to...' }, fairOffers: ['offerPulses', 'offerAbdoMass', 'offerArterial', 'offerVenousDoppler', 'offerFundoscopy', 'offerRadioFemoral', 'offerUrine', 'offerVitals'],
   title: 'Vascular: arterial', tagline: '15 steps. Eight pulses, one very long hallway of leg.', parMs: 5 * 60_000,
   sections: ['Set up', 'Look and feel', 'Pulses', "Buerger's test", 'Wrap up'],
   steps: [
@@ -45,7 +46,7 @@ export const arterial: Station & { fairOffers: string[] } = {
     { id: 'inspect', no: '4', section: 1, critical: true, label: 'Inspect bilateral lower limbs: pallor, duskiness, mottling, fixed staining and gangrene; open wounds, ulcers, ascending cellulitis; atrophic skin and nail changes, diabetic dermopathy; previous scars and amputation wounds; the web spaces between the toes and the heel', need: [look(LEGS), look(FEET, { view: 'feet' })], after: ['expose'], nudge: 'Look at all of it, especially the parts he never sees.', tip: 'Both legs first, then get close to the feet: between the toes and behind the heels.' },
     { id: 'capRefill', no: '5', section: 1, critical: true, label: 'Check capillary refill time, comparing between both sides', need: [press(['bigToeR', 'bigToeL'], 1000)], pairs: [['bigToeR', 'bigToeL']], after: ['expose'], nudge: 'Squeeze the colour out and see how fast it returns.', tip: 'Press one big toe, let go and count, then the other. More than 2 seconds is slow.' },
     { id: 'temperature', no: '6', section: 1, label: 'Feel for coolness of the lower limbs bilaterally. Compare between both sides', need: [press(['shinR', 'shinL'], 400), press(['toesR', 'toesL'], 400)], pairs: [['shinR', 'shinL'], ['toesR', 'toesL']], after: ['expose'], nudge: 'Your hand is a thermometer.', tip: 'Back of your hand: shin against shin, then toes against toes.' },
-    { id: 'wound', no: '7', section: 1, critical: true, label: 'If there are any wounds, ulcers or gangrene, describe its location and appearance. Palpate around it for sensation, tenderness, warmth, bogginess and examine for presence of discharge/pus', need: [look([...FEET, ...LEGS]), press(WOUND), { tool: 'cotton', target: WOUND }], after: ['inspect', 'temperature'], nudge: 'Go back to anything that did not look right.', tip: 'Look at the wound again, press gently around it, then test light touch with cotton wool beside it.' },
+    { id: 'wound', no: '7', section: 1, critical: true, label: 'If there are any wounds, ulcers or gangrene, describe its location and appearance. Palpate around it for sensation, tenderness, warmth, bogginess and examine for presence of discharge/pus', need: [look([...FEET, ...LEGS]), press(WOUND), { tool: 'cotton', target: WOUND }], after: ['inspect'], nudge: 'Go back to anything that did not look right.', tip: 'Look at the wound again, press gently around it, then test light touch with cotton wool beside it.' },
 
     { id: 'pulsesR', no: '8', section: 2, critical: true, label: 'Palpate for right femoral, popliteal, posterior tibial and dorsalis pedis pulses', need: [press('femoralR'), press('poplitealR'), press('postTibialR'), press('dorsalisR')], after: ['expose'], nudge: 'Four on this side.', tip: 'Groin, behind the bent knee, behind the medial malleolus, then the top of the foot.' },
     { id: 'pulsesL', no: '9', section: 2, critical: true, label: 'Palpate for left femoral, popliteal, posterior tibial and dorsalis pedis pulses', need: [press('femoralL'), press('poplitealL'), press('postTibialL'), press('dorsalisL')], after: ['expose'], nudge: 'And four on the other.', tip: 'Same four on the left. The highest missing pulse tells you the level of the block.' },
@@ -53,7 +54,7 @@ export const arterial: Station & { fairOffers: string[] } = {
     { id: 'buerger', no: '10', section: 3, critical: true, label: "Perform the Buerger's test. Elevate the limb(s), check for elevation pallor and describe Buerger's angle. Place the limb(s) over the edge of the bed and examine for reactive hyperemia", need: [look([...LEGS, ...FEET], { act: 'legsUp' }), look([...LEGS, ...FEET], { act: 'legsDown' })], after: ['expose'], nudge: 'Use gravity, twice.', tip: 'Lift the legs and watch for pallor. The angle where the foot goes pale is Buerger\'s angle. Then hang them over the edge and watch for a dusky red flush.' },
 
     offer('neuro', '11', 4, 'offerNeuro', 'Offer to perform a full neurological exam of the lower limbs'),
-    offer('upperPulses', '12', 4, 'offerPulses', 'Offer to examine the carotid and upper limb pulses'),
+    offer('upperPulses', '12', 4, 'offerUpperPulses', 'Offer to examine the carotid and upper limb pulses'),
     offer('aaa', '13', 4, 'offerAAA', 'Offer to examine the abdomen for abdominal aortic aneurysm'),
     offer('bruits', '14', 4, 'offerBruits', 'Offer to auscultate the heart and for visceral and peripheral bruit'),
     offer('abpi', '15', 4, 'offerABPI', 'Offer to use doppler to check for pulses and measure the ankle-brachial pressure index (ABPI)'),
@@ -73,7 +74,7 @@ export const arterial: Station & { fairOffers: string[] } = {
         ...pulse(['R', 'L'], all, false) },
       moves: { legsUp: 'Both feet go white at about 25 degrees.', legsDown: 'Both feet slowly turn dusky red: reactive hyperaemia.' },
       findings: ['Dry gangrene of the left toes', 'Slow capillary refill', 'Both feet cool', 'No femoral pulse on either side', "Buerger's test positive"] }),
-    c({ id: 'arterial-neuropathic', name: 'Mr Hashim', age: 58, stem: 'Mr Hashim, 58, has had diabetes for 20 years. He found a wound under his foot only because his sock was wet. Please examine the arterial system of his lower limbs.', heartRate: 76, respRate: 14, diagnosis: 'Neuropathic diabetic foot ulcer with intact pulses', look: { ulcer: true },
+    c({ id: 'arterial-neuropathic', name: 'Mr Hashim', age: 58, stem: 'Mr Hashim, 58, has had diabetes for 20 years. He found a wound under his foot only because his sock was wet. Please examine the arterial system of his lower limbs.', heartRate: 76, respRate: 14, diagnosis: 'Neuropathic diabetic foot ulcer with intact pulses', look: { ulcer: true }, replies: { askNumb: 'Both feet have been numb for years.' },
       signs: { ...on(lookLegs, 'Small brown, scarred spots over both shins: diabetic dermopathy.'), ...on(lookFeet, 'A round, punched-out ulcer under the ball of the left foot, ringed by callus. The base is red. Both feet are pink.'),
         'hand:soleL': 'Not tender, even at the edge. Warm like the rest of the foot. Not boggy, clear fluid only.', 'cotton:soleL': 'He does not feel the cotton around the ulcer.', 'cotton:soleR': 'He only just feels it.' },
       findings: ['Painless ulcer under the left forefoot', 'Shin spots of diabetic dermopathy', 'Reduced light touch around the ulcer', 'Normal capillary refill', 'All lower limb pulses palpable', "Buerger's test negative"] }),

@@ -137,7 +137,7 @@ export class Ward {
     const fl = [std('#E8464E', 0.7), std(C.yellow, 0.7), std('#F1A9B4', 0.7)], stem = std('#3F7F5A', 0.8);
     for (let i = 0; i < 6; i++) { const a = i * 1.05, r = 0.035 + (i % 2) * 0.03, h = 0.9 + (i % 3) * 0.045, m = new Mesh(new SphereGeometry(0.032, 12, 8), fl[i % 3]); m.scale.y = 0.75; m.position.set(-0.08 + Math.cos(a) * r, h, -0.04 + Math.sin(a) * r); const s = new Mesh(new CylinderGeometry(0.004, 0.004, h - 0.74, 5), stem); s.position.set(-0.08 + Math.cos(a) * r * 0.55, (h + 0.74) / 2, -0.04 + Math.sin(a) * r * 0.55); s.rotation.set(Math.sin(a) * r * 2.6, 0, -Math.cos(a) * r * 2.6); cab.add(m, s); }
     const cup = new Mesh(new CylinderGeometry(0.03, 0.024, 0.08, 16), new MeshStandardMaterial({ color: '#BFE5EE', roughness: 0.1, transparent: true, opacity: 0.7 })); cup.position.set(0.13, 0.71, 0.09); cab.add(cup); cab.add(this.duck());
-    this.lamp(cab); cab.position.set(-0.82, 0, -1.3); cab.rotation.y = 0.15; g.add(cab); this.clutter.push({ o: cab, p: new Vector3(-0.82, 0.6, -1.3), r: 0.5 });
+    this.lamp(cab); this.hang(g); cab.position.set(-0.82, 0, -1.3); cab.rotation.y = 0.15; g.add(cab); this.clutter.push({ o: cab, p: new Vector3(-0.82, 0.6, -1.3), r: 0.5 });
 
     // Slippers, waiting for him
     for (const x of [0, 0.13]) { const s = new Group(); s.add(rbox(0.095, 0.022, 0.25, 0.01, std('#3E8E9A', 0.9))); const t = new Mesh(new SphereGeometry(0.052, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2), std('#58AAB4', 0.95)); t.scale.set(0.95, 1, 1.25); t.position.set(0, 0.006, 0.045); s.add(t); this.bunny(s); s.position.set(-0.62 + x, 0.013, 0.12 + x * 0.3); s.rotation.y = 2.75 + x; g.add(s); }
@@ -165,12 +165,12 @@ export class Ward {
   }
   private cosy(g: Group) {
     const pot = std('#C46F4A', 0.8), leaf = std('#5C9A5E', 0.7), leaf2 = std('#7DB46C', 0.7);
-    const plant = (x: number, z: number, s: number) => {
+    const plant = (x: number, z: number, s: number, to = g) => {
       const p = new Group(), a = new Mesh(new CylinderGeometry(0.12, 0.09, 0.2, 18), pot), rim = new Mesh(new CylinderGeometry(0.13, 0.13, 0.035, 18), pot); a.position.y = 0.1; rim.position.y = 0.2; p.add(a, rim);
       for (let i = 0; i < 9; i++) { const q = i * 2.4, h = 0.34 + (i % 3) * 0.14, l = new Mesh(new SphereGeometry(1, 8, 6), i % 2 ? leaf : leaf2); l.scale.set(0.055, h * 0.5, 0.014); l.position.set(Math.cos(q) * (0.05 + (i % 3) * 0.03), 0.2 + h * 0.45, Math.sin(q) * (0.05 + (i % 3) * 0.03)); l.rotation.set(Math.sin(q) * 0.5, -q, -Math.cos(q) * 0.5); p.add(l); }
-      p.position.set(x, 0, z); p.scale.setScalar(s); g.add(p);
+      p.position.set(x, 0, z); p.scale.setScalar(s); to.add(p);
     };
-    plant(1.5, 0.95, 1.25); plant(-1.45, -1.6, 1.1);
+    plant(1.5, 0.95, 1.25); const tub = new Group(); plant(-1.45, -1.6, 1.1, tub); bake(tub, []); this.group.add(tub); this.clutter.push({ o: tub, p: new Vector3(-1.45, 0.5, -1.6), r: 0.55 });
     // Cards taped to the headboard
     const card = (x: number, y: number, r: number, bg: string, ink: string, heart: boolean) => { const [c, k] = canvas(96, 72); k.fillStyle = bg; k.fillRect(0, 0, 96, 72); k.strokeStyle = k.fillStyle = ink; k.lineWidth = 5; k.lineCap = 'round'; k.beginPath(); if (heart) { k.moveTo(48, 58); k.bezierCurveTo(10, 34, 26, 10, 48, 28); k.bezierCurveTo(70, 10, 86, 34, 48, 58); k.fill(); } else { k.arc(48, 36, 22, 0, 7); k.stroke(); k.beginPath(); k.arc(48, 38, 11, 0.3, 2.84); k.stroke(); k.beginPath(); k.arc(40, 29, 3, 0, 7); k.arc(56, 29, 3, 0, 7); k.fill(); } const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace; const m = new Mesh(new PlaneGeometry(0.13, 0.0975), new MeshStandardMaterial({ map: t, roughness: 0.9 })); m.position.set(x, y, -1.035); m.rotation.z = r; g.add(m); };
     card(-0.31, 0.93, 0.1, '#FFF6E0', '#E8464E', true); card(0.33, 0.95, -0.12, '#FFE3A1', '#2F7A70', false); card(0.22, 0.86, 0.07, '#F8D3D0', '#B5642F', true);
@@ -178,7 +178,7 @@ export class Ward {
     const bear = new Group(), fur = std('#B97F4E', 0.95), pale = std('#E9C79A', 0.95), ink = std('#1D1512', 0.3), ball = (r: number, m: MeshStandardMaterial, x: number, y: number, z: number, sy = 1, sz = 1) => { const b = new Mesh(new SphereGeometry(r, 12, 8), m); b.scale.set(1, sy, sz); b.position.set(x, y, z); bear.add(b); return b; };
     ball(0.055, fur, 0, 0.055, 0); ball(0.047, fur, 0, 0.138, 0.004); ball(0.036, pale, 0, 0.055, 0.026, 1.1, 0.95); ball(0.019, pale, 0, 0.128, 0.044, 0.85); ball(0.006, ink, 0, 0.134, 0.062);
     for (const s of [-1, 1]) { ball(0.018, fur, s * 0.036, 0.178, 0); ball(0.0055, ink, s * 0.017, 0.147, 0.046); ball(0.021, fur, s * 0.055, 0.075, 0.018, 1.4); ball(0.025, fur, s * 0.036, 0.02, 0.055, 1, 1.3); ball(0.014, pale, s * 0.036, 0.022, 0.082, 1, 0.5); }
-    const tape = rbox(0.034, 0.012, 0.004, 0.002, std('#FBE3CF', 0.9), 0.018, 0.17, 0.034); tape.rotation.set(-0.6, 0.2, 0.7); bear.add(tape); bear.position.set(-0.3, MATTRESS, 0.93); bear.rotation.y = -0.45; g.add(bear);
+    const tape = rbox(0.034, 0.012, 0.004, 0.002, std('#FBE3CF', 0.9), 0.018, 0.17, 0.034); tape.rotation.set(-0.6, 0.2, 0.7); bear.add(tape); bear.position.set(-0.3, MATTRESS, 0.93); bear.rotation.y = -0.45; bake(bear, []); for (const m of bear.children) { m.receiveShadow = true; } this.group.add(bear); this.bear = bear; this.clutter.push({ o: bear, p: new Vector3(-0.3, 0.72, 0.93), r: 0.2 });
     // Kopi on the sill of the cabinet: thick cup, saucer, spoon
     const cup = std('#F4EFE4', 0.35), kopi = std('#4A2A18', 0.2), k = new Group(), body = new Mesh(new CylinderGeometry(0.033, 0.024, 0.05, 16), cup), top = new Mesh(new CircleGeometry(0.029, 16), kopi), sau = new Mesh(new CylinderGeometry(0.055, 0.04, 0.009, 18), cup), ear = new Mesh(new TorusGeometry(0.015, 0.0045, 6, 12), cup), band = new Mesh(new CylinderGeometry(0.0315, 0.0295, 0.01, 16, 1, true), std('#3E8E5A', 0.5)); body.position.y = 0.034; top.position.y = 0.0597; top.rotation.x = -Math.PI / 2; ear.position.set(0.037, 0.036, 0); band.position.y = 0.044; band.scale.setScalar(1.03); k.add(body, top, sau, ear, band); k.position.set(-0.68, 0.675, -1.2); g.add(k);
   }
@@ -202,6 +202,27 @@ export class Ward {
     g.position.set(0.02, 0.672, 0.09); g.rotation.y = -0.5; return g;
   }
 
+  /** The clock on its wall post, and the height chart he stands against. */
+  readonly clock = new Group(); clockProxy!: Mesh; readonly wall = new Group(); private hands: Group[] = []; private minutes = 10 * 60 + 8; racing = false; bear: Object3D | null = null;
+  private hang(g: Group) {
+    const flat = (c: string) => new MeshBasicMaterial({ color: c, fog: false }), [cv, k] = canvas(256, 256); k.fillStyle = '#FFF8E8'; k.beginPath(); k.arc(128, 128, 126, 0, 7); k.fill(); k.strokeStyle = C.ink;
+    for (let i = 0; i < 60; i++) { const a = (i / 60) * Math.PI * 2, q = i % 5 ? 112 : 98; k.lineWidth = i % 5 ? 2.5 : 8; k.lineCap = 'round'; k.beginPath(); k.moveTo(128 + Math.sin(a) * q, 128 - Math.cos(a) * q); k.lineTo(128 + Math.sin(a) * 117, 128 - Math.cos(a) * 117); k.stroke(); }
+    k.lineWidth = 6; k.beginPath(); k.arc(96, 150, 5, 0, 7); k.arc(160, 150, 5, 0, 7); k.fillStyle = C.ink; k.fill(); k.beginPath(); k.arc(128, 152, 17, 0.4, 2.74); k.stroke();
+    const t = new CanvasTexture(cv); t.colorSpace = SRGBColorSpace; const face = new Mesh(new CircleGeometry(0.165, 40), new MeshBasicMaterial({ map: t, fog: false })), rim = new Mesh(new TorusGeometry(0.172, 0.02, 10, 40), flat('#2F7A70')), post = new Mesh(new CylinderGeometry(0.03, 0.03, 2.75, 12), std('#A9774C', 0.6)); post.position.set(0, -0.78, -0.05); this.clock.add(face, rim, post);
+    for (const [len, w, c] of [[0.082, 0.011, C.ink], [0.122, 0.0075, C.ink], [0.13, 0.0035, C.heart]] as const) { const h = new Group(), m = new Mesh(new PlaneGeometry(w * 2, len), flat(c)); m.position.set(0, len / 2 - 0.014, 0.006 + this.hands.length * 0.003); h.add(m); this.hands.push(h); this.clock.add(h); }
+    this.clockProxy = new Mesh(new CircleGeometry(0.21, 20), new MeshBasicMaterial()); this.clockProxy.position.z = 0.03; this.clockProxy.visible = false; this.clockProxy.userData = { fixed: 'clock' }; this.clock.add(this.clockProxy);
+    this.clock.position.set(1.66, 2.12, -0.52); this.clock.rotation.y = -Math.PI / 2 + 0.03; g.add(this.clock);
+    // Height chart: a cream panel with a giraffe-tall ruler
+    const [wc, w] = canvas(256, 512); w.fillStyle = '#F7E9CF'; w.fillRect(0, 0, 256, 512); w.fillStyle = '#E3C79A'; w.fillRect(0, 470, 256, 42); w.fillStyle = w.strokeStyle = '#2F7A70'; w.font = '700 20px system-ui'; for (let i = 0; i <= 40; i++) { const y = 508 - i * 12.2; w.fillRect(0, y, i % 5 ? 16 : 34, 3); if (i % 10 === 0 && i) w.fillText(String(i * 5), 40, y + 8); }
+    const wt = new CanvasTexture(wc); wt.colorSpace = SRGBColorSpace; const panel = new Mesh(new RoundedBoxGeometry(1.05, 2.1, 0.05, 2, 0.015), [0, 1, 2, 3].map(() => std('#EBD9B8', 0.9) as MeshStandardMaterial).concat([new MeshStandardMaterial({ map: wt, roughness: 0.9 }), std('#EBD9B8', 0.9)])); panel.position.y = 1.05; this.wall.add(panel); this.wall.visible = false; g.add(this.wall);
+  }
+  private spot2 = new Vector3(-0.72, 0, 0.98); private fold2 = new Vector3(0.3, MATTRESS, 0.93);
+  /** Wheels the hand rub, and moves the folded clothes, to where he is now. */
+  arrange(pose: string, now: boolean) {
+    this.spot2.set(...(pose === 'sitEdge' ? [-0.98, 0, 0.55] : pose === 'standing' ? [-0.62, 0, 0.68] : [-0.72, 0, 0.98]) as [number, number, number]); this.fold2.set(...(pose === 'sitEdge' ? [-0.12, MATTRESS, 0.52] : pose === 'standing' ? [-0.28, MATTRESS, 0.45] : [0.3, MATTRESS, 0.93]) as [number, number, number]);
+    if (now) { this.dispenser.position.copy(this.spot2); this.folded.position.copy(this.fold2); }
+  }
+
   squirt() {
     this.pumpT = 1; const at = this.dispenser.localToWorld(new Vector3(-0.09, 1.1, 0));
     this.drops.forEach((d, i) => { d.t = 0.7 + i * 0.04; d.m.visible = true; d.m.position.copy(at); d.v.set(-0.25 - Math.sin(i * 2.1) * 0.22, 0.35 + (i % 3) * 0.2, Math.cos(i * 1.7) * 0.25); });
@@ -210,6 +231,8 @@ export class Ward {
 
   update(dt: number, back: number, roll: number) {
     this.rest.rotation.x = (back * Math.PI) / 180;
+    this.dispenser.position.lerp(this.spot2, 1 - Math.exp(-dt * 6)); this.folded.position.lerp(this.fold2, 1 - Math.exp(-dt * 6));
+    this.minutes += (dt * (this.racing ? 60 : 1)) / 60; const mi = this.minutes; this.hands[0].rotation.z = -(mi / 720) * Math.PI * 2; this.hands[1].rotation.z = -(mi / 60) * Math.PI * 2; this.hands[2].rotation.z = -mi * Math.PI * 2;
     const r = Math.abs(roll); this.pillow.position.y = -0.09 + r * 0.075; this.pillow.scale.y = 1 + r * 0.25;
     this.pumpT = Math.max(0, this.pumpT - dt * 3); this.pump.position.y = -Math.sin(this.pumpT * Math.PI) * 0.03;
     for (const d of this.drops) if (d.t > 0) { d.t -= dt; d.v.y -= dt * 2.6; d.m.position.addScaledVector(d.v, dt); d.m.visible = d.t > 0; }

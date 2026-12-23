@@ -16,7 +16,7 @@ export const history: TalkStation = {
       'Hafiz, 34, Malay, {male|female}. Hungry, if that goes on the form.',
     ], 'Name, age, race and sex. Say who you are first.', { critical: true }),
     c('h-ps', '2', 0, 'Presenting symptom and duration', 'What brought you in today, and how long has it been going on?', [
-      'Chest tightness, doctor. Three weeks already. I blamed the seat belt.',
+      'Chest tightness, doctor. Three months already. I blamed the seat belt.',
       'This cough. Two months. My colleagues know I am coming before they see me.',
       'Pain in the upper tummy, about six weeks. Bad advertisement for a chef.',
     ], 'Get the symptom in his own words, and always the duration.', { critical: true }),
@@ -213,11 +213,11 @@ export const history: TalkStation = {
   cases: [
     { id: 'hist-lim', name: 'Mr Lim', age: 58, stem: 'Mr Lim, 58, drives a taxi and has come about his chest. Please take a full history.',
       summary: { question: 'Present him in one line, please.', options: [
-        '58, smoker with hypertension: three weeks of exertional chest tightness relieved by rest, and a father who died of a heart attack at 52.',
-        '58, smoker with hypertension: three weeks of chest tightness at rest, lasting hours, with no family history.',
+        '58, smoker with hypertension: three months of exertional chest tightness relieved by rest, and a father who died of a heart attack at 52.',
+        '58, smoker with hypertension: three months of chest tightness at rest, lasting hours, with no family history.',
         '58, never smoked: chest tightness that is worse on breathing in, after a chest infection.',
         '58, with diabetes: burning chest pain after meals, relieved by antacids.'],
-        right: '58, smoker with hypertension: three weeks of exertional chest tightness relieved by rest, and a father who died of a heart attack at 52.',
+        right: '58, smoker with hypertension: three months of exertional chest tightness relieved by rest, and a father who died of a heart attack at 52.',
         why: 'Age, risk factors, symptom, duration, pattern. Effort brings it on and rest takes it away: stable angina, with early heart disease in the family.' } },
     { id: 'hist-rajan', name: 'Mr Rajan', age: 46, stem: 'Mr Rajan, 46, a site supervisor, has a cough that will not go away. Please take a full history.',
       summary: { question: 'Present him in one line, please.', options: [

@@ -19,7 +19,7 @@ export const LUMPS_PHRASES: Phrase[] = [
 
 export const lumps: Station & { fairOffers: string[] } = {
   id: 'lumps', group: 'surgical', short: 'Lumps', kit: ['look', 'hand', 'percuss', 'move', 'hammer', 'torch', 'cotton', 'tape'], startPose: 'sitEdge', exposure: 'gown',
-  swipe: { prompt: 'To complete my examination, I would like to...' }, fairOffers: ['offerCervicalNodes', 'offerSupraclavicular', 'offerVitals'],
+  swipe: { prompt: 'To complete my examination, I would like to...' }, fairOffers: ['offerCervicalNodes', 'offerSupraclavicular', 'offerNeurovascular', 'offerVitals'],
   title: 'Lumps and bumps', tagline: '7 rows, one lump, and a surprising number of adjectives.', parMs: 4 * 60_000,
   sections: ['Set up', 'Look and measure', 'Feel', 'Wrap up'],
   steps: [

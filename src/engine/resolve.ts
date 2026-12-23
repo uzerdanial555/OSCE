@@ -77,7 +77,7 @@ export function resolveSign(p: PatientCase, at: At & { tool: Tool }): string | u
   // what he does when asked is seen by looking, or by leading his eyes with a finger
   const watching = tool === 'look' || (act === 'followFinger' && target.startsWith('field'));
   if (act && watching && p.moves?.[act]) return p.moves[act];
-  if (act === 'resist' && gesture === 'wiggle') return POWER[p.weak?.[target] ?? 5];
+  if (act === 'resist' && gesture === 'wiggle' && !target.startsWith('lump')) return POWER[p.weak?.[target] ?? 5];
   const written = lookup(p.signs, `${tool}:${target}`, ctx, gesture);
   if (written !== undefined) return written;
   if (act && watching) return NORMAL_ACT[act];

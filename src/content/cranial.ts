@@ -110,7 +110,7 @@ export const cranial: Station = {
       moves: { followFinger: 'Both eyes go all the way, but they jerk at each side: nystagmus, beating towards the side he looks.', speech: 'Slurred, and broken into separate syllables: "Bri-tish Con-sti-tu-tion". Scanning dysarthria.', fingerNose: 'Both hands shake more as they get close, and overshoot your finger.', flipHands: 'Slow, clumsy and irregular on both sides.' },
       findings: ['Normal facial power on both sides', 'Pupils equal and reactive to light', 'Nystagmus', 'Scanning dysarthria', 'Past-pointing with intention tremor', 'Dysdiadochokinesia'] }),
     c({ id: 'cranial-iii', name: 'Mr Haridas', age: 56, stem: 'Mr Haridas, 56, has a sudden severe headache and his right eyelid will not open. Please examine his cranial nerves and cerebellar function.', heartRate: 88, respRate: 16, diagnosis: 'Right third nerve palsy',
-      look: { ptosisR: true },
+      look: { ptosisR: true }, replies: { askDiplopia: 'Not with the lid shut. When you lift it, I see two of you.' },
       signs: {
         'look:face': 'The right eyelid covers the eye completely. The rest of the face is symmetrical. No vesicles.',
         'look:eyes': 'When you lift the right lid, the eye rests down and out with a large pupil. The left eye is normal.',

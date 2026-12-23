@@ -101,6 +101,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
   function screen(kind: string, label: string, ...kids: Node[]): HTMLElement {
     const el = h('div', { class: `screen ${kind}`, role: 'dialog', 'aria-modal': 'true', 'aria-label': label, tabindex: '-1' }, ...kids);
     layer.replaceChildren(el);
+    for (const p of fx.querySelectorAll('.pop')) p.remove(); // a late score must not land on the panel
     root.classList.add('has-panel');
     scene.setEnabled(false);
     for (const n of [hud, strip, stage, dock]) n.inert = true;

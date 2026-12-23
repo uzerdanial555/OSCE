@@ -38,6 +38,7 @@ const signs: Record<string, string> = {
   ...lr('hand:wrist', 'The wrist moves loosely. Normal tone.'), ...lr('hand:foreArm', 'The forearm turns easily. Normal tone.'), ...lr('hand:elbow', 'The elbow bends easily. Normal tone.'),
   ...skin([...right, ...left], 'He feels it clearly, the same on both sides.'),
   ...lr('fork:thumb', 'He feels it buzz, and knows when it stops.'), ...lr('hand:thumb', 'He knows which way you moved it, every time.'),
+  ...lr('hand:fingers', 'He holds his fingers apart. You cannot squeeze them together.', '!hold'),
   ...same(fields.map((f) => `hand:${f}`), 'He tracks your finger to its new place.'),
 };
 const moves: Partial<Record<Act, string>> = {
@@ -92,14 +93,17 @@ export const ulneuro: Station = {
       signs: {
         ...seen('The right arm rests bent at the elbow and wrist, with the fingers curled. No wasting or fasciculations.'),
         'hand:wristR': 'Stiff, and stiffer the faster you move it.', 'hand:foreArmR': 'It catches when you turn it over fast: a supinator catch.', 'hand:elbowR': 'A catch, then it gives way. Stiffer the faster you go: spasticity.',
-        ...skin(right, 'Duller here than on the left.'), 'fork:thumbR': 'The buzz is fainter than on the left.', 'hand:thumbR': 'He gets the direction wrong half the time.',
+        'hand:fingersR!hold': 'His fingers close as soon as you squeeze.',
+        ...skin(right, 'Duller here than on the left.'), ...skin(left, 'He feels it clearly.'), 'fork:thumbR': 'The buzz is fainter than on the left.', 'hand:thumbR': 'He gets the direction wrong half the time.',
       },
+      replies: { askNumb: 'The right arm feels a bit dull, yes.' },
       reflexes: { bicepsR: 'brisk', tricepsR: 'brisk', supinatorR: 'brisk' },
       weak: { shoulderR: 3, elbowR: 3, wristR: 3, fingersR: 2, thumbR: 2 },
       moves: { armsForward: 'The right arm turns in and drifts down.', fingerNose: 'The right arm is slow and tires, but it lands on target. The left is normal.', flipHands: 'The right hand is too weak to keep up. The left is fast and regular.' },
       findings: ['Pronator drift on the right', 'Spasticity in the right arm', 'Brisk reflexes in the right arm', 'Weakness throughout the right arm', 'Reduced pin-prick throughout the right arm'] }),
     c({ id: 'ulneuro-c7', name: 'Mr Devan', age: 47, stem: 'Mr Devan, 47, has neck pain that shoots down his right arm to the middle finger. Please examine his upper limbs neurologically.', heartRate: 76, respRate: 14, diagnosis: 'Right C7 radiculopathy',
-      signs: { ...skin(['c7R'], 'Duller here than on the left.') },
+      signs: { ...skin(['c7R'], 'Duller here than on the left.'), ...skin(['c7L'], 'He feels it clearly.') }, replies: { askNumb: 'Pins and needles in the right middle finger.' },
+      moves: { resist: 'On the right he is weak straightening the elbow, bending the wrist and straightening the fingers. Bending the elbow is strong.' },
       reflexes: { tricepsR: 'absent' }, weak: { elbowR: 4, wristR: 4, fingersR: 4 },
       findings: ['Normal tone in both arms', 'Absent right triceps reflex', 'Weak right elbow, wrist and fingers with a strong shoulder', 'Reduced pin-prick over the right middle finger only'] }),
     c({ id: 'ulneuro-pd', name: 'Mr Tay', age: 69, stem: 'Mr Tay, 69, says his handwriting has shrunk and his right hand has a mind of its own. Please examine his upper limbs neurologically.', heartRate: 72, respRate: 14, diagnosis: "Parkinson's disease",

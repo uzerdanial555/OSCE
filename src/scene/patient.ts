@@ -63,7 +63,7 @@ const torsoSdf = (l: Look, detail = true): Sdf => {
         for (const j of [i, i + (a / w - off > i ? 1 : -1)]) { const q = (j + off) * w, s = Math.sin(q), c = Math.cos(q); d = smin(d, cap(x, y, z, s * r0, y0, c * r0, s * rx, y1 + (1 - Math.abs(c)) * 0.05, c * rz - 0.008, 0.044, 0.007), 0.016); }
       }
     }
-    if (l.goitre && detail && z > 0) { const big = x < 0 ? l.goitreR : 1, f = l.cat ? 0.075 : 0; d = smin(d, ell(ax, y, z, 0.031, 0.588 - f * 0.4, 0.043 + f, 0.031 * big, 0.034 * big, 0.026 * big), 0.022); }
+    if (l.goitre && detail && z > 0) { const big = x < 0 ? l.goitreR : 1, f = l.cat ? 0.075 : 0; d = smin(d, ell(ax, y, z, 0.031, 0.586 - f * 0.4, 0.049 + f, 0.036 * big, 0.037 * big, 0.031 * big), 0.018); }
     if (cut && z > 0) { const a = abs6(x, y), o = obliques(x, y); d -= cut * smooth(0, 0.05, z) * (0.0125 * a.h * a.mask + 0.0055 * o.h * o.mask - 0.0025 * a.mask); }
     if (!l.blank) d = smax(d, -ell(x, y, z, 0, 0.145, 0.106 + D * 0.078 + H * 0.008 + H1 * 0.028, 0.008, 0.01, 0.014), 0.012);
     d = smax(d, -cap(x, y, z, 0, 0.1, -0.122, 0, 0.47, -0.128, 0.012 + M * 0.004, 0.014 + M * 0.004), 0.035);
@@ -329,7 +329,7 @@ export class Patient {
     const th = mesh((x, y, z) => { const d = cap(x, y, z, 0, 0, 0, 0, -THIGH, 0, 0.066 + W, 0.053); return M ? smin(d, ell(Math.abs(x + 0.004), y, z, 0.024, -0.27, 0.022, 0.036, 0.085, 0.042), 0.018) : d; }, [-0.1, -0.46, -0.1], [0.1, 0.1, 0.1], 0.0145, (_x, y, z, c) => { c.copy(sc); if (L.cat) this.tabby(c, 1, y * 55); else c.lerp(knee, smooth(-0.32, -0.38, y) * smooth(0, 0.04, z)); });
     const sh = mesh((x, y, z) => { let d = smin(cap(x, y, z, 0, 0, 0, 0, -SHIN, 0, 0.053, 0.0385 + oe), ell(x, y, z, 0, -0.11, -0.018, 0.047, 0.1, 0.047), 0.05); d = smin(d, ell(x, y, z, 0, 0.004, 0.034, 0.028, 0.03, 0.026), 0.03); return oe ? smin(d, ell(x, y, z, 0, -0.27, 0, 0.056, 0.12, 0.056), 0.05) : d; },
       [-0.09, -0.44, -0.09], [0.09, 0.08, 0.09], 0.013, (_x, y, z, c) => { c.copy(sc); if (L.cat) this.tabby(c, smooth(-0.29, -0.22, y), y * 55); else c.lerp(knee, smooth(-0.05, 0, y) * smooth(0, 0.04, z)); });
-    const ft = mesh(footSdf(oe), [-0.07, -0.09, -0.07], [0.07, 0.06, 0.18], 0.0078, (_x, y, _z, c) => { c.copy(sc).lerp(L.sole, smooth(-0.055, -0.07, y)); });
+    const ft = mesh(footSdf(oe), [-0.085, -0.1, -0.09], [0.085, 0.08, 0.18], 0.0078, (_x, y, _z, c) => { c.copy(sc).lerp(L.sole, smooth(-0.055, -0.07, y)); });
     const sl = mesh((x, y, z) => smax(smax(cap(x, y, z, 0, 0.0, 0, 0, -0.2, 0, 0.074 + W, 0.089 + W * 0.6) + Math.sin(Math.atan2(x, z) * 5 + y * 14) * 0.0018, -(y + 0.2), 0.012), y + 0.004, 0.03), [-0.12, -0.24, -0.12], [0.12, 0.12, 0.12], 0.0125);
     for (const side of [-1, 1]) {
       const thigh = new Group(), shin = new Group(), foot = new Group(), mk = (g: BufferGeometry) => (side === 1 ? mirrorX(g) : g);

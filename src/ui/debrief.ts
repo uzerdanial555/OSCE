@@ -37,7 +37,7 @@ export function debrief(
   return h('div', { class: 'sheet tall report' },
     h('div', { class: 'head' },
       h('div', {},
-        h('h2', {}, `${station.title}${r.mode === 'drill' ? ' drill' : ''}`),
+        h('h2', {}, `${station.short}${r.mode === 'drill' ? ' drill' : ''}`),
         h('p', {}, `${patient.name}, ${patient.age}`),
         h('p', { class: 'total' }, h('b', { 'data-total': true }, String(r.score)), ' points')),
       h('span', { class: `stamp g-${r.grade}`, role: 'img', 'aria-label': `Grade ${r.grade}` }, r.grade)),

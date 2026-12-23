@@ -72,8 +72,11 @@ h3 { font-size: 1.15rem; font-weight: 600; }
 .guide { background: var(--linen); color: var(--ink); padding: 6px calc(var(--safe-r) + 12px) 6px calc(var(--safe-l) + 12px); line-height: 1.3; }
 .guide > * { max-width: 720px; margin-inline: auto; }
 /* one height throughout, so he never jumps about when the text gets longer */
-.guide.full { border-left: 6px solid var(--rub); height: 136px; overflow: auto; scrollbar-width: thin; }
-@media (max-height: 700px) { .guide.full { height: 118px; } }
+.guide.full { border-left: 6px solid var(--rub); height: 136px; overflow: auto; scrollbar-width: thin;
+  /* a shadow along the bottom edge while there is more to read */
+  background: linear-gradient(var(--linen), var(--linen)) bottom / 100% 14px no-repeat local, linear-gradient(transparent, #1C2B3A55) bottom / 100% 10px no-repeat scroll, var(--linen); }
+@media (max-width: 599px) { .guide.full .g-step { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; } }
+@media (max-height: 700px) { .guide.full { height: 124px; } }
 @media (min-width: 1000px) { .guide.full { height: 96px; } .guide.full > * { max-width: 900px; } }
 .g-step { font-weight: 700; font-size: .9rem; }
 .g-how { font-size: .95rem; margin-top: 2px; color: #14503A; }
@@ -328,3 +331,5 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .lab { padding-top: 16px; }
 .marks li.extra .mark { color: var(--soft); }
 .marks .bonus { margin: 0 0 0 6px; background: none; color: var(--soft); border: 1.5px solid var(--soft); padding: 0 5px; }
+@media (max-width: 379px) { .tool { font-size: .6875rem; gap: 3px; } .tool .ico { width: 19px; height: 19px; } .act { font-size: .8125rem; gap: 4px; padding: 0 3px; } .act .ico { width: 20px; height: 20px; } }
+.report .head > div { min-width: 0; }

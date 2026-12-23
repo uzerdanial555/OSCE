@@ -56,7 +56,7 @@ async function play(station) {
     if (first === 'gown') { await mouse.move(a.x + 10, a.y + 90, { steps: 8 }); await wait(100); }
     else if (match.through) { await wait(100); for (const s of [...spots.slice(1), spots[0]]) await mouse.move(s.x, s.y, { steps: 10 }); await wait(80); }
     else if (match.to) { const b = (await Promise.all(ends.map(pos))).find((s) => s.visible) ?? await pos(ends[0]); await wait(120); await mouse.move(b.x, b.y, { steps: 14 }); await wait(120); }
-    else if (ges.includes('drag') && !ges.includes('hold')) { await wait(120); await mouse.move(a.x, a.y - 80, { steps: 10 }); }
+    else if (ges.includes('drag') && !ges.includes('hold')) { await wait(120); await mouse.move(a.x + (FAKE ? W / 20 : 0), a.y - 80, { steps: 10 }); } // between the flat spots, so it is no link
     else if (ges[0] === 'wiggle') { await wait(120); for (const dx of [34, -34, 34, 0]) await mouse.move(a.x + dx, a.y, { steps: 6 }); }
     else if (first === 'handrub' || first === 'pillowHands' || ges[0] === 'tap' || (!ges.length && !match.minMs)) await wait(60);
     else {
@@ -102,6 +102,8 @@ async function sheet(page, station, shot, errors) {
   await shot('debrief');
   const missed = await page.$$eval('.marks .miss .what', (xs) => xs.map((x) => x.firstChild.textContent));
   if (missed.length) errors.push(`missed: ${missed.join(' / ')}`);
+  const unsafe = await page.$$eval('.report .why li', (xs) => xs.map((x) => x.textContent));
+  if (unsafe.length) errors.push(`the guide led to an unsafe act: ${unsafe.join(' / ')}`);
   console.log((await page.innerText('.layer')).replace(/\n+/g, ' | ').slice(0, 260));
 }
 async function close(page, station, errors) {
@@ -115,7 +117,7 @@ async function talk(page, station, errors, { wait, shot }) {
   await shot('talk');
   for (let n = 0; n < 120; n++) {
     const right = await page.evaluate(() => { const s = window.__talk.state, id = window.__case; return s.pending?.judge?.right[id] ?? null; });
-    if (right) { await page.locator('.t-tray').filter({ hasText: right }).first().click(); await wait(900); continue; }
+    if (right) { await page.click(`[data-tray="${right}"]`); await wait(900); continue; }
     const card = await page.$('.t-card.pulse');
     if (!card) { if (/That is everything/.test(await page.innerText('.t-guide'))) break; await wait(300); continue; }
     const c = await card.boundingBox(), w = await (await page.$('.t-window')).boundingBox();

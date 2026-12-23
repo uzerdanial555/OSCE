@@ -90,7 +90,7 @@ export const spine: Station = {
       },
       moves: { walk: 'Even steps, but he turns his whole body like a plank.', bendForward: 'He bends from the hips. The lower back stays flat.', bendSide: 'His hand barely slides down the thigh on either side.', wall: 'Heels and bottom touch the wall. The head cannot reach it.', neckMoves: 'Stiff in every direction.', twist: 'He hardly turns to either side.' },
       findings: ['Exaggerated thoracic kyphosis', 'Loss of lumbar lordosis', 'Tender sacroiliac joints on both sides', "Reduced lumbar flexion on Schober's test", 'Increased occiput-to-wall distance', 'Reduced neck movement in all directions', 'Buttock pain on FABER test on both sides', 'Negative straight leg raise on both sides'] }),
-    c({ id: 'spine-disc', name: 'Mr Kumaran', age: 39, stem: 'Mr Kumaran, 39, lifted a washing machine and now has pain shooting down his right leg. Please examine his spine.', heartRate: 84, respRate: 16, diagnosis: 'Lumbar disc prolapse with right sciatica', tender: 'paraR',
+    c({ id: 'spine-disc', name: 'Mr Kumaran', age: 39, stem: 'Mr Kumaran, 39, lifted a washing machine and now has pain shooting down his right leg. Please examine his spine.', heartRate: 84, respRate: 16, diagnosis: 'Lumbar disc prolapse with right sciatica', tender: 'paraR', replies: { askNumb: 'It tingles down the right leg. Toilet is normal.' },
       signs: {
         ...profile('From the side, the lower back is flat. The upper back and neck curves are normal. The spine is straight from behind. No wasting or scars.'),
         'hand:paraR': 'Tight and tender: muscle spasm.', ...schober('Bending forward, the 10 cm between your marks only stretches to 13 cm. He stops because of the pain.'),

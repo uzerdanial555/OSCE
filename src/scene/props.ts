@@ -31,8 +31,35 @@ export class Props {
     this.ring = new Mesh(new RingGeometry(0.03, 0.034, 40), new MeshBasicMaterial({ color: '#FFF3C9', transparent: true, opacity: 0.8, depthTest: false })); this.ring.renderOrder = 5; this.ring.position.z = 0.012;
     this.group.add(this.hand, this.left, this.hammer, this.steth, this.ring);
     this.group.traverse((o) => { if ((o as Mesh).isMesh && o !== this.ring) o.castShadow = true; });
-    this.group.visible = false;
+    this.buildKit(); this.group.visible = false;
   }
+  private kit: Partial<Record<Tool, Group>> = {}; private strip!: Mesh; private glow!: Sprite; private swing = new Group(); private buzz: Object3D[] = [];
+  private buildKit() {
+    const S = (color: string, roughness = 0.45, metalness = 0) => new MeshStandardMaterial({ color, roughness, metalness }), steel = S('#D7DEE2', 0.22, 0.75), M = (g: BufferGeometry, m: MeshStandardMaterial | MeshBasicMaterial, x = 0, y = 0, z = 0) => { const o = new Mesh(g, m); o.position.set(x, y, z); return o; };
+    const add = (t: Tool, rx: number, ry: number, ...o: Object3D[]) => { const g = new Group(), in2 = new Group(); in2.rotation.set(rx, ry, 0); in2.add(...o); g.add(in2); this.kit[t] = g; this.group.add(g); return in2; };
+    // Tendon hammer: a rubber-rimmed disc on a cane, held low and to the right so the tendon stays in view
+    const cane = S('#C99A5B', 0.5), rubber = S('#D8443E', 0.5), head = new Group(); head.add(M(new TorusGeometry(0.023, 0.0075, 10, 28), rubber), M(new CylinderGeometry(0.021, 0.021, 0.009, 24).rotateX(Math.PI / 2), steel)); head.rotation.y = Math.PI / 2; head.position.z = 0.031;
+    const rod = M(new CapsuleGeometry(0.0048, 0.19, 4, 10), cane, 0, -0.115, 0.031), grip = M(new CapsuleGeometry(0.0085, 0.055, 4, 10), S('#2F7A70', 0.6), 0, -0.2, 0.031); this.swing.position.set(0, -0.2, 0.02); const inner = new Group(); inner.position.set(0, 0.2, -0.02); inner.add(head, rod, grip); this.swing.add(inner); add('hammer', 0, 0, this.swing).rotation.z = 0.55;
+    // Pen torch
+    const light = S('#FFF3B8', 0.2); light.emissive = new Color('#FFE48A'); light.emissiveIntensity = 1.4; add('torch', 0.75, 0.35, M(new CylinderGeometry(0.0105, 0.0085, 0.11, 18).rotateX(Math.PI / 2), S('#2B4C7E', 0.35), 0, 0, 0.115), M(new CylinderGeometry(0.0125, 0.0105, 0.024, 18).rotateX(-Math.PI / 2), steel, 0, 0, 0.056), M(new SphereGeometry(0.0095, 14, 10), light, 0, 0, 0.045), M(new RingGeometry(0, 0.001, 3), light));
+    { const { c, t } = label(64, 64), g = c.createRadialGradient(32, 32, 2, 32, 32, 32); g.addColorStop(0, 'rgba(255,250,215,.95)'); g.addColorStop(0.35, 'rgba(255,236,160,.55)'); g.addColorStop(1, 'rgba(255,220,120,0)'); c.fillStyle = g; c.fillRect(0, 0, 64, 64); this.glow = new Sprite(new SpriteMaterial({ map: t, transparent: true, depthTest: false, depthWrite: false })); this.glow.position.z = 0.012; this.kit.torch!.add(this.glow); }
+    // Cotton wool on a stick
+    const fluff = S('#FFFFFF', 0.95), puff = new Group(); for (const [x, y, z, r] of [[0, 0, 0.013, 0.013], [0.008, 0.005, 0.015, 0.0095], [-0.008, 0.004, 0.016, 0.009], [0.002, -0.008, 0.016, 0.009], [0, 0.002, 0.024, 0.0105]]) puff.add(M(new SphereGeometry(r, 12, 8), fluff, x, y, z)); add('cotton', 0.7, 0.3, puff, M(new CapsuleGeometry(0.0022, 0.1, 3, 8).rotateX(Math.PI / 2), S('#D9B57F', 0.7), 0, 0, 0.082));
+    // Neurological pin: a safe plastic tip
+    add('pin', 0.7, 0.3, M(new CylinderGeometry(0.0019, 0.0004, 0.02, 10).rotateX(Math.PI / 2), steel, 0, 0, 0.01), M(new CylinderGeometry(0.0068, 0.0035, 0.018, 14).rotateX(Math.PI / 2), S('#F07FA8', 0.35), 0, 0, 0.028), M(new CapsuleGeometry(0.0062, 0.036, 4, 12).rotateX(Math.PI / 2), S('#FBD3E0', 0.35), 0, 0, 0.058), M(new SphereGeometry(0.009, 12, 10), S('#F07FA8', 0.35), 0, 0, 0.084));
+    // Tuning fork
+    const prong = (s: number) => { const o = M(new CapsuleGeometry(0.0034, 0.082, 4, 8).rotateX(Math.PI / 2), steel, s * 0.0115, 0, 0.108); this.buzz.push(o); return o; }; add('fork', 0.6, 0.3, M(new CylinderGeometry(0.0075, 0.0075, 0.005, 16).rotateX(Math.PI / 2), steel, 0, 0, 0.0025), M(new CylinderGeometry(0.0036, 0.0036, 0.048, 10).rotateX(Math.PI / 2), steel, 0, 0, 0.026), M(new TorusGeometry(0.0115, 0.0034, 8, 16, Math.PI).rotateX(-Math.PI / 2), steel, 0, 0, 0.064), prong(-1), prong(1));
+    // Tape measure
+    const yellow = S('#F4C542', 0.5), ink = S('#1C2B3A', 0.7), ticks = new Group(); for (let i = 0; i < 6; i++) ticks.add(M(new CylinderGeometry(0.0007, 0.0007, i % 2 ? 0.006 : 0.01, 4), ink, -0.002, -0.008 - i * 0.007, 0.0062)); const tongue = M(new RingGeometry(0, 1, 4), yellow); tongue.scale.set(0.012, 0.03, 1); tongue.position.set(0, -0.026, 0.005); (tongue.material as MeshStandardMaterial).side = 2;
+    add('tape', 0, 0, tongue, ticks, M(new CylinderGeometry(0.024, 0.024, 0.02, 26).rotateX(Math.PI / 2), S('#2F7A70', 0.4), 0.004, -0.07, 0.016), M(new CylinderGeometry(0.013, 0.013, 0.022, 20).rotateX(Math.PI / 2), yellow, 0.004, -0.07, 0.016));
+    this.strip = new Mesh(new CylinderGeometry(0.0055, 0.0055, 1, 6), yellow); this.strip.visible = false;
+    // BP cuff rolled up with its bulb; tourniquet as a loop
+    const navy = S('#2B4C7E', 0.85); add('cuff', 0.3, 0.3, M(new CylinderGeometry(0.026, 0.026, 0.06, 22), navy, 0, -0.012, 0.03), M(new TorusGeometry(0.018, 0.0035, 6, 20).rotateX(Math.PI / 2), S('#DCE5EC'), 0, 0.018, 0.03), M(new SphereGeometry(0.014, 12, 10).scale(1, 1.35, 1), S('#23303A', 0.4), 0.045, -0.05, 0.035), M(new CapsuleGeometry(0.003, 0.03, 3, 6).rotateZ(1), S('#23303A', 0.5), 0.03, -0.03, 0.035));
+    add('tourniquet', 0.9, 0, M(new TorusGeometry(0.03, 0.006, 8, 28), S('#E07A3F', 0.45), 0, -0.015, 0.016), M(new SphereGeometry(0.0095, 10, 8), S('#E07A3F', 0.45), 0, -0.046, 0.018));
+  }
+  /** The tape drawn out between two points while measuring. */
+  measure(a: Vector3 | null, b?: Vector3) { this.strip.visible = !!a && !!b && a.distanceTo(b) > 0.012; if (a && b && this.strip.visible) { const d = b.clone().sub(a), n = d.length(); this.strip.position.copy(a).addScaledVector(d, 0.5); this.strip.quaternion.setFromUnitVectors(new Vector3(0, 1, 0), d.normalize()); this.strip.scale.set(1, n, 0.35); } }
+  get tapeStrip() { return this.strip; }
   set(tool: Tool) { this.tool = tool; }
   place(at: Vector3, n: Vector3, camUp: Vector3) {
     const y = camUp.clone().addScaledVector(n, -camUp.dot(n)); if (y.lengthSq() < 1e-4) y.set(0, 0, -1).addScaledVector(n, n.z); y.normalize();
@@ -51,6 +78,10 @@ export class Props {
     this.hand.position.z = 0.03 * (1 - this.press); this.steth.position.z = 0.022 * (1 - this.press);
     this.tapT = Math.max(0, this.tapT - dt * 2.7);
     const q = this.tapT, k = q > 0 ? Math.abs(Math.sin((1 - q) * Math.PI * 2)) : 0.55; this.hammer.rotation.x = -k * 0.35; this.hammer.position.z = 0.03 + k * 0.03;
+    for (const [n, g] of Object.entries(this.kit)) { g!.visible = n === T; g!.position.z = 0.014 * (1 - this.press) * (n === 'hammer' ? 0 : 1); }
+    if (T === 'hammer') { const a = q > 0.72 ? (1 - q) / 0.28 : 1 - Math.max(0, q) / 0.72; this.swing.rotation.x = q > 0 ? 0.55 * (q > 0.72 ? 1 - a : a) : 0.5; }
+    if (T === 'fork') this.buzz.forEach((o, i) => { o.position.x = (i ? 1 : -1) * (0.0115 + Math.sin(this.t * 130) * 0.0011 * this.press); });
+    if (T === 'torch') { this.glow.scale.setScalar(0.05 + 0.05 * this.press); this.glow.material.opacity = 0.45 + 0.5 * this.press; }
     this.ring.scale.setScalar(1 + 0.05 * Math.sin(this.t * 4) + this.press * 0.25);
   }
 }

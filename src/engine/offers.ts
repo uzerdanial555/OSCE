@@ -5,14 +5,14 @@ export const isOffer = (s: Step): boolean => s.need.length === 1 && !!s.need[0].
 
 /** Not on the sheet, but sensible enough that calling them wrong would be unfair. */
 export const NOT_DECOY: Record<string, string[]> = {
-  cvs: ['offerABPI', 'offerBruits'],
-  resp: ['offerHepatomegaly', 'offerPleural', 'offerChestExpansion'],
-  abdo: ['offerHepatomegaly', 'offerAbdoMass', 'offerBruits'],
+  cvs: ['offerABPI', 'offerBruits', 'offerUpperPulses', 'offerArterial', 'offerAAA'],
+  resp: ['offerHepatomegaly', 'offerPleural', 'offerChestExpansion', 'offerSupraclavicular'],
+  abdo: ['offerHepatomegaly', 'offerAbdoMass', 'offerBruits', 'offerAAA', 'offerSupraclavicular', 'offerHerniaCause'],
   cranial: ['offerVitals'],
-  ulneuro: ['offerNeurovascular', 'offerFundoscopy'],
-  llneuro: ['offerFundoscopy', 'offerPR', 'offerSpinePercussion'],
-  hand: ['offerPsoriasis', 'offerEntheses', 'offerNeuro'],
-  spine: ['offerOtherJoints', 'offerSpinePercussion'],
+  ulneuro: ['offerNeurovascular', 'offerFundoscopy', 'offerSpinePercussion', 'offerJawJerk', 'offerSmell', 'offerCorneal', 'offerVitals'],
+  llneuro: ['offerFundoscopy', 'offerPR', 'offerSpinePercussion', 'offerJawJerk', 'offerSmell', 'offerCorneal', 'offerPulses', 'offerArterial', 'offerABPI', 'offerVitals'],
+  hand: ['offerPsoriasis', 'offerEntheses', 'offerNeuro', 'offerVitals'],
+  spine: ['offerOtherJoints', 'offerSpinePercussion', 'offerPR', 'offerNeurovascular', 'offerPulses', 'offerArterial', 'offerABPI', 'offerAAA', 'offerVitals'],
 };
 
 /** Every offer this station wants plus decoys it does not, 10 to 12 cards, shuffled. Empty if it wants none. */
