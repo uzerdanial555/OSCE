@@ -3,7 +3,7 @@ import { chromium } from 'playwright-core';
 import { createServer } from 'vite';
 import { writeFileSync } from 'node:fs';
 const args = process.argv.slice(2), write = args.includes('--write'), cases = args.filter((a) => !a.startsWith('--')); if (!cases.length) cases.push('cvs-as');
-const server = await createServer({ server: { port: 0, host: '127.0.0.1' }, logLevel: 'error' }); await server.listen();
+const server = await createServer({ server: { port: 0, host: '127.0.0.1', hmr: false, watch: null }, logLevel: 'error' }); await server.listen();
 const base = `http://127.0.0.1:${server.httpServer.address().port}/src/scene/demo.html`;
 const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox'] });
 const REGION = new Set(['chest', 'abdomen', 'back', 'hands']), nine = ['rhc', 'epigastric', 'lhc', 'lumbarR', 'umbilical', 'lumbarL', 'rif', 'suprapubic', 'lif'];

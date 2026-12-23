@@ -5,7 +5,7 @@ import { createServer } from 'vite';
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync } from 'node:fs';
 const [out, size, cols, ...shots] = process.argv.slice(2), [width, height] = size.split('x').map(Number), dir = mkdtempSync('/tmp/sheet-');
-const server = await createServer({ server: { port: 0, host: '127.0.0.1' }, logLevel: 'error' }); await server.listen();
+const server = await createServer({ server: { port: 0, host: '127.0.0.1', hmr: false, watch: null }, logLevel: 'error' }); await server.listen();
 const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox'] });
 const page = await browser.newPage({ viewport: { width, height } }); page.on('pageerror', (e) => console.log('ERR', e.message)); await page.goto(`http://127.0.0.1:${server.httpServer.address().port}/src/scene/demo.html?bare&hold`); await page.waitForFunction('window.ready');
 const files = []; let last = '', most = 0;

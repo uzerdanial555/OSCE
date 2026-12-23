@@ -37,8 +37,8 @@ const SIDED: Record<string, string> = {
   carotid: 'carotid', flank: 'flank', nodes: 'side of the neck, along the lymph nodes', si: 'sacroiliac joint', para: 'muscles just % of the spine', forehead: '% side of the forehead', palm: 'palm',
   biceps: 'biceps tendon, at the elbow crease', triceps: 'triceps tendon, behind the elbow', supinator: 'supinator tendon, thumb side of the forearm',
   patella: 'patellar tendon, just below the knee', achilles: 'Achilles tendon', mcp: 'knuckles', pip: 'middle finger joints', dip: 'end finger joints',
-  c5: 'outer upper arm (C5)', c6: 'thumb (C6)', c7: 'middle finger (C7)', c8: 'little finger (C8)', t1: 'inner forearm (T1)',
-  l2: 'upper thigh (L2)', l3: 'inner knee (L3)', l4: 'inner shin (L4)', l5: 'top of the foot (L5)', s1: 'outer edge of the foot (S1)',
+  c5: 'outer side of the % upper arm (C5)', c6: 'thumb (C6)', c7: 'middle finger (C7)', c8: 'little finger (C8)', t1: 'inner side of the % forearm (T1)',
+  l2: 'top of the % thigh (L2)', l3: 'inner side of the % knee (L3)', l4: 'inner side of the % shin (L4)', l5: 'top of the % foot (L5)', s1: 'outer edge of the % foot (S1)',
   femoral: 'femoral pulse, in the groin', popliteal: 'back of the % knee', postTibial: 'posterior tibial pulse, behind the ankle bone', dorsalis: 'dorsalis pedis pulse, on top of the foot',
   gsv: 'great saphenous vein, up the inner leg', ssv: 'small saphenous vein, up the calf', sfj: 'saphenofemoral junction, in the groin', groin: 'groin',
 };

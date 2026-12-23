@@ -104,7 +104,7 @@ async function sheet(page, station, shot, errors) {
   if (missed.length) errors.push(`missed: ${missed.join(' / ')}`);
   const unsafe = await page.$$eval('.report .why li', (xs) => xs.map((x) => x.textContent));
   if (unsafe.length) errors.push(`the guide led to an unsafe act: ${unsafe.join(' / ')}`);
-  console.log((await page.innerText('.layer')).replace(/\n+/g, ' | ').slice(0, 260));
+  console.log((await page.innerText('.layer')).replace(/\n+/g, ' | ').slice(0, 330));
 }
 async function close(page, station, errors) {
   if (errors.length) failed++;

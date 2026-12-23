@@ -120,14 +120,14 @@ export function createScene(canvas: HTMLCanvasElement): SceneAPI & { /** test he
     if (!patient) return; sync();
     const p = ctx.pose, lat = Math.abs(patient.goalRoll) > 0.45, v = ctx.view;
     const up = upright(p), sharp = tool === 'cotton' || tool === 'pin' || tool === 'fork';
-    if (up || v === 'arms') patient.setArm(v === 'arms' ? (manikin ? 'armpit' : sharp ? 'bare' : 'show') : ctx.armsOut ? 'out' : patient.dress.lap.visible && patient.onPillow ? 'pillow' : v === 'hands' ? 'offer' : p === 'standing' ? 'hang' : 'lap');
+    if (up || v === 'arms') patient.setArm(v === 'arms' ? (manikin ? 'armpit' : sharp ? 'bare' : 'show') : ctx.armsOut ? 'out' : patient.dress.lap.visible && patient.onPillow ? 'pillow' : v === 'hands' ? 'offer' : v === 'chest' ? 'clear' : p === 'standing' ? 'hang' : 'lap');
     else patient.setArm(lat ? 'lateral' : ctx.armsOut ? 'out' : v === 'hands' ? 'offer' : p === 'sitForward' && patient.goalSit > 0.4 ? 'hug' : v === 'chest' || v === 'abdomen' || v === 'kneel' ? 'clear' : 'rest');
     patient.setLegs();
   }
   /** Tells the patient and the camera presets what the student is doing. */
   function sync() {
     if (!patient) return; const v = ctx.view, joints = exposure === 'sleeves' && ctx.pose === 'sitEdge';
-    patient.env = { view: v, pose: ctx.pose, act: ctx.act, exposed: ctx.exposed, exposure, manikin, joints, goitre: patient.look.goitre > 0 }; patient.tool = tool;
+    patient.env = { view: v, pose: ctx.pose, act: ctx.act, exposed: ctx.exposed, exposure, manikin, joints, goitre: patient.look.goitre > 0, pulses: !!theCase?.signs['hand:femoralR'], wounds: !!theCase?.signs['cotton:shinR'] }; patient.tool = tool;
     patient.goalEdge = ctx.pose === 'sitEdge' ? 1 : 0; patient.goalStand = ctx.pose === 'standing' ? 1 : 0;
     patient.dress.lap.visible = joints && patient.edge > 0.8; patient.head.pinUp(upright(ctx.pose) || v === 'back' || v === 'behind');
   }
@@ -168,7 +168,7 @@ export function createScene(canvas: HTMLCanvasElement): SceneAPI & { /** test he
   function endAct() { if (!ctx.act) return; delete ctx.act; actLeft = 0; ward.wall.visible = false; if (patient) { patient.setAct(null, null); sync(); } }
   function setAct(a: Act | null, note?: { weakSide?: 'R' | 'L' }) {
     abort(); idle = 0; if (!a) { endAct(); refreshArms(); return; } if (!patient) return;
-    if (ARM_ACTS.has(a)) { ctx.armsOut = false; armsLeft = 0; } patient.figure4 = null; ctx.act = a; actLeft = 20;
+    if (ARM_ACTS.has(a)) { ctx.armsOut = false; armsLeft = 0; } patient.figure4 = null; ctx.act = a; actLeft = ['followFinger', 'fixate', 'fingerNose'].includes(a) ? 60 : 20; // tracking a finger takes several goes
     if (!allowed(a, ctx.pose)) applyPose(NEEDS[a]!); patient.setAct(a, note?.weakSide ?? null); refreshArms(); ward.wall.visible = a === 'wall';
     if (a === 'wall') { const at = patient.still(0, 0, -0.165); ward.wall.position.set(at.x, 0, at.z); }
   }
@@ -251,7 +251,8 @@ export function createScene(canvas: HTMLCanvasElement): SceneAPI & { /** test he
       a.gesture = 'drag'; a.dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : dy > 0 ? 'down' : 'up';
       const to = target === 'gown' ? null : pick(q.cx, q.cy, t);
       if (q.moved) trace(q, q.cx, q.cy);
-      if (to && linked(target, to.target)) { a.gesture = 'link'; a.to = to.target; }
+      // lifting the skin over a lump is an upward pull, even if it is let go at the rim
+      if (to && linked(target, to.target) && !(target === 'lump' && a.dir === 'up')) { a.gesture = 'link'; a.to = to.target; }
       const net = Math.hypot(dx, dy), fields = new Set(q.path.filter((x) => x.startsWith('field'))).size;
       if (canWiggle(target) && q.turns > 0 && net < q.len * 0.6 && fields < 2) { a.gesture = 'wiggle'; delete a.to; }
       a.path = q.path.slice();
@@ -289,8 +290,10 @@ export function createScene(canvas: HTMLCanvasElement): SceneAPI & { /** test he
     profs.group.visible = ['side', 'foot', 'footLow'].includes(ctx.view) && rig.goalPos.z > -0.4 && rig.goalPos.x < 0.7;
     profs.gather(ctx.view, W < H);
     const away = rig.goalPos.z < -0.6 || rig.goalPos.x > 0.6; ward.fill.intensity += ((away ? 2.8 : 1) - ward.fill.intensity) * 0.15;
-    ward.fill.position.copy(camera.position); ward.fill.position.y += 1.2; ward.fill.target = ward.spot.target;
-    const d = ward.dispenser.position.clone().setY(0.95), far = Math.max(4.6, rig.goalPos.distanceTo(rig.goalFocus) + 1); (scene.fog as Fog).near = far; (scene.fog as Fog).far = far + 5.4; if (ward.bear && (ctx.view === 'legs' || ctx.view === 'feet')) ward.bear.visible = false;
+    const close = manikin && exposure === 'legs' && ctx.view === 'abdomen'; if (close) ward.fill.intensity += (1.5 - ward.fill.intensity) * 0.2;
+    ward.fill.position.copy(camera.position); ward.fill.position.y += close ? 1.0 : 1.2; if (close) ward.fill.position.addScaledVector(new Vector3().setFromMatrixColumn(camera.matrixWorld, 0), -1.1); // from the side, so a swelling casts a clear edge
+    ward.fill.target = ward.spot.target;
+    const d = ward.dispenser.position.clone().setY(0.95), far = Math.max(4.6, rig.goalPos.distanceTo(rig.goalFocus) + 1); (scene.fog as Fog).near = far; (scene.fog as Fog).far = far + 5.4; if (ward.bear && (ctx.view === 'legs' || ctx.view === 'feet')) ward.bear.visible = false; if (upright(ctx.pose) && (ctx.view === 'behind' || ctx.view === 'back')) for (const c of ward.clutter) if (c.p.x < -0.5) c.o.visible = false;
     ward.wall.visible = ctx.act === 'wall' && ctx.view !== 'behind' && ctx.view !== 'back'; ward.dispenser.visible = ctx.view === 'side' || ctx.view === 'foot' || !blocked(d, 0.4);
   }
   function hintDir(): { x: number; y: number } | null {

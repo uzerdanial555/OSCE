@@ -337,7 +337,7 @@ export function talkRound(o: TalkRoundOptions): { el: HTMLElement; stop(): void 
     if (easy) {
       if (g && phase === 'ask') {
         // engine.guide() may have just dealt the wanted card
-        if (!dock.querySelector(`[data-card="${g.card.id}"]`)) { glowing = g.card.id; showHand(); return; }
+        if (!dock.querySelector(`[data-card="${g.card.id}"]`)) { glowing = g.card.id; guideKey = ''; showHand(); return; }
         glowing = g.card.id;
         light();
       }

@@ -25,7 +25,7 @@ export function phraseFor(act: Act, station: Station, step?: Step): string | und
 /** He cannot do these from where he is, so asking also moves him. */
 export const ACT_POSE: Partial<Record<Act, Pose>> = {
   romberg: 'standing', walk: 'standing', tandem: 'standing', bendForward: 'standing', bendSide: 'standing', wall: 'standing', tiptoe: 'standing',
-  legsUp: 'supine', legsDown: 'sitEdge',
+  legsUp: 'supine', heelShin: 'supine', legsDown: 'sitEdge',
 };
 
 /** Which side the movement should fail on. Only when this case's own words for the movement name a side. */

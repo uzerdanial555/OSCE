@@ -47,7 +47,7 @@ export function perform(act: Act, g: Goals, s: Scene) {
     case 'eyesShut': F.shut = 1; break;
     case 'farNear': { const near = smooth(0.42, 0.55, (t / 4.2) % 1) * smooth(1, 0.94, (t / 4.2) % 1); F.converge = near; F.far = 1 - near; break; }
     case 'followFinger': break;
-    case 'fixate': F.cover = s.coverSide; each((a, side) => { if (side !== s.coverSide) return; a.w.set(side * 0.15, 0.68, 0.17); a.f.set(-side * 0.55, 0.85, 0.12); a.p.set(-side * 0.1, 0.05, -1); a.e.set(side, -0.75, 0.1); a.along = 0; }); break;
+    case 'fixate': F.cover = s.coverSide; each((a, side) => { if (side !== s.coverSide) return; a.w.set(side * 0.118, 0.688, 0.185); a.f.set(-side * 0.5, 0.88, 0.02); a.p.set(-side * 0.1, 0.05, -1); a.e.set(side, -0.75, 0.1); a.along = 0; }); break;
     case 'faceMoves': { const u = (t / 6) % 1; F.shut = pulse(u, 0.02, 0.32) * 1.3; F.puff = pulse(u, 0.36, 0.64); F.teeth = pulse(u, 0.68, 0.98); break; }
     case 'bite': break;
     case 'ah': F.ah = 1; T.nod = -0.12; break;
@@ -87,7 +87,7 @@ export function perform(act: Act, g: Goals, s: Scene) {
       each((a, d) => {
         a.along = 0; a.e.set(d, -0.7, -0.1);
         if (cap && d > 0) { a.w.set(0.095, 0.255, 0.27); a.f.set(-0.72, 0.1, 0.66); a.p.set(-0.6, 0.12, -0.66); a.h = [1, 0, 0, 0, 0]; }
-        else if (cap) { const tw = Math.sin(t * 6) * 0.45; a.w.set(-0.06, 0.41, 0.24); a.f.set(0.5 + tw * 0.4, -0.72, 0.42); a.p.set(0.4, -0.4, -0.5 + tw); a.h = [0.9, 0, 0, 0, 0]; }
+        else if (cap) { const tw = Math.sin(t * 6) * 0.45; a.w.set(-0.075, 0.475, 0.235); a.f.set(0.5 + tw * 0.4, -0.72, 0.42); a.p.set(0.4, -0.4, -0.5 + tw); a.h = [0.9, 0, 0, 0, 0]; }
         else if (d > 0) { a.w.set(0.125, 0.24, 0.24); a.f.set(-0.6, 0, 0.8); a.p.set(0, 1, 0.05); }
         else { const q = ease(tri((u - 0.58) / 0.42)); a.w.set(-0.045, 0.34 + (1 - q) * 0.08, 0.255); a.f.set(0.62, -0.6, 0.55); a.p.set(0.3, -0.5, -0.8); a.h = [0.75, 0, 0, 0, 0]; }
       });
@@ -122,7 +122,7 @@ export function perform(act: Act, g: Goals, s: Scene) {
       each((a, d) => { const w = Math.sin(ph + (d < 0 ? 0 : Math.PI)) * (tan ? 0 : stiff ? 0.05 : 0.17); a.w.set(d * (tan ? 0.4 : 0.25), tan ? 0.13 : 0.0 + Math.abs(w) * 0.12, w); a.f.set(d * (tan ? 0.5 : 0), -1, w * 1.5); a.p.set(-d, tan ? -1 : 0, 0.1); a.e.set(d * 0.4, 0, -1); a.along = 0.6; });
       g.quick = 18; break;
     }
-    case 'legsUp': g.legs.forEach((l, i) => { const a = 1.12, d = i ? 1 : -1; l.a.set(d * 0.085, -Math.cos(a) * 0.752, Math.sin(a) * 0.752); l.pole.set(d * 0.15, Math.sin(a), Math.cos(a)); l.pitch = 0.05; l.yaw = 0.1; }); break;
+    case 'legsUp': g.legs.forEach((l, i) => { const a = 1.12, d = i ? 1 : -1; l.a.set(d * 0.16, -Math.cos(a) * 0.752, Math.sin(a) * 0.752); l.pole.set(d * 0.15, Math.sin(a), Math.cos(a)); l.pitch = 0.05; l.yaw = 0.1; }); break;
     case 'legsDown': break;
     case 'tiptoe': { const k = ease(tri(t / 1.9)); T.rise = k * 0.066; g.legs.forEach((l) => { l.pitch = k * 0.56; }); g.quick = 14; break; }
     case 'bendForward': { const hip = stiff ? 0.85 : sore ? 0.55 : 1.05, sp = stiff ? 0.02 : sore ? 0.12 : 0.3; T.bend = hip; T.curl = sp; T.nod = 0.25; hang(hip + sp * 2, 0, 0); break; }

@@ -10,7 +10,7 @@ const v = (x: number, y: number, z: number) => new Vector3(x, y, z);
 const T = (s: string, r: boolean) => `${s}${r ? 'R' : 'L'}` as Target;
 
 /** Everything the meaning of a press depends on besides the spot. */
-export interface Env { view: View; pose: Pose; act?: Act; exposed: boolean; exposure: Station['exposure']; manikin: boolean; joints: boolean; goitre: boolean }
+export interface Env { view: View; pose: Pose; act?: Act; exposed: boolean; exposure: Station['exposure']; manikin: boolean; joints: boolean; goitre: boolean; /** this case has leg pulses to feel / wounds to test with cotton */ pulses: boolean; wounds: boolean }
 export type Press = Exclude<Tool, 'move'>;
 export const STANDING_STILL = new Set<Act>(['romberg', 'walk', 'tandem']);
 export const upright = (p: Pose) => p === 'sitEdge' || p === 'standing';
@@ -18,7 +18,7 @@ export const upright = (p: Pose) => p === 'sitEdge' || p === 'standing';
 type Front = (x: number, y: number, dir?: number) => Vector3;
 type Around = (y: number, deg: number, side: number) => Vector3;
 
-export function newAnchors(A: Partial<Record<Target, Anchor[]>>, o: { front: Front; around: Around; cat: boolean; limb: number }) {
+export function newAnchors(A: Partial<Record<Target, Anchor[]>>, o: { front: Front; around: Around; cat: boolean; limb: number; breast: boolean }) {
   const { front, around, cat, limb: W } = o, put = (t: Target, part: Part, r: number, ...p: Vector3[]) => { A[t] = p.map((q) => ({ part, p: q, r })); }, back = (x: number, y: number) => front(x, y, -1);
   for (const right of [true, false]) {
     const s = right ? -1 : 1, P = (n: string) => `${n}${right ? 'R' : 'L'}` as Part, at = (n: string, part: string, r: number, ...p: Vector3[]) => put(T(n, right), P(part), r, ...p);
@@ -33,15 +33,15 @@ export function newAnchors(A: Partial<Record<Target, Anchor[]>>, o: { front: Fro
     at('c7', 'hand', 0.05, v(s * 0.0135, -0.142, 0.014), v(s * 0.0135, -0.142, -0.006)); at('c8', 'hand', 0.045, v(-s * 0.036, -0.122, 0.012), v(-s * 0.036, -0.122, -0.008));
     at('fingers', 'hand', 0.06, v(0, -0.135, 0.014), v(0, -0.135, -0.008), v(0, -0.105, -0.014)); at('mcp', 'hand', 0.06, v(0, -0.083, -0.015), v(0, -0.083, 0.016)); at('pip', 'hand', 0.06, v(0, -0.121, -0.011), v(0, -0.121, 0.015)); at('dip', 'hand', 0.06, v(0, -0.154, -0.004), v(0, -0.154, 0.017));
     // leg
-    at('hip', 'thigh', 0.09, v(s * 0.075, -0.02, 0.03), v(s * 0.05, -0.025, 0.065)); at('knee', 'shin', 0.075, v(0, 0.012, 0.052), v(-s * 0.04, 0.01, 0.024), v(s * 0.045, 0.01, 0.02));
+    at('hip', 'thigh', 0.09, v(s * 0.075, -0.02, 0.03), v(s * 0.05, -0.025, 0.065)); at('knee', 'shin', 0.075, v(0, 0.012, 0.052), v(s * 0.045, 0.01, 0.02), v(-s * 0.038, 0.03, 0.028));
     at('patella', 'shin', 0.08, v(0, -0.036, 0.05)); at('achilles', 'shin', 0.075, v(-s * 0.022, -SHIN + 0.032, -0.03), v(0, -SHIN + 0.03, -0.038));
     at('ankle', 'shin', 0.055, v(0, -SHIN + 0.052, 0.038), v(s * 0.036, -SHIN + 0.03, 0.008), v(-s * 0.036, -SHIN + 0.03, 0.01));
     at('sole', 'foot', 0.065, v(s * 0.012, -0.076, 0.045)); at('heel', 'foot', 0.05, v(0, -0.071, -0.028), v(0, -0.05, -0.05), v(-s * 0.034, -0.052, -0.02), v(s * 0.034, -0.052, -0.02));
-    at('bigToe', 'foot', 0.036, v(-s * 0.032, -0.05, 0.135), v(-s * 0.031, -0.046, 0.122)); at('toes', 'foot', 0.045, v(s * 0.014, -0.052, 0.128), v(s * 0.014, -0.047, 0.116));
+    at('bigToe', 'foot', 0.044, v(-s * 0.032, -0.05, 0.135), v(-s * 0.031, -0.046, 0.122)); at('toes', 'foot', 0.045, v(s * 0.014, -0.052, 0.128), v(s * 0.014, -0.047, 0.116));
     at('l2', 'thigh', 0.13, v(0, -0.15, 0.068 + W), v(s * 0.02, -0.215, 0.07)); at('l3', 'thigh', 0.1, v(-s * 0.036, -0.335, 0.04), v(-s * 0.05, -0.335, 0.012)); at('l4', 'shin', 0.11, v(-s * 0.034, -0.215, 0.03), v(-s * 0.04, -0.215, 0.008));
-    at('l5', 'foot', 0.05, v(s * 0.004, -0.026, 0.062)); at('s1', 'foot', 0.05, v(s * 0.034, -0.052, 0.008), v(s * 0.037, -0.055, 0.04));
-    put(T('femoral', right), 'torso', 0.065, front(s * 0.066, -0.022), front(s * 0.066, -0.05)); put(T('sfj', right), 'torso', 0.075, front(s * 0.062, -0.052), front(s * 0.066, -0.035));
-    at('popliteal', 'shin', 0.062, v(-s * 0.041, -0.018, -0.026), v(0, -0.004, -0.053), v(0, -0.02, -0.056)); at('postTibial', 'shin', 0.05, v(-s * 0.036, -SHIN + 0.012, -0.014), v(-s * 0.026, -SHIN + 0.014, -0.028));
+    at('l5', 'foot', 0.05, v(-s * 0.004, -0.026, 0.07)); at('s1', 'foot', 0.05, v(s * 0.034, -0.042, 0.014), v(s * 0.037, -0.05, 0.04));
+    put(T('femoral', right), 'torso', 0.065, front(s * 0.066, -0.022), front(s * 0.066, -0.05)); put(T('sfj', right), 'torso', 0.075, front(s * 0.062, -0.052), front(s * 0.066, -0.035)); A[T('sfj', right)]!.push({ part: P('thigh'), p: v(-s * 0.012, -0.075, 0.085), r: 0.075 }, { part: P('thigh'), p: v(s * 0.055, -0.08, 0.06), r: 0.075 }, { part: P('thigh'), p: v(s * 0.08, -0.08, 0.0), r: 0.075 });
+    at('popliteal', 'shin', 0.075, v(-s * 0.045, -0.024, -0.012), v(0, -0.004, -0.053), v(0, -0.02, -0.056)); at('postTibial', 'shin', 0.05, v(-s * 0.037, -SHIN + 0.01, -0.006), v(-s * 0.03, -SHIN + 0.012, -0.024));
     at('dorsalis', 'foot', 0.05, v(-s * 0.006, -0.018, 0.052));
     A[T('gsv', right)] = [{ part: P('shin'), p: v(-s * 0.044, -0.12, 0.004), r: 0.075 }, { part: P('thigh'), p: v(-s * 0.052, -0.25, 0.03), r: 0.085 }, { part: P('shin'), p: v(-s * 0.036, -0.27, 0.014), r: 0.06 }];
     at('ssv', 'shin', 0.075, v(0, -0.135, -0.064), v(0, -0.21, -0.052));
@@ -50,14 +50,15 @@ export function newAnchors(A: Partial<Record<Target, Anchor[]>>, o: { front: Fro
     put(T('eye', right), H, 0.05, h(0.047, 0.012, 0.12)); put(T('forehead', right), H, 0.06, h(0.045, 0.085, 0.1)); put(T('cheek', right), H, 0.05, h(0.074, -0.03, 0.092)); put(T('jaw', right), H, 0.055, h(0.066, -0.094, 0.062));
     put(T('ear', right), H, 0.05, cat ? h(0.085, 0.15, 0.0) : h(0.128, -0.005, 0.004), ...(cat ? [h(0.08, 0.13, 0.01)] : [h(0.12, -0.008, 0.02)]));
     // neck and back
-    put(T('thyroid', right), 'torso', 0.045, around(0.588, 36, s), around(0.6, 118, s)); put(T('nodes', right), 'torso', 0.045, around(0.632, 62, s), around(0.625, 78, s), around(0.625, 100, s));
+    put(T('thyroid', right), 'torso', 0.045, around(0.588, 36, s), around(0.6, 118, s)); put(T('nodes', right), 'torso', 0.055, around(0.632, 62, s), around(0.625, 78, s), around(0.625, 100, s));
     put(T('si', right), 'torso', 0.055, back(s * 0.062, 0.03)); put(T('para', right), 'torso', 0.065, back(s * 0.062, 0.215), back(s * 0.062, 0.3));
     // in the air in front of him
     put(`fieldU${right ? 'R' : 'L'}`, 'chest', 0.09, v(s * 0.17, 0.915, 0.33)); put(`fieldL${right ? 'R' : 'L'}`, 'chest', 0.09, v(s * 0.17, 0.655, 0.33));
     // manikin
     const b = right ? 'breastR' : 'breastL', cx = 0.083, cy = 0.395, d = 0.037; const br = (k: string, x: number, y: number) => put(`${b}${k}` as Target, 'torso', 0.055, front(s * x, y));
     br('C', cx, cy); br('UO', cx + d, cy + d); br('UI', cx - d, cy + d); br('LO', cx + d, cy - d); br('LI', cx - d, cy - d);
-    put(T('groin', right), 'torso', 0.045, front(s * 0.058, -0.03));
+    if (o.breast) put(T('axilla', right), 'torso', 0.055, around(0.45, 58, s), around(0.45, 46, s));
+    put(T('groin', right), 'torso', 0.045, front(s * 0.056, -0.036));
   }
   put('thyroidMid', 'torso', 0.036, front(0, 0.598), back(0, 0.612)); put('sternum', 'torso', 0.045, front(0, 0.497));
   put('spineC', 'torso', 0.06, back(0, 0.598), around(0.598, 120, 1), around(0.598, 120, -1)); put('spineT', 'torso', 0.075, back(0, 0.4), back(0, 0.44)); put('spineL', 'torso', 0.055, back(0, 0.15), back(0, 0.17));
@@ -85,11 +86,12 @@ export function choices(part: Part, p: Vector3, tool: Press, e: Env): { list: Ta
       if (tool === 'hammer') return { list: S('biceps', 'triceps'), else: S('upperArm')[0] };
       if (sharp) return { list: S('c5'), else: S('upperArm')[0] };
       if (tool === 'look') return { list: e.act === 'elbows' ? S('elbow', 'upperArm') : S('shoulder', 'upperArm'), else: S('upperArm')[0] };
-      return { list: [], else: S('upperArm')[0] };
+      return { list: tool === 'cuff' ? S('biceps') : [], else: S('upperArm')[0] };
     case 'foreR': case 'foreL': {
       const d = Math.abs(p.y + FORE), wrist = e.view === 'arms' ? 0.066 : 0.1;
       if (tool === 'hand' && covered && e.exposure === 'sleeves' && d > wrist) return { list: [], else: 'gown' };
       if (tool === 'hammer') return { list: S('biceps', 'triceps', 'supinator', 'wrist'), else: S('foreArm')[0] };
+      if (tool === 'cuff') return { list: S('biceps'), else: S('foreArm')[0] };
       if (sharp) return { list: S('t1'), else: S('foreArm')[0] };
       if (tool === 'look') return d < 0.12 && e.view !== 'arms' ? { list: [], else: 'hands' } : far ? { list: [], else: null } : { list: e.act === 'elbows' ? S('elbow') : [], else: S('foreArm')[0] };
       if (d < wrist) return { list: [], else: S('wrist')[0] };
@@ -115,24 +117,25 @@ export function choices(part: Part, p: Vector3, tool: Press, e: Env): { list: Ta
         return { list: e.pose === 'standing' ? S('gsv', 'ssv') : [], else: whole };
       }
       if (sharp) {
+        if (e.wounds && tool === 'cotton' && !thigh) return { list: foot ? S('sole', 'heel', 'toes', 'bigToe', 'ankle') : S('ankle'), else: foot ? S('ankle')[0] : whole };
         const plant = e.view === 'feet' && tool === 'cotton' && !up;
         return foot ? { list: plant ? S('sole', 'heel', 'toes', 'bigToe', 'ankle') : S('bigToe', 'l5', 's1'), else: 'feet' } : thigh ? { list: S('l2', 'l3'), else: 'legs' } : { list: e.view === 'feet' && tool === 'cotton' ? S('ankle') : S('l3', 'l4'), else: whole };
       }
       if (tool === 'hammer') return { list: S('patella', 'achilles', ...(foot ? ['sole', 'heel'] : [])), else: whole };
       if (tool === 'percuss' || tool === 'tourniquet') return thigh && p.y > -0.15 ? { list: [], else: S('sfj')[0] } : { list: tool === 'percuss' ? S('popliteal') : S('knee', 'gsv'), else: tool === 'tourniquet' && thigh ? S('gsv')[0] : whole };
       if (tool !== 'hand') return { list: [], else: whole };
-      const pulses = legsBare && !neuro;
-      if (thigh) return p.y > -0.12 ? { list: hipList(e, neuro, r), else: S('hip')[0] } : { list: e.pose === 'standing' ? S('gsv', 'knee') : S('knee'), else: e.pose === 'standing' ? S('gsv')[0] : 'legs' };
+      const pulses = e.pulses && !neuro;
+      if (thigh) return p.y > -0.12 ? { list: hipList(e, neuro, r), else: S('hip')[0] } : { list: e.pose === 'standing' ? S('gsv', 'knee') : pulses ? S('knee', 'popliteal') : S('knee'), else: e.pose === 'standing' ? S('gsv')[0] : 'legs' };
       if (foot) return { list: e.view === 'feet' ? S('bigToe', 'toes', 'sole', 'heel', 'ankle') : pulses ? S('dorsalis', 'postTibial', 'ankle', 'bigToe', 'toes') : S('ankle', 'bigToe', 'sole', 'heel'), else: S('ankle')[0] };
       if (e.pose === 'standing') return { list: S('gsv', 'ssv', 'knee', 'popliteal'), else: whole };
       if (legsBare || ((e.view === 'legs' || e.view === 'feet') && e.pose === 'supine')) return { list: pulses ? S('popliteal', 'postTibial', 'ankle', 'knee', 'shin') : S('knee', 'ankle', 'shin'), else: whole };
       return { list: [], else: whole };
     }
     case 'torso': {
-      const back = p.z < -0.045 || (p.z < -0.02 && p.y > 0.55 && e.view === 'behind');
-      if (p.y > 0.545 && (!back || p.y > 0.57)) { // neck
+      const back = p.z < -0.045 || (p.z < 0.03 && p.y > 0.53 && e.view === 'behind');
+      if (p.y > 0.545 && (!back || p.y > (e.pose === 'sitEdge' ? 0.53 : 0.57))) { // neck
         if (tool === 'look') return { list: [], else: 'neck' };
-        if (e.view === 'behind' || (back && up)) return e.pose === 'standing' || tool !== 'hand' ? { list: [], else: 'spineC' } : { list: [], else: Math.abs(p.x) < 0.017 ? 'thyroidMid' : p.x < 0 ? 'thyroidR' : 'thyroidL' };
+        if (e.view === 'behind' || (back && up)) return e.pose === 'standing' || tool !== 'hand' ? { list: [], else: 'spineC' } : { list: [], else: Math.abs(p.x) < 0.02 ? 'thyroidMid' : p.x < 0 ? 'thyroidR' : 'thyroidL' };
         if (e.pose === 'sitEdge' || e.goitre) return { list: ['trachea', 'thyroidMid', ...both('thyroid', 'nodes')], else: 'neck' };
         return null; // as before
       }
@@ -153,7 +156,7 @@ export function choices(part: Part, p: Vector3, tool: Press, e: Env): { list: Ta
         if (tool === 'hand' && (legsBare || e.view === 'legs')) return { list: hipList(e, neuro, p.x < 0), else: T('hip', p.x < 0) };
         if (tool === 'percuss' || tool === 'tourniquet') return legsBare ? { list: [], else: T('sfj', p.x < 0) } : null;
       }
-      if (tool === 'percuss' && (e.goitre || e.pose === 'sitEdge') && p.y > 0.475 && Math.abs(p.x) < 0.05) return { list: [], else: 'sternum' };
+      if ((tool === 'percuss' || tool === 'cuff') && (e.goitre || up) && p.y > 0.475 && Math.abs(p.x) < 0.05) return { list: [], else: 'sternum' };
       return null;
     }
     case 'head': {
@@ -169,7 +172,7 @@ export function choices(part: Part, p: Vector3, tool: Press, e: Env): { list: Ta
   }
 }
 const groin = (tool: Press): { list: Target[]; else: Target | null } => tool === 'hand' || tool === 'percuss' ? { list: ['pubicTubercle', 'asis', 'deepRing', 'groinR', 'groinL', 'scrotum'], else: null } : { list: ['groinR', 'groinL', 'scrotum'], else: 'legs' };
-const hipList = (e: Env, neuro: boolean, r: boolean): Target[] => e.exposure !== 'legs' || neuro ? [T('hip', r)] : [T('hip', r), T(e.pose === 'standing' || e.act === 'cough' ? 'sfj' : 'femoral', r)];
+const hipList = (e: Env, neuro: boolean, r: boolean): Target[] => e.exposure !== 'legs' || neuro || (!e.pulses && e.pose !== 'standing' && e.act !== 'cough') ? [T('hip', r)] : [T('hip', r), T(e.pose === 'standing' || e.act === 'cough' ? 'sfj' : 'femoral', r)];
 
 /** Joints, tendons and lumps can be worked back and forth; on the chest, belly and back a rub stays a drag. */
 const RUB = /^(wrist|foreArm|elbow|shoulder|fingers|thumb|mcp|pip|dip|palm|hip|knee|ankle|bigToe|toes|heel|sole|field|lump|shin|upperArm|jaw|cheek)/;

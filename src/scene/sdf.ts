@@ -1,5 +1,5 @@
 /** Tiny signed-distance toolkit: soft vinyl shapes are blended as SDFs, then meshed once with surface nets. */
-import { BufferAttribute, BufferGeometry, Color } from 'three';
+import { BufferAttribute, BufferGeometry, Color, MeshStandardMaterial } from 'three';
 
 export type Sdf = (x: number, y: number, z: number) => number;
 export type Paint = (x: number, y: number, z: number, out: Color) => void;
@@ -111,4 +111,15 @@ export function mirrorX(src: BufferGeometry): BufferGeometry {
   for (let i = 0; i < p.count; i++) { p.setX(i, -p.getX(i)); n.setX(i, -n.getX(i)); }
   for (let i = 0; i < ix.count; i += 3) { const a = ix.getX(i + 1); ix.setX(i + 1, ix.getX(i + 2)); ix.setX(i + 2, a); }
   return g;
+}
+
+/** Gown cotton: crisp round dots worked out per pixel around the limb or trunk, so they never smear on a coarse mesh. around = dots' waves per turn. */
+export function dotted(around: number): MeshStandardMaterial {
+  const m = new MeshStandardMaterial({ vertexColors: true, roughness: 0.86 }); m.customProgramCacheKey = () => `dots${around}`;
+  m.onBeforeCompile = (s) => {
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vRest;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvRest = position;');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vRest;').replace('#include <color_fragment>', `#include <color_fragment>
+      { float d = sin(atan(vRest.x, vRest.z) * ${around.toFixed(1)}) * sin(vRest.y * 95.0), w = 0.12; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.88, 0.9, 0.84), 0.62 * smoothstep(0.66 - w, 0.66 + w, d)); }`);
+  };
+  return m;
 }

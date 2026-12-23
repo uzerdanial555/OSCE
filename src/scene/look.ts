@@ -75,7 +75,7 @@ export function lookOf(c: PatientCase, who: CharacterId = 'regular', trainer: Lo
   const cat = who === 'mochi';
   const palm = cat ? pink.clone() : skin.clone().lerp(new Color('#FFD2BC'), 0.35);
   const tip = cat ? pink.clone() : l.cyanosis ? skin.clone().lerp(new Color('#5A63A8'), 0.6) : palm.clone();
-  const plastic = new Color('#9FB3A5'), out: Look = {
+  const plastic = new Color('#97A7A3'), out: Look = {
     skin, blush: skin.clone().lerp(new Color('#E2574C'), l.pallor ? 0.05 : 0.3), lip,
     tongue: new Color(l.cyanosis ? '#8272A8' : l.pallor ? '#E8B4AE' : '#E07A78'), tip, sole: palm, palm: l.palmarErythema ? palm.clone().lerp(new Color('#D8323A'), cat ? 0.8 : 0.55) : palm,
     sclera: new Color(l.icterus ? '#F2D24A' : '#FBF8F1'), hair: new Color(me.hair),
@@ -88,6 +88,6 @@ export function lookOf(c: PatientCase, who: CharacterId = 'regular', trainer: Lo
     pale: l.paleFoot ? (/aortoiliac/.test(c.id) ? [1, 1] : [1, 0]) : [0, 0], blank: !!trainer, trainer,
   };
   if (l.proptosis) out.eye *= 1.12;
-  if (trainer) Object.assign(out, { skin: plastic, blush: plastic.clone(), lip: plastic.clone(), tip: plastic.clone(), palm: plastic.clone(), sole: plastic.clone(), hair: plastic.clone(), shorts: new Color('#3F5560'), style: 'none', moustache: false, glasses: false, heft: 0, jaw: 0, distended: 0, barrel: 0, clubbing: false, oedema: false, spider: false, flap: false, nicotine: false, curves: trainer === 'breast' ? 0.45 : 0, shoulder: trainer === 'breast' ? -0.008 : 0 } satisfies Partial<Look>);
+  if (trainer) Object.assign(out, { skin: plastic, blush: plastic.clone(), lip: plastic.clone(), tip: plastic.clone(), palm: plastic.clone(), sole: plastic.clone(), hair: plastic.clone(), shorts: new Color('#C3C8CC'), style: 'none', moustache: false, glasses: false, heft: 0, jaw: 0, distended: 0, barrel: 0, clubbing: false, oedema: false, spider: false, flap: false, nicotine: false, curves: trainer === 'breast' ? 0.45 : 0, shoulder: trainer === 'breast' ? -0.008 : 0 } satisfies Partial<Look>);
   return out;
 }

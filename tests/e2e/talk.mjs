@@ -64,6 +64,10 @@ async function walk(id, mode, extra = '') {
       await drag('.t-bubble', `[data-tray="${g.right}"]`, g.pending === 'b-eat' ? `${id}-${mode}-filing` : null);
       await page.waitForSelector('.t-dock.hand'); continue;
     }
+    if (mode === 'practice') {
+      const [step, want] = await page.evaluate(() => [document.querySelector('.g-step').textContent, window.__talk.guide().card.topic]);
+      if (!step.includes(want)) fail(`guide says "${step}", next is "${want}"`);
+    }
     if (!g.id) { fail(`${id}: nothing useful in hand`); break; }
     await drag(`[data-card="${g.id}"]`, '.t-window', n === 1 ? `${id}-${mode}-drag` : null);
     await audit(`${id} ${g.id}`);

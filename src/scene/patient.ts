@@ -9,7 +9,7 @@ import { ARM_ACTS, PLAIN, perform, STILL, type ArmGoal, type FaceExtra, type Goa
 import { choices, FORE, newAnchors, SHIN, THIGH, UPPER, type Env } from './anatomy';
 import { Dress, legSigns, makeLump, Prop, type Limbs, type Lump } from './dress';
 import { addPoses, bend, reshape, RHEUMATOID, Riders, setHand } from './hands';
-import { cap, clamp, ell, box, lerp, march, mesh, mirrorX, smax, smin, smooth, type Sdf } from './sdf';
+import { cap, clamp, dotted, ell, box, lerp, march, mesh, mirrorX, smax, smin, smooth, type Sdf } from './sdf';
 import { CALM, Head, type Expression } from './head';
 import { lookOf, type Look } from './look';
 
@@ -98,15 +98,21 @@ const footSdf = (oed: number): Sdf => (x, y, z) => {
   let d = cap(x, y, z, 0, 0, 0, 0, -0.03, -0.006, 0.041 + oed, 0.042 + oed);
   d = smin(d, cap(x, y, z, 0, -0.04, -0.016, 0.004, -0.05, 0.09, 0.036, 0.029 + oed * 0.4), 0.045);
   d = smin(d, ell(x, y, z, 0.002, -0.054, 0.088, 0.043, 0.022, 0.04), 0.03);
-  for (let i = 0; i < 5; i++) { const u = i - 2; d = smin(d, ell(x, y, z, 0.003 + u * 0.0165 - (i === 0 ? 0.002 : 0), -0.057, 0.126 - i * 0.0065, i === 0 ? 0.0135 : 0.0095, i === 0 ? 0.0125 : 0.0098, 0.017), 0.009); }
+  for (let i = 0; i < 5; i++) { const u = i - 2; d = smin(d, ell(x, y, z, 0.003 + u * 0.0165 - (i === 0 ? 0.002 : 0), -0.057, 0.131 - i * 0.0062, i === 0 ? 0.0135 : 0.0098, i === 0 ? 0.0125 : 0.0098, i === 0 ? 0.018 : 0.02), 0.006); }
   return smax(d, -(y + 0.076), 0.012);
 };
 
 /** Skin with a touch of warm edge light, so shadows read as flesh-coloured vinyl rather than grey. */
-export function skinMaterial(look?: Look): MeshStandardMaterial {
+/** from, to: where along the limb a colour change fades in (a foot gone white or dusky). */
+export interface Tint { value: Color; amount: { value: number } }
+export function skinMaterial(look?: Look, tint?: { color: { value: Color }; amount: { value: number }; from: number; to: number }): MeshStandardMaterial {
   const fur = !!look?.cat, m = new MeshStandardMaterial({ vertexColors: true, roughness: fur ? 0.92 : look?.muscle ? 0.36 : 0.44 });
-  m.customProgramCacheKey = () => (fur ? 'fur' : 'skin');
+  m.customProgramCacheKey = () => (fur ? 'fur' : 'skin') + (tint ? tint.from : '');
   m.onBeforeCompile = (s) => {
+    if (tint) {
+      s.uniforms.uTint = tint.color; s.uniforms.uAmount = tint.amount; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying float vAlong;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvAlong = -position.y;');
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vAlong; uniform vec3 uTint; uniform float uAmount;').replace('#include <color_fragment>', `#include <color_fragment>\n diffuseColor.rgb = mix(diffuseColor.rgb, uTint, uAmount * smoothstep(${tint.from.toFixed(3)}, ${tint.to.toFixed(3)}, vAlong));`);
+    }
     s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>',
       `float fr = pow(1.0 - clamp(abs(dot(normal, normalize(vViewPosition))), 0.0, 1.0), ${fur ? '1.6' : '2.5'});\n outgoingLight *= vec3(1.0) + ${fur ? 'vec3(0.75, 0.66, 0.55)' : 'vec3(0.42, 0.16, 0.1)'} * fr;\n#include <opaque_fragment>`);
   };
@@ -121,10 +127,10 @@ function proxy(geo: BufferGeometry, part: Part, parent: Object3D, restY = 0): Me
 }
 
 interface Arm { side: number; upper: Group; fore: Group; hand: Group; sleeve: Mesh; mesh: Mesh; riders: Riders; now: ArmGoal; goal: ArmGoal; wrist: Vector3 }
-interface Leg { side: number; thigh: Group; shin: Group; foot: Group; now: LegGoal; goal: LegGoal; sole: Mesh; skin: MeshStandardMaterial; pit: Mesh; pitT: number }
+interface Leg { side: number; thigh: Group; shin: Group; foot: Group; now: LegGoal; goal: LegGoal; sole: Mesh; tint: { color: { value: Color }; amount: { value: number } }; pit: Mesh; pitT: number }
 
 const v = (x: number, y: number, z: number) => new Vector3(x, y, z), t2 = (t: number) => 1.6 - t;
-const WHITE = new Color('#ffffff'), PALE = new Color('#D9DDE4').multiplyScalar(1.12), DUSKY = new Color('#C9606A'), tmpW = v(0, 0, 0), tmpA = v(0, 0, 0), tmpB = v(0, 0, 0), tmpC = v(0, 0, 0), tmpM = new Matrix4();
+const PALE = new Color('#E6E4E2'), DUSKY = new Color('#B4505C'), tmpW = v(0, 0, 0), tmpA = v(0, 0, 0), tmpB = v(0, 0, 0), tmpC = v(0, 0, 0), tmpM = new Matrix4();
 
 export function aim(o: Object3D, at: Vector3, dir: Vector3, front: Vector3) {
   // The object's -y runs along dir; its +z leans to front.
@@ -163,7 +169,7 @@ export class Patient {
   reduced = false; dead = false; look3: Vector3 | null = null;
   // Out of bed: edge and stand run 0..1. trunk is what an act does to the spine and neck.
   edge = 0; stand = 0; goalEdge = 0; goalStand = 0; readonly trunk: Trunk = { ...STILL }; private goalTrunk: Trunk = { ...STILL };
-  env: Env = { view: 'side', pose: 'supine', exposed: false, exposure: 'gown', manikin: false, joints: false, goitre: false }; tool: Tool = 'look';
+  env: Env = { view: 'side', pose: 'supine', exposed: false, exposure: 'gown', manikin: false, joints: false, goitre: false, pulses: false, wounds: false }; tool: Tool = 'look';
   act: Act | null = null; private actT = 0; weak: 'R' | 'L' | null = null; coverSide = 1; reach: Vector3 | null = null;
   /** A joint being moved: x and y are how far the finger is from where it began, -1..1 of a full movement. */
   grab: { t: Target; x: number; y: number } | null = null; private feel = { t: null as Target | null, x: 0, y: 0 };
@@ -181,7 +187,7 @@ export class Patient {
     this.group.updateMatrixWorld(true);
     const skeleton = new Skeleton([this.hips, this.waist, this.chest]);
 
-    const cloth = new MeshStandardMaterial({ vertexColors: true, roughness: 0.86 });
+    const cloth = dotted(12);
     const plain = torsoSdf(look, false), snow = new Color('#FFF3DF');
     const torso = mesh(sdf, [-0.26, -0.13, -0.19], [0.26, 0.69, 0.25], look.muscle ? 0.0092 : look.cat ? 0.0106 : 0.0125, (x, y, z, col) => {
       col.copy(look.skin);
@@ -220,7 +226,6 @@ export class Patient {
     };
     const gownGeo = mesh(gownSdf, [-0.28, -0.13, -0.21], [0.28, 0.6, 0.29], 0.0125, (x, y, z, col) => {
       col.copy(gownCol);
-      const dots = Math.sin(x * 95) * Math.sin(y * 95); if (dots > 0.72) col.lerp(hem, 0.55);
       if (y < -0.082 || y > 0.535 + Math.abs(x) * 0.12 - (z > 0 ? 0.05 * smooth(0.075, 0, Math.abs(x)) : 0)) col.copy(hem);
     });
     this.gown = this.skinned(gownGeo, cloth, skeleton, true);
@@ -299,8 +304,8 @@ export class Patient {
       c.lerp(L.tip, smooth(-0.125, -0.158, y) * (L.cat ? 0.25 : 1));
       if (L.nicotine) c.lerp(nic, 0.75 * smooth(-0.115, -0.14, y) * smooth(0.0, -0.006, x) * smooth(-0.045, -0.04, x));
     }, L.cat);
-    const sl = mesh((x, y, z) => smax(cap(x, y, z, 0.0, 0.0, 0, 0, -0.19, 0, 0.0685 + W * 1.1 + M * 0.006, 0.066 + W * 1.2) + Math.sin(Math.atan2(x, z) * 6 + y * 20) * 0.002, -(y + 0.155), 0.01), [-0.12, -0.19, -0.12], [0.12, 0.12, 0.12], 0.0105, (x, y, _z, c) => { c.copy(gown); if (Math.sin(x * 95) * Math.sin(y * 95) > 0.72) c.lerp(hem, 0.55); if (y < -0.138) c.copy(hem); });
-    const cloth = new MeshStandardMaterial({ vertexColors: true, roughness: 0.86 });
+    const sl = mesh((x, y, z) => smax(cap(x, y, z, 0.0, 0.0, 0, 0, -0.19, 0, 0.0685 + W * 1.1 + M * 0.006, 0.066 + W * 1.2) + Math.sin(Math.atan2(x, z) * 6 + y * 20) * 0.002, -(y + 0.155), 0.01), [-0.12, -0.19, -0.12], [0.12, 0.12, 0.12], 0.0105, (_x, y, _z, c) => { c.copy(gown); if (y < -0.138) c.copy(hem); });
+    const cloth = dotted(6);
     const nail = new MeshStandardMaterial({ color: L.tip.clone().lerp(new Color('#FFE9E0'), 0.55), roughness: 0.18 });
     for (const side of [-1, 1]) {
       const flip = side === 1, mk = (g: BufferGeometry) => (flip ? mirrorX(g) : g);
@@ -318,6 +323,7 @@ export class Patient {
         proxy(new CapsuleGeometry(0.058 + W, UPPER - 0.02, 4, 10).translate(0, -UPPER / 2, 0), flip ? 'upperL' : 'upperR', upper),
         proxy(new CapsuleGeometry(0.04 + W * 0.5, FORE - 0.03, 4, 10).translate(0, -FORE / 2, 0), flip ? 'foreL' : 'foreR', fore),
         proxy(new SphereGeometry(1, 12, 8).scale(0.06, 0.1, 0.034).translate(0, -0.085, 0.004), flip ? 'handL' : 'handR', hand),
+        proxy(new CapsuleGeometry(0.02, 0.05, 3, 8).rotateZ(-side * -0.64).translate(side * 0.05, -0.066, 0.016), flip ? 'handL' : 'handR', hand),
       );
       const st = (): ArmGoal => ({ w: v(side * 0.28, 0.07, -0.05), f: v(0, -1, 0), p: v(0, 0, 1), e: v(side, 0, -1), along: 0, h: [0, 0, 0, 0, 0] });
       this.arms.push({ side, upper, fore, hand, sleeve, mesh: hm, riders: new Riders(side, riders, L.ra ? RHEUMATOID : null), now: st(), goal: st(), wrist: v(0, 0, 0) });
@@ -333,9 +339,9 @@ export class Patient {
     const sl = mesh((x, y, z) => smax(smax(cap(x, y, z, 0, 0.0, 0, 0, -0.2, 0, 0.074 + W, 0.089 + W * 0.6) + Math.sin(Math.atan2(x, z) * 5 + y * 14) * 0.0018, -(y + 0.2), 0.012), y + 0.004, 0.03), [-0.12, -0.24, -0.12], [0.12, 0.12, 0.12], 0.0125);
     for (const side of [-1, 1]) {
       const thigh = new Group(), shin = new Group(), foot = new Group(), mk = (g: BufferGeometry) => (side === 1 ? mirrorX(g) : g);
-      thigh.add(new Mesh(mk(th), skin), new Mesh(mk(sl), shorts)); thigh.children[1].userData.flat = true; shin.add(new Mesh(mk(sh), skin));
+      thigh.add(new Mesh(mk(th), skin), new Mesh(mk(sl), shorts)); thigh.children[1].userData.flat = true; const tint = { color: { value: new Color() }, amount: { value: 0 } }; shin.add(new Mesh(mk(sh), skinMaterial(L, { ...tint, from: 0.16, to: 0.36 })));
       // ft has its big toe at -x, which is medial for his left foot.
-      const fs = skinMaterial(L), fg = side === 1 ? ft.clone() : mirrorX(ft), fp = fg.getAttribute('position'), up1 = new Float32Array(fp.count * 3); // the foot has its own skin so it can pale or flush
+      const fs = skinMaterial(L, { ...tint, from: -1, to: -0.9 }), fg = side === 1 ? ft.clone() : mirrorX(ft), fp = fg.getAttribute('position'), up1 = new Float32Array(fp.count * 3); // the foot has its own skin so it can pale or flush
       for (let i = 0; i < fp.count; i++) { const x = fp.getX(i) * -side, y = fp.getY(i), z = fp.getZ(i), big = smooth(0.021, 0.025, x), w = smooth(0.094, 0.112, z) * (big + (1 - big) * 0.35), a = 0.62 * w, dy = y + 0.057, dz = z - 0.104; up1.set([-side * 0.004 * w * (big ? 1 : -1.2), dy * Math.cos(a) + dz * Math.sin(a) - dy, dz * Math.cos(a) - dy * Math.sin(a) - dz], i * 3); }
       fg.morphTargetsRelative = true; fg.morphAttributes.position = [new BufferAttribute(up1, 3)]; const fm = new Mesh(fg, fs); foot.add(fm);
       if (L.cat) { const bean = new MeshStandardMaterial({ color: L.sole, roughness: 0.4 }), pad = (x: number, y: number, z: number, a: number, b: number) => { const m = new Mesh(new SphereGeometry(1, 10, 6), bean); m.scale.set(a, 0.006, b); m.position.set(x * side, y, z); m.rotation.x = -0.25; foot.add(m); }; pad(0, -0.076, 0.072, 0.027, 0.021); for (let i = 0; i < 5; i++) pad(-0.03 + i * 0.0165, -0.069, 0.127 - i * 0.0065, 0.0075, 0.0095); }
@@ -350,7 +356,7 @@ export class Patient {
         proxy(new SphereGeometry(1, 10, 8).scale(0.05, 0.05, 0.1).translate(0, -0.04, 0.05), side === 1 ? 'footL' : 'footR', foot),
       );
       const st = (): LegGoal => ({ a: v(side * 0.1, -0.75, -0.05), pole: v(0, 0.1, 1), pitch: 0.3, yaw: 0.22 });
-      this.legs.push({ side, thigh, shin, foot, now: st(), goal: st(), sole: fm, skin: fs, pit, pitT: 0 });
+      this.legs.push({ side, thigh, shin, foot, now: st(), goal: st(), sole: fm, tint, pit, pitT: 0 });
     }
   }
 
@@ -444,7 +450,7 @@ export class Patient {
     A.hands = [{ part: 'handR', p: v(0, -0.085, 0), r: 1 }, { part: 'handL', p: v(0, -0.085, 0), r: 1 }];
     put('shinR', 'shinR', 1, v(0, -0.2, 0.045)); put('shinL', 'shinL', 1, v(0, -0.2, 0.045));
     A.handrub = [];
-    newAnchors(A, { front: (x, y, d) => this.front(x, y, d), around: (y, a, s) => this.around(y, a, s), cat: this.look.cat, limb: this.look.limb });
+    newAnchors(A, { front: (x, y, d) => this.front(x, y, d), around: (y, a, s) => this.around(y, a, s), cat: this.look.cat, limb: this.look.limb, breast: this.look.trainer === 'breast' });
   }
 
   /** Which target does a point on this body part belong to, for this tool? */
@@ -511,7 +517,7 @@ export class Patient {
   /** Shoulders, elbows and hands as they are now. */
   armFrame(): Vector3[] { return this.arms.flatMap((a) => [a.upper.localToWorld(v(a.side * 0.06, 0.05, 0)), a.fore.localToWorld(v(a.side * 0.05, 0, 0)), a.fore.localToWorld(v(0, 0, 0)), a.hand.localToWorld(v(0, -0.17, 0)), a.hand.localToWorld(v(a.side * 0.07, -0.08, 0))]); }
   footFrame(): Vector3[] { return this.legs.flatMap((l) => [v(-0.055, -0.07, -0.05), v(0.055, -0.07, -0.05), v(-0.055, -0.06, 0.15), v(0.055, -0.06, 0.15), v(0, 0.04, 0)].map((q) => l.foot.localToWorld(q))); }
-  hipFrame(): Vector3[] { return this.legs.map((l) => l.thigh.localToWorld(v(l.side * 0.08, 0.06, 0.02))); }
+  hipFrame(low = false): Vector3[] { return this.legs.map((l) => l.thigh.localToWorld(v(l.side * 0.08, low ? -0.07 : 0.05, 0.02))); }
   /** A point beside his body in the frame he is posed in, leaving out bending and swaying: x to his left, y up, z forward, from the hips. */
   still(x: number, y: number, z: number): Vector3 { const q = v(x, y, z); return this.goalStand ? q.add(SPOT).setZ(q.z + this.trunk.walk) : q.applyAxisAngle(Y, -Math.PI / 2).add(SEAT); }
   get upright() { return Math.max(this.edge, this.stand); }
@@ -558,7 +564,7 @@ export class Patient {
         g.a.set(d * 0.11, lerp(-0.745, -0.725, semi), -0.062);
         if (near && this.tool !== 'look') {
           // Seen from above: feet pointing away a little so their tops show. With the hammer the legs fall outward, knees bent, and the heel tendons come into view.
-          if (V === 'legs') { const ham = this.tool === 'hammer'; g.pitch = ham ? 0.35 : 0.85; g.yaw = ham ? 0.95 : 0.5; g.a.set(d * (ham ? 0.115 : 0.12), ham ? -0.625 : -0.715, -0.056); }
+          if (V === 'legs') { const ham = this.tool === 'hammer', feel = this.tool === 'hand' && this.env.pulses, skin = this.tool === 'pin' || this.tool === 'fork' || (this.tool === 'cotton' && !this.env.wounds); g.pitch = ham ? 0.35 : feel ? 0.6 : 0.85; g.yaw = ham ? 0.95 : feel ? 1.0 : skin ? -0.2 : 0.4; g.a.set(d * 0.12, ham ? -0.625 : feel ? -0.655 : -0.72, -0.056); }
           else { const ham = this.tool === 'hammer'; g.pitch = this.tool === 'pin' || this.tool === 'fork' ? 0.95 : ham ? 0.1 : 0.16; g.yaw = 0.3; }
         } else if (V === 'feet') { g.pitch = 0.16; g.yaw = 0.3; }
       }
@@ -767,15 +773,21 @@ export class Patient {
   private lumpIn = false; private gone = false;
   private moveLump(dt: number, face: FaceExtra) {
     const L = this.lump!, groin = L.parent === this.hips, standing = this.goalStand > 0; if (standing && this.act !== 'reduce') this.gone = false;
-    const want = groin ? (this.lumpIn || !standing || this.gone ? (standing && this.act === 'reduce' && !this.lumpIn ? 1 : 0.02) : 1 + face.cough * 0.32) : 1; this.lumpK += (want - this.lumpK) * (1 - Math.exp(-dt * (face.cough ? 16 : 5)));
-    L.group.visible = this.lumpK > 0.08; L.group.scale.setScalar(this.lumpK); L.group.position.copy(L.at).addScaledVector(L.n, -L.r * 0.08); if (L.parent === this.chest) { L.group.position.y -= CHEST; if (!L.live) L.group.position.y += face.gulp * 0.021; L.group.position.addScaledVector(L.n, this.breath * 0.006); }
+    const want = groin ? (this.lumpIn || !standing || this.gone ? (standing && this.act === 'reduce' && !this.lumpIn ? 1 : 0.02) : 1 + face.cough * 0.6) : 1; this.lumpK += (want - this.lumpK) * (1 - Math.exp(-dt * (face.cough ? 16 : 5)));
+    L.group.visible = this.lumpK > 0.08; if (groin) (L.group.children[0] as Mesh).morphTargetInfluences![0] = this.lumpK; else L.group.scale.setScalar(this.lumpK); L.group.position.copy(L.at).addScaledVector(L.n, groin ? 0 : -L.r * 0.08); if (L.parent === this.chest) { L.group.position.y -= CHEST; if (!L.live) L.group.position.y += face.gulp * 0.021; L.group.position.addScaledVector(L.n, this.breath * 0.006); }
   }
   showLump(t: Target | null) {
     if (this.lump) { this.lump.group.removeFromParent(); this.lump.group.traverse((o) => { const m = o as Mesh; if (m.isMesh) { m.geometry.dispose(); (m.material as MeshStandardMaterial).dispose(); } }); this.lump = null; }
     this.anchors.lump = []; this.anchors.lumpEdge = []; if (!t) return;
     const base = t.startsWith('groin') && /femoral/.test(this.kase.id) ? this.front(t.endsWith('L') ? 0.074 : -0.074, -0.062) : null;
     const L = (this.lump = makeLump(t, this.limbs, this.look, (q) => { const p = base ?? this.anchors[q][0].p.clone(); return { p, n: this.normal(p) }; }, true)); if (!L) return;
-    if (/femoral/.test(this.kase.id)) L.group.children[0].scale.setScalar(0.62);
+    if (t.startsWith('groin')) { // a swelling under the cloth: a patch of the surface itself, raised in the middle
+      const m = L.group.children[0] as Mesh, small = /femoral/.test(this.kase.id), R = small ? 0.034 : 0.054, H = small ? 0.012 : 0.0185, rings = 12, seg = 28, pos: number[] = [], up: number[] = [], ix: number[] = [], inv = L.group.quaternion.clone().invert();
+      for (let i = 0; i <= rings; i++) for (let j = 0; j < seg; j++) { const r = (i / rings) * R, a = (j / seg) * Math.PI * 2, x = L.at.x + Math.cos(a) * r * 0.86, y = L.at.y + Math.sin(a) * r * 1.12, p = this.front(x, y), n = this.normal(p), h = H * Math.cos(((i / rings) * Math.PI) / 2) ** 2.1, q = p.clone().addScaledVector(n, 0.006).sub(L.at).applyQuaternion(inv); n.applyQuaternion(inv); pos.push(q.x, q.y, q.z); up.push(n.x * h, n.y * h, n.z * h); }
+      for (let i = 0; i < rings; i++) for (let j = 0; j < seg; j++) { const a = i * seg + j, b = i * seg + ((j + 1) % seg); ix.push(a, a + seg, b, b, a + seg, b + seg); }
+      const flat = new BufferGeometry(), full = new BufferGeometry(); full.setAttribute('position', new BufferAttribute(new Float32Array(pos.map((x, i) => x + up[i])), 3)); full.setIndex(ix); full.computeVertexNormals(); flat.setIndex(ix); flat.setAttribute('position', new BufferAttribute(new Float32Array(pos), 3)); flat.setAttribute('normal', full.getAttribute('normal')); flat.morphTargetsRelative = true; flat.morphAttributes.position = [new BufferAttribute(new Float32Array(up), 3)];
+      m.geometry.dispose(); m.geometry = flat; m.updateMorphTargets(); (m.material as MeshStandardMaterial).side = 2; m.castShadow = true;
+    }
     if (L.live) {
       const i = (o: Object3D[]) => o.indexOf(L.parent), part: Part = L.parent === this.chest ? 'torso' : i(this.limbs.upper) >= 0 ? (i(this.limbs.upper) ? 'upperL' : 'upperR') : i(this.limbs.fore) ? 'foreL' : 'foreR';
       const q = new Quaternion().setFromUnitVectors(v(0, 0, 1), L.n), rim = (x: number, y: number) => v(x, y, 0).multiplyScalar(L.r + 0.0085).applyQuaternion(q).add(L.at).addScaledVector(L.n, L.r * 0.12);
@@ -786,7 +798,7 @@ export class Patient {
   /** Raised legs drain; a foot with poor flow goes white, then dusky red once it hangs. */
   private drain(dt: number) {
     const a = this.act, up = a === 'legsUp', down = a === 'legsDown'; this.flush += ((up ? -1 : down ? 1 : 0) - this.flush) * (1 - Math.exp(-dt * 0.9));
-    this.legs.forEach((l, i) => { const p = this.look.pale[i ? 1 : 0]; l.skin.color.copy(WHITE); if (p) l.skin.color.lerp(PALE, 0.42 + Math.max(0, -this.flush) * 0.5).lerp(DUSKY, Math.max(0, this.flush) * 0.75); });
+    this.legs.forEach((l, i) => { const p = this.look.pale[i ? 1 : 0]; const r = Math.max(0, this.flush); l.tint.color.value.copy(PALE).lerp(DUSKY, r); l.tint.amount.value = p ? 0.4 + Math.max(0, -this.flush) * 0.4 + r * 0.2 : 0; });
   }
 
   dispose() { this.group.traverse((o) => { const m = o as Mesh; if (m.isMesh) { m.geometry.dispose(); for (const x of Array.isArray(m.material) ? m.material : [m.material]) if (x !== invisible) x.dispose(); } }); this.body.skeleton.dispose(); }

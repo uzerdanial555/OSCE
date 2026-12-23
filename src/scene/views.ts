@@ -53,10 +53,11 @@ function framingUp(view: View, pose: Pose, p: Patient, exposed: boolean): Shot {
     case 'front': return { dir: D(1, sit ? 0.1 : 0.12, -0.03), pts: whole ? body : !sit && legs && !E.manikin ? [...pair(0.18, 0.1), ...pair(0.17, -0.83, 0.08)] : [...head, ...raised, ...(fields ? [...pair(0.21, 0.93, 0.33), ...pair(0.21, 0.6, 0.33)] : []), ...(E.manikin ? pair(0.3, 0.2) : pair(0.25, 0.34)), ...(E.exposure === 'none' ? [F(0, 0.22, 0.15)] : sit ? pair(0.16, 0.06, 0.34) : pair(0.16, -0.12, 0.05))] };
     case 'behind': case 'back':
       if (act === 'bendForward') { const T = (x: number, y: number) => p.restToWorld(v(x, y, -0.1)); return { dir: D(-1, 1.0, 0.03), pts: [T(-0.17, 0.0), T(0.17, 0.0), T(-0.17, 0.34), T(0.17, 0.34), T(0, -0.08)] }; }
+      if (sit && p.tool === 'hand' && E.exposure === 'gown' && !act) return { dir: D(-1, 0.34, 0.04), pts: [...pair(0.14, 0.52, -0.04), ...pair(0.1, 0.78, -0.08)] }; // hands round the neck
       return { dir: D(-1, sit ? 0.3 : 0.12, 0.04), pts: whole && act !== 'bendSide' ? body : !sit && legs ? [...pair(0.17, 0.06), ...pair(0.17, -0.83, -0.05)] : [...pair(0.2, 0.42, -0.06), ...pair(0.13, 0.74, -0.06), ...pair(0.16, -0.03, -0.09), ...(act === 'bendSide' || act === 'twist' ? [...pair(0.32, 0.7), F(0, 0.95)] : [])] };
     case 'head': return { dir: D(1, 0.03, -0.05), pts: [...pair(0.15, 0.74, 0.06), F(0, 0.95, 0.04), F(0, 0.52, 0.06), ...raised, ...(fields ? [...pair(0.205, 0.94, 0.33), ...pair(0.205, 0.63, 0.33)] : [])] };
     case 'hands': {
-      if (act && BUSY.has(act)) return { dir: D(1, 0.35, -0.08), pts: act === 'fingerNose' ? [...pair(0.26, 0.86, 0.1), ...pair(0.22, 0.2, 0.3)] : [...pair(0.24, 0.52, 0.2), ...pair(0.24, 0.14, 0.25), ...(act === 'swallow' || act === 'armsUp' ? [F(0, 0.95), ...raised] : [])] };
+      if (act && BUSY.has(act)) return { dir: D(1, 0.35, -0.08), pts: act === 'fingerNose' ? [...pair(0.36, 1.0, 0.1), ...pair(0.3, 0.08, 0.35)] : [...pair(0.24, 0.52, 0.2), ...pair(0.24, 0.14, 0.25), ...(act === 'swallow' || act === 'armsUp' ? [F(0, 0.95), ...raised] : [])] };
       const pts: Vector3[] = []; for (const q of p.handGoals()) pts.push(q.clone().addScaledVector(L, -0.055), q.clone().addScaledVector(L, 0.055)); return { dir: act === 'prayer' || act === 'reversePrayer' || act === 'wristsUp' || act === 'fist' ? D(1, 0.3, 0.12) : D(0.62, 0.9, -0.06), pts };
     }
     case 'chest': return { dir: D(1, 0.08, -0.03), pts: [...pair(0.19, 0.38, 0.03), F(0, 0.55, 0.05), F(0, 0.27, 0.08)] };
@@ -68,8 +69,8 @@ function framingUp(view: View, pose: Pose, p: Patient, exposed: boolean): Shot {
 }
 /** The manikin's right armpit, close. */
 function armpit(p: Patient): Shot | null {
-  if (!p.env.manikin) return null; const q = p.chest.matrixWorld, c = p.partToWorld(p.anchors.axApex[0]), n = v(-0.72, -0.12, 0.7).transformDirection(q);
-  return { dir: n, pts: [[-1, 0], [1, 0], [0, -1], [0, 1]].map(([a, b]) => c.clone().addScaledVector(v(0.7, 0, 0.7).transformDirection(q), a * 0.105).addScaledVector(v(0, 1, 0).transformDirection(q), b * 0.12)) };
+  if (!p.env.manikin) return null; const q = p.chest.matrixWorld, c = p.partToWorld(p.anchors.axApex[0]), n = v(-0.6, -0.1, 0.85).transformDirection(q);
+  return { dir: n, pts: [[-1, 0], [1, 0], [0, -1], [0, 1]].map(([a, b]) => c.clone().addScaledVector(v(0.7, 0, 0.7).transformDirection(q), a * 0.16).addScaledVector(v(0, 1, 0).transformDirection(q), b * 0.17)) };
 }
 /** Close on the lump, still showing enough around it to say where it is. */
 function onLump(p: Patient, view: View): Shot | null {
@@ -97,7 +98,7 @@ export function framing(view: View, pose: Pose, p: Patient, tall: boolean, expos
     case 'head': if (p.act === 'followFinger' || p.act === 'fixate' || p.act === 'fingerNose') return { dir: N.clone().addScaledVector(U, -0.12), pts: [T(-0.205, 0.94, 0.33), T(0.205, 0.94, 0.33), T(-0.205, 0.63, 0.33), T(0.205, 0.63, 0.33), T(0, 0.52, 0.06)] };
       return { dir: N.clone().addScaledVector(U, -0.42).add(v(-0.08, lateral ? 0.4 : 0.06, 0)), pts: [T(-0.15, 0.74, 0.06), T(0.15, 0.74, 0.06), T(0, 0.93, 0.04), T(0, 0.52, 0.06)] };
     case 'hands': {
-      const pts: Vector3[] = [], act = p.act; if (act && BUSY.has(act)) return { dir: N.clone().addScaledVector(U, -0.3), pts: [T(-0.25, act === 'fingerNose' ? 0.86 : 0.52, 0.15), T(0.25, 0.52, 0.2), T(-0.25, 0.16, 0.2), T(0.25, 0.16, 0.2)] };
+      const pts: Vector3[] = [], act = p.act; if (act && BUSY.has(act)) return { dir: N.clone().addScaledVector(U, -0.3), pts: act === 'fingerNose' ? [T(-0.36, 1, 0.1), T(0.36, 1, 0.1), T(-0.34, -0.02, 0.1), T(0.34, -0.02, 0.1)] : [T(-0.25, 0.52, 0.15), T(0.25, 0.52, 0.2), T(-0.25, 0.14, 0.2), T(0.25, 0.14, 0.2)] };
       for (const a of p.handGoals()) pts.push(a.clone().add(v(-0.055, 0, 0)), a.clone().add(v(0.055, 0, 0)), a);
       return { dir: lateral ? N.clone().add(v(0, 0.7, 0.25)) : v(-0.16, 0.85, 0.8), pts };
     }
@@ -113,7 +114,7 @@ export function framing(view: View, pose: Pose, p: Patient, tall: boolean, expos
     case 'behind': return framing('back', pose, p, tall, exposed);
     case 'arms': return armpit(p) ?? { dir: N.clone().addScaledVector(U, -0.2), pts: p.armFrame() };
     case 'feet': { const top = p.tool === 'pin' || p.tool === 'fork', up = p.act === 'legsUp'; return { dir: up ? v(-0.7, 0.75, 0.9) : top ? v(-0.12, 1, 0.16) : v(-0.1, 0.44, 1), pts: p.footFrame() }; }
-    case 'legs': return p.act === 'legsUp' ? { dir: v(-0.75, 0.95, -0.12), pts: [...p.hipFrame(), ...p.footFrame(), T(-0.1, 0.1, 0.1)] } : p.env.exposure === 'legs' || p.tool !== 'look' || p.act === 'heelShin' ? { dir: v(-0.16, 1, 0.26), pts: [...p.hipFrame(), ...p.footFrame()] } : { dir: v(-0.3, 0.85, 0.62), pts: p.legFrame() };
+    case 'legs': return p.act === 'legsUp' ? { dir: v(-0.4, 0.95, -0.72), pts: [...p.hipFrame(), ...p.footFrame(), T(-0.1, 0.1, 0.1)] } : p.env.exposure === 'legs' || p.tool !== 'look' || p.act === 'heelShin' ? { dir: v(p.tool === 'look' || p.tool === 'hammer' ? -0.16 : -0.02, 1, 0.24), pts: [...p.hipFrame(p.tool === 'pin' || p.tool === 'fork' || p.tool === 'cotton'), ...p.footFrame(), ...(p.figure4 ? p.legFrame() : [])] } : { dir: v(-0.3, 0.85, 0.62), pts: p.legFrame() };
   }
 }
 
