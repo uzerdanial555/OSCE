@@ -54,7 +54,7 @@ export const amt: TalkStation = {
       '37 Bukit Timah Road. Okay. Locked in.',
       '37 Bukit Timah Road. Posh. Who lives there?',
       '37 Bukit Timah Road. I will put it here, next to the durians.',
-    ], 'Say it clearly, have him repeat it, and warn him you will ask again. The sheet prints a 1 here and beside recall, but the test is out of 10: the phrase scores once, at recall.', { critical: true }),
+    ], 'Say it clearly, have him repeat it, and warn him you will ask again. The sheet prints a 1 here too, but the test is out of 10: it scores once, at recall.', { critical: true }),
     c('a-where', '8', 2, 'Where are we now?', 'Can you tell me where we are now?', [
       'Hospital, lah. Nobody else has curtains this colour.',
       'In a hospital ward. The food gave it away.',

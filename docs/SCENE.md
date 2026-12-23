@@ -20,9 +20,26 @@ Code: `src/scene/index.ts` (API, input, camera loop), `patient.ts` (body, rig, h
 - Idle habits play only after 3.5 s without a touch, and never with reduced motion.
 - `cheer(level, who?)` and `profPos(who)` drive the three professors (`profs.ts`). They show in side, foot and footLow, cast no shadow and never take a press. In portrait footLow the bed hides them, so `profPos().visible` is what to trust before drawing a bubble.
 
+## Version 2: the limb, neck, spine and manikin stations
+- More code: `acts.ts` (what he does when asked), `anatomy.ts` (new anchors, and which target a press means), `hands.ts` (finger poses), `dress.ts` (pyjamas, cuff, tourniquet, lumps, veins, ulcers).
+- Call order: `setStation`, `load`, then `setPose(startPose)`. `load` shows the case's own lump.
+- Meaning depends on tool, view, act and exposure, so neighbours never crowd each other: the hammer finds tendons, pin, cotton and fork find dermatomes, the hand finds joints. Femoral, popliteal and foot pulses answer only in cases that have them; mcp, pip and dip only in the hand station (sleeves, sitting). Thyroid lobes are felt from 'behind' while he sits.
+- He presents himself for the tool: arms across the belly for the hammer, palms up for sensation, knees falling outward for the hammer and pulses. In 'feet' the soles face you, except with pin or fork.
+- `field*` points exist only in 'head' and 'front', with the hand, during followFinger, fixate or fingerNose. Those acts last 60 s; the others 20 s. None runs out during a press.
+- walk, tandem and romberg play once (about 7 s). `ctx.act` stays set for its 20 s, and any press puts him back on his spot first.
+- `setAct` also moves him if he cannot do the act where he is (standing, flat or sitting). It does not emit a pose action; the UI sends that. A second fixate covers the other eye.
+- `wiggle`: the finger turns back at least once and ends well short of the distance travelled. Only joints, lumps and field points wiggle. `path` lists every target passed, in order.
+- `link` on the legs joins right with left only (ankleR to kneeL also folds the leg for FABER). On a lump, a slide to the rim is a link; an upward pull well past it is a drag.
+- Dragging with Move while he sits on the edge or stands lays him back on the bed at that angle. sitEdge and standing are reached by asking.
+- On the manikin the professors are hidden, and `cheer` and `react` do nothing.
+- Exposure: 'gown' takes it off, 'sleeves' rolls them up, 'legs' takes the pyjama trousers off, 'none' does nothing. Shorts and Vivian's top always stay on.
+- Vivian's hair is pinned up when out of bed or seen from behind.
+
 ## Checks
 Run from the project root. All need `/usr/bin/google-chrome`.
 - `node src/scene/check/targets.mjs [case[:character] ...] [--write]` presses every target with a real pointer, plus links, bed drags and touch, at 390x844 and 1440x900.
+- `node src/scene/check/stations.mjs [station[:character[:case number]] ...] [--sizes] [--notes]` reads every step in `src/content` and does each hands-on part with a real pointer at both sizes.
+- `node src/scene/check/sheet.mjs <out.png> <WxH> <columns> <shot> ...` makes one contact sheet of any pose, view, act and tool.
 - `node src/scene/check/shoot.mjs <dir> [case] [filter]`, `lineup.mjs <dir>`, `characters.mjs <dir>`, `faces.mjs <dir>`, `ward.mjs <dir>` and `extras.mjs <dir>` take screenshots. `portraits.mjs` rewrites `public/patients/*.png`.
 - `src/scene/demo.html` under `npm run dev` is a playground with `window.scene`.
 

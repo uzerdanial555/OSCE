@@ -151,14 +151,24 @@ export function talkRound(o: TalkRoundOptions): { el: HTMLElement; stop(): void 
   const tapped = (paper: HTMLElement, fn: () => void) => () => { if (!paper.dataset.dragged && !busy) fn(); };
 
   // ---------- the lane: whatever is being said ----------
+  /** Steps the type down until everything said fits, so the lane keeps its height and the patient never jumps. */
+  function squeeze() {
+    for (const size of ['', '.92rem', '.86rem', '.81rem', '.75rem']) {
+      lane.style.setProperty('--say', size);
+      // offsets, not rects: the bubble may be mid-animation
+      if (!lane.clientHeight || lane.classList.contains('long') || [...lane.children].every((c) => (c as HTMLElement).offsetTop + (c as HTMLElement).offsetHeight <= lane.clientHeight)) return;
+    }
+  }
   function line(kind: string, who: string, text: string, extra?: Node | null) {
     lane.className = `t-lane ${kind}`;
     lane.replaceChildren(h('div', { class: 't-bubble' }, h('small', {}, who), h('p', {}, text)), ...(extra ? [extra] : []));
+    squeeze();
     return lane.firstElementChild as HTMLElement;
   }
   function note(kind: '' | 'ok' | 'miss', text: string) {
     lane.querySelector('.t-note')?.remove();
     if (text) lane.append(h('p', { class: `t-note ${kind}` }, text));
+    squeeze();
   }
   const patientSays = (text: string) => line('him', voice(patient.name), text);
 
@@ -271,8 +281,8 @@ export function talkRound(o: TalkRoundOptions): { el: HTMLElement; stop(): void 
         if (blind && engine.state.over) { halt(); return; }
         // the correction stays up while the next hand is already in play
         if (right || blind) line('him', voice(patient.name), said);
-        else line('red', 'Red pen', voice(`${res.right}. ${card.judge!.why}`));
-        note(blind ? '' : right ? 'ok' : 'miss', blind ? '' : right ? `Filed. +${res.points}` : `Not ${voice(option).toLowerCase()}`);
+        else line('red', `Red pen: not ${voice(option).toLowerCase()}`, voice(`${res.right}. ${card.judge!.why}`));
+        if (right && !blind) note('ok', `Filed. +${res.points}`);
         if (!right && !blind) say(voice(`It was ${res.right}. ${card.judge!.why}`));
         showHand(keys);
       }, still ? 200 : right || blind ? 330 : 520);
@@ -358,7 +368,7 @@ export function talkRound(o: TalkRoundOptions): { el: HTMLElement; stop(): void 
     const got = engine.hint();
     if (!got) { line('tip', 'Hint', voice('Nothing left to hint at. Are you done with him?')); return; }
     audio.sfx('page');
-    if (phase === 'file') { note('', voice(got.text)); lane.classList.add('long'); refresh(); return; }
+    if (phase === 'file') { lane.classList.add('long'); note('', voice(got.text)); refresh(); return; }
     if (got.level === 2) { glowing = got.id; showHand(); }
     line('tip', got.level === 1 ? 'Hint. Press again for more' : 'Hint', voice(got.text));
     say(voice(got.text));
@@ -510,7 +520,7 @@ export function talkRound(o: TalkRoundOptions): { el: HTMLElement; stop(): void 
   }
   idle();
   showHand();
-  if (import.meta.env.DEV) Object.assign(window, { __talk: engine }); // for the playtest bot
+  if (import.meta.env.DEV) Object.assign(window, { __talk: engine, __squeeze: squeeze }); // for the playtest bot
   return { el, stop };
 }
 

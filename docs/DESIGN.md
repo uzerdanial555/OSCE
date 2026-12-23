@@ -70,5 +70,5 @@ Contract: src/types.ts. Groups on the ward board: Medical (cvs, resp, abdo, thyr
 - The first screen stays "Which system today?", grouped, short and scannable on a phone.
 
 ## Ward and professors (added on request)
-Warm golden-evening ward. Three cartoon professors at the back (checks, stripes, redtie) encourage the student through scene.cheer and slips in src/ui/profs.ts. They never flirt, hint or scold. They stay in every station, manikin ones included.
+Warm golden-evening ward. Three cartoon professors at the back (checks, stripes, redtie) encourage the student through scene.cheer and slips in src/ui/profs.ts. They never flirt, hint or scold. They are hidden on the manikin stations.
 Phrases may carry `pose` (he moves there) and `plain` (manikin wording); cases may carry `replies`.

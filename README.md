@@ -1,8 +1,15 @@
 # Three Hearts
 
-A 3D bedside game for practising physical-examination OSCEs. Pick a system, pick a difficulty, and examine the patient with your own hands: hold the wrist to count a pulse, drag the bed to 45 degrees, roll him over and find the murmur.
+A 3D bedside game for practising OSCEs. Pick a system, pick who plays the patient, and examine them with your own hands: hold the wrist to count a pulse, swing the hammer, draw the H, drag the bed to 45 degrees and find the murmur.
 
-The routines follow the NUS Yong Loo Lin FCP checklists (AY25): Cardiovascular (31 steps), Respiratory (30) and Abdominal (30).
+It covers all 19 stations on the NUS Yong Loo Lin FCP checklists (AY25):
+- **Medical**: cardiovascular, respiratory, abdomen, thyroid, postural BP
+- **Neuro**: cranial nerves and cerebellar, upper limb, lower limb
+- **Joints**: hand, spine
+- **Surgical**: breast and axilla, arterial, venous, inguinal hernia, lumps
+- **Talking**: history, basic ADL, instrumental ADL, abbreviated mental test
+
+The patient can be a regular, Vivian, Marcus or Mochi the cat, and flirts back unless you switch it off. Breast and hernia use a plain skills-lab manikin. Three cartoon professors cheer you on.
 
 ## Difficulty
 - **Easy**: shows each next step and lights up where to go. No hearts lost, best grade B.
@@ -27,6 +34,6 @@ Import this repo in Vercel. `vercel.json` already sets the framework, build comm
 - `src/audio` heart, breath and percussion sounds (made in code).
 - `src/ui` the screens.
 - `docs` design notes and the agents' design debate.
-- `tests/e2e/play.mjs` a bot that plays a whole station with real pointer input.
+- `tests/e2e/play.mjs` a bot that plays any station with real pointer input: `node tests/e2e/play.mjs hand 390 844`.
 
 The gestures rehearse the routine, not real technique. The sounds are schematic. Not a substitute for practising on people.

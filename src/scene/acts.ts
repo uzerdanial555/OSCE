@@ -14,7 +14,7 @@ export const STILL: Trunk = { bend: 0, curl: 0, side: 0, twist: 0, nod: 0, turn:
 /** Extra things on the face, on top of the expression. */
 export interface FaceExtra { shut: number; ah: number; tongue: number; teeth: number; puff: number; converge: number; far: number; cover: number; talk: number; cough: number; gulp: number }
 export const PLAIN: FaceExtra = { shut: 0, ah: 0, tongue: 0, teeth: 0, puff: 0, converge: 0, far: 0, cover: 0, talk: 0, cough: 0, gulp: 0 };
-export interface Goals { arms: ArmGoal[]; legs: LegGoal[]; trunk: Trunk; face: FaceExtra; prop: 'cup' | 'cap' | 'coin' | null; quick: number; lumpIn: boolean }
+export interface Goals { arms: ArmGoal[]; legs: LegGoal[]; trunk: Trunk; face: FaceExtra; prop: 'cup' | 'cap' | 'coin' | null; quick: number; lumpIn: boolean; /** a movement that plays once has finished */ over: boolean }
 export interface Scene { t: number; dt: number; pose: Pose; look: Look; text: string; weak: 'R' | 'L' | null; reach: Vector3 | null; coverSide: number; lumpSide: number; flexArm: number; blank: boolean }
 
 /** He has to be on his feet, flat, or on the edge of the bed for these. */
@@ -28,7 +28,6 @@ const ease = (x: number) => smooth(0, 1, x);
 /** 0 → 1 → hold → 0 inside one part of a loop. */
 const pulse = (u: number, a: number, b: number, r = 0.05) => smooth(a, a + r, u) * smooth(b, b - r, u);
 const DOWN = new Vector3(0, -1, 0);
-export const WALK = { from: -0.45, to: 1.15 };
 
 export function perform(act: Act, g: Goals, s: Scene) {
   const { t, look: L } = s, A = g.arms, T = g.trunk, F = g.face;
@@ -106,12 +105,12 @@ export function perform(act: Act, g: Goals, s: Scene) {
       });
       g.quick = 11; break;
     }
-    case 'romberg': { const unsteady = /sways/i.test(s.text), shut = t > 3; F.shut = shut ? 1 : 0; T.sway = Math.sin(t * 1.3) * (unsteady && shut ? 0.075 : 0.012) + (unsteady && shut ? Math.sin(t * 3.1) * 0.025 : 0); g.legs.forEach((l, i) => { l.a.set((i ? 1 : -1) * 0.045, -0.754, 0); l.yaw = -0.16; }); each((a, d) => { if (unsteady && shut) { a.w.x += d * 0.09; a.w.y += 0.06; } }); break; }
+    case 'romberg': { const unsteady = /sways/i.test(s.text), shut = t > 2; g.over = t > 6.5; F.shut = shut ? 1 : 0; T.sway = Math.sin(t * 1.3) * (unsteady && shut ? 0.075 : 0.012) + (unsteady && shut ? Math.sin(t * 3.1) * 0.025 : 0); g.legs.forEach((l, i) => { l.a.set((i ? 1 : -1) * 0.045, -0.754, 0); l.yaw = -0.16; }); each((a, d) => { if (unsteady && shut) { a.w.x += d * 0.09; a.w.y += 0.06; } }); break; }
     case 'walk': case 'tandem': {
       const tan = act === 'tandem', wide = /wide/i.test(s.text), scissor = /cross|scissor/i.test(s.text), limp = /limps/i.test(s.text), steppage = /lifts the right knee/i.test(s.text), shaky = tan && /arm after|holds your arm|too stiff/i.test(s.text);
-      const speed = tan ? 0.17 : scissor ? 0.2 : /slow/i.test(s.text) ? 0.27 : 0.36, len = WALK.to - WALK.from, leg = len / speed, turn = /plank/i.test(s.text) ? 1.6 : 1.0, loop = 2 * (leg + turn), start = (0.55 / speed), u = (t + start) % loop;
+      const speed = tan ? 0.17 : scissor ? 0.2 : /slow/i.test(s.text) ? 0.27 : 0.36, leg = 2.5, to = leg * speed, turn = /plank/i.test(s.text) ? 1.5 : 0.8, u = Math.min(t, 2 * (leg + turn)); g.over = t >= 2 * (leg + turn); // out, turn, back, turn: once
       const back = u >= leg + turn, v = back ? u - leg - turn : u, walking = v < leg, k = clamp(v / leg, 0, 1);
-      T.walk = back ? lerp(WALK.to, WALK.from, k) : lerp(WALK.from, WALK.to, k); T.yaw = (back ? Math.PI : 0) + (walking ? 0 : Math.PI * ease((v - leg) / turn));
+      T.walk = back ? lerp(to, 0, k) : lerp(0, to, k); T.yaw = (back ? Math.PI : 0) + (walking ? 0 : Math.PI * ease((v - leg) / turn));
       const stride = tan ? 0.15 : scissor ? 0.14 : 0.24, ph = (t * speed * Math.PI) / (stride * 1.0);
       g.legs.forEach((l, i) => {
         const d = i ? 1 : -1, right = d < 0, p = ph + (right ? Math.PI : 0) + (limp && right ? 0.35 : 0), go = walking ? 1 : 0.45, sw = Math.sin(p), lift = Math.max(0, Math.cos(p));

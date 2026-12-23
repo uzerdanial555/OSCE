@@ -53,7 +53,7 @@ export const history: TalkStation = {
     ], 'Put the story together out loud: the likeliest answer, then what else it could be.', {
       options: ['Asthma', 'Peptic ulcer', 'Pulmonary tuberculosis', 'Stable angina'],
       right: ['Stable angina', 'Pulmonary tuberculosis', 'Peptic ulcer'],
-      why: 'Tightness on effort that rest relieves is angina. A cough over two weeks with weight loss, night sweats and a contact is TB until proven otherwise. Upper abdominal pain tied to meals and painkillers is a peptic ulcer. Wheeze that varies day to day is asthma.',
+      why: 'Tightness on effort, gone at rest: angina. Two weeks of cough with weight loss or night sweats: TB until proven otherwise. Pain tied to meals and painkillers: an ulcer. Wheeze that comes and goes: asthma.',
     }),
     c('h-effect', '3.5', 1, 'Effect on daily life', 'How is this affecting you, at home, at work, in yourself?', [
       'I turn down fares with luggage now. And I am scared to carry my grandson.',

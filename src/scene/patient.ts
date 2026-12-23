@@ -417,6 +417,7 @@ export class Patient {
     };
     cut(-0.12, 0.13, this.hips, 0); cut(0.1, 0.3, this.waist, WAIST); cut(0.27, 0.66, this.chest, CHEST);
     this.proxies.push(proxy(new SphereGeometry(1, 20, 16).scale(0.128, 0.152, 0.132), 'head', this.head.group));
+    if (this.look.cat) for (const s of [-1, 1]) this.proxies.push(proxy(new SphereGeometry(1, 12, 8).scale(0.042, 0.06, 0.026).translate(s * 0.086, 0.148, 0), 'head', this.head.group));
   }
 
   private buildAnchors() {
@@ -763,12 +764,18 @@ export class Patient {
   private choreograph(dt: number): FaceExtra {
     const face: FaceExtra = { ...PLAIN }; this.goalTrunk = { ...STILL }; this.quick = 0; this.lumpIn = false;
     if (!this.act || this.dead) { this.prop.show(null); return face; }
+    if (this.done) { this.prop.show(null); return face; }
     this.actT += dt; if (this.arm !== 'lateral' && ARM_ACTS.has(this.act)) this.setArm(this.goalStand ? 'hang' : this.goalEdge ? 'lap' : 'rest'); this.setLegs();
-    const g: Goals = { arms: this.arms.map((a) => a.goal), legs: this.legs.map((l) => l.goal), trunk: this.goalTrunk, face, prop: null, quick: 0, lumpIn: false }, L = this.lump, onArm = !!L && L.live && (this.limbs.upper.includes(L.parent) || this.limbs.fore.includes(L.parent));
+    const g: Goals = { arms: this.arms.map((a) => a.goal), legs: this.legs.map((l) => l.goal), trunk: this.goalTrunk, face, prop: null, quick: 0, lumpIn: false, over: false }, L = this.lump, onArm = !!L && L.live && (this.limbs.upper.includes(L.parent) || this.limbs.fore.includes(L.parent));
     perform(this.act, g, { t: this.actT, dt, pose: this.goalStand ? 'standing' : this.goalEdge ? 'sitEdge' : this.goalBack > 30 ? 'semi' : 'supine', look: this.look, text: this.kase.moves?.[this.act] ?? '', weak: this.weak, reach: this.reach, coverSide: this.coverSide, lumpSide: L?.side ?? 0, flexArm: onArm ? L!.side : 0, blank: this.look.blank });
+    if (g.over) { this.goBack(); return { ...PLAIN }; }
     this.quick = g.quick; this.lumpIn = g.lumpIn; this.prop.show(g.prop); if (this.reduced) { this.goalTrunk.sway *= 0.3; } return face;
   }
-  setAct(a: Act | null, weak: 'R' | 'L' | null) { if (a === 'fixate') this.coverSide = this.act === 'fixate' ? -this.coverSide : 1; if (a !== this.act || a !== 'fixate') this.actT = 0; this.act = a; this.weak = weak; this.reach = null; if (a === 'reduce') this.gone = true; }
+  /** Walking and Romberg's test play once. Afterwards, or as soon as he is touched, he is back on his spot facing forwards. */
+  private done = false;
+  get roaming() { return !this.done && (this.act === 'walk' || this.act === 'tandem' || this.act === 'romberg'); }
+  goBack() { this.done = true; this.goalTrunk = { ...STILL }; if (Math.abs(this.trunk.yaw) > Math.PI) this.trunk.yaw -= Math.PI * 2; this.setArm('hang'); this.setLegs(); }
+  setAct(a: Act | null, weak: 'R' | 'L' | null) { this.done = false; if (a === 'fixate') this.coverSide = this.act === 'fixate' ? -this.coverSide : 1; if (a !== this.act || a !== 'fixate') this.actT = 0; this.act = a; this.weak = weak; this.reach = null; if (a === 'reduce') this.gone = true; }
   /** A hernia stands out when he is up, jumps with a cough and slips back when he lies down or pushes it in. */
   private lumpIn = false; private gone = false;
   private moveLump(dt: number, face: FaceExtra) {

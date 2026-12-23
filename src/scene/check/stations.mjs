@@ -22,7 +22,7 @@ for (const run of runs) for (const [name, W, H] of [['390x844', 390, 844], ['144
     else if (g.includes('hold') || (!g.length && t !== 'handrub') || t === 'clock') await page.waitForTimeout(DOWN);
     else if (g[0] === 'wiggle') { for (const d of [26, -26, 26, 0]) await M.move(s.x + d, s.y, { steps: 4 }); }
     else if (g.includes('link') && m.to) { const q = await at(L(m.to)[0]); if (!q.visible) { await M.up(); return `${L(m.to)[0]} not on show`; } await M.move(q.x, q.y, { steps: 10 }); }
-    else if (g.includes('drag')) { const d = m.dir === 'up' || t.startsWith('sole') ? [0, -75] : [45, 0]; await M.move(s.x + d[0], s.y + d[1], { steps: 8 }); }
+    else if (g.includes('drag')) { const d = m.dir === 'up' || t.startsWith('sole') ? [0, t === 'lump' ? -H * 0.13 : -75] : [45, 0]; await M.move(s.x + d[0], s.y + d[1], { steps: 8 }); }
     await M.up(); const a = await page.evaluate(() => log[log.length - 1] ?? null); if (!a) return 'nothing reported';
     const c = a.ctx, in2 = (w, x) => !L(w).length || L(w).includes(x), got = `${a.tool}:${a.target} ${a.gesture}${a.to ? '>' + a.to : ''}${a.dir ? ' ' + a.dir : ''} (${c.pose}/${c.view}${c.act ? '/' + c.act : ''})`;
     const target = a.target === t || L(m.target).includes(a.target); if (!m.through && !target) return got; if (!['handrub', 'clock', 'gown'].includes(t) && a.tool !== tool) return got;
@@ -38,6 +38,11 @@ for (const run of runs) for (const [name, W, H] of [['390x844', 390, 844], ['144
     }
     // a step that names several places needs one of them; the rest are reported so nothing is missed by accident
     if (!good.length || (why.length && (targets.length === 1 || tools[0] !== 'look'))) fail(`${step}: ${why.join('; ')}`); else if (why.length) { notes++; if (args.includes('--notes')) console.log('note', run, name, step, why.join('; ')); }
+  }
+  if (id === 'spine' || id === 'llneuro') for (const act of ['walk', 'tandem', 'romberg']) for (const wait of [3.6, 9]) { // from behind, a press lands on his back, during the walk and after it
+    const s = await page.evaluate(([a, w]) => { scene.setAct(null); scene.setTool('hand'); scene.setPose('standing'); scene.setExposed(true); scene.setView('behind'); scene.settle(1); const s = scene.screenPos('spineT'); scene.setAct(a); scene.settle(w); log.length = 0; return w > 8 ? scene.screenPos('spineT') : s; }, [act, wait]);
+    if (id === 'llneuro') continue; if (wait > 8 && !s.visible) fail(`spineT hidden after ${act}`); const M = page.mouse; await M.move(wait > 8 ? s.x : W / 2, wait > 8 ? s.y : H * 0.33); await M.down(); await page.waitForTimeout(DOWN); await M.up(); const a = await page.evaluate(() => log[log.length - 1] ?? null); done++;
+    if (!a || !/^(spine|para|back)/.test(a.target) || a.ctx.act !== act) fail(`press from behind ${wait} s into ${act}: ${a?.target} ${a?.ctx.act}`);
   }
   if (sizes && W === 390) for (const [, m] of all) for (const t of L(m.target)) { const tool = L(m.tool)[0] ?? 'hand', k = `size ${tool} ${t}`; if (seen.has(k) || ['handrub', 'gown'].includes(t) || tool === 'look') continue; seen.add(k); const pose = L(m.pose)[0] ?? poses[0];
     const n = await page.evaluate(([p, a, k2, x, v]) => { scene.setAct(null); scene.setTool(k2); scene.setPose(p); scene.setExposed(true); if (a) scene.setAct(a); scene.setView(v ?? bestView(x, scene.ctx.pose)); scene.settle(1.6); const s = scene.screenPos(x); let c = 0; for (let i = -40; i <= 40; i += 4) for (let j = -40; j <= 40; j += 4) if (scene.probe(s.x + i, s.y + j, k2) === x) c++; return [Math.round(Math.sqrt(c * 16)), scene.ctx.view]; }, [pose, L(m.act)[0], tool, t, L(m.view)[0]]); if (n[0] < 40) console.log(`size ${run} ${tool} ${t}: ${n[0]} px (${pose}/${n[1]})`); }

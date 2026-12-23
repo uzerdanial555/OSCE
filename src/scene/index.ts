@@ -189,7 +189,8 @@ export function createScene(canvas: HTMLCanvasElement): SceneAPI & { /** test he
   // ---------- pointer ----------
   function begin(e: PointerEvent) {
     if (!enabled || dead || press || !patient || (e.pointerType === 'mouse' && e.button !== 0)) return;
-    e.preventDefault(); const p = local(e); idle = 0; mouse.x = p.x; mouse.y = p.y; mouse.over = true;
+    e.preventDefault(); if (patient.roaming) { patient.goBack(); patient.snap(); cut = true; step(0.001); } // hands on: he stands still, back on his spot
+    const p = local(e); idle = 0; mouse.x = p.x; mouse.y = p.y; mouse.over = true;
     try { canvas.setPointerCapture(e.pointerId); } catch { /* pointer already gone */ }
     const hit = pick(p.x, p.y, tool === 'move' ? 'look' : tool);
     const q: Press = { id: e.pointerId, x: p.x, y: p.y, cx: p.x, cy: p.y, t0: performance.now(), tool, hit, path: hit ? [hit.target] : [], lx: p.x, ly: p.y, len: 0, ends: { x: [p.x, p.x, 0], y: [p.y, p.y, 0] }, turns: 0, ctx: snapCtx(), started: false, moved: false, timer: 0, axis: null, back0: ctx.pose === 'sitForward' ? 74 : upright(ctx.pose) ? 0 : patient.goalBack, roll0: patient.goalRoll };
@@ -251,8 +252,9 @@ export function createScene(canvas: HTMLCanvasElement): SceneAPI & { /** test he
       a.gesture = 'drag'; a.dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : dy > 0 ? 'down' : 'up';
       const to = target === 'gown' ? null : pick(q.cx, q.cy, t);
       if (q.moved) trace(q, q.cx, q.cy);
-      // lifting the skin over a lump is an upward pull, even if it is let go at the rim
-      if (to && linked(target, to.target) && !(target === 'lump' && a.dir === 'up')) { a.gesture = 'link'; a.to = to.target; }
+      // Sliding to the rim of a lump feels its surface; pulling well past the rim, upwards, lifts the skin.
+      const rim = target === 'lump' && a.dir === 'up' ? Math.max(...spots('lumpEdge').map((w) => { const e = project(w), c = project(spots('lump')[0]); return Math.hypot(e.x - c.x, e.y - c.y); })) : 0;
+      if (to && linked(target, to.target) && !(rim && Math.hypot(dx, dy) > rim * 1.2)) { a.gesture = 'link'; a.to = to.target; }
       const net = Math.hypot(dx, dy), fields = new Set(q.path.filter((x) => x.startsWith('field'))).size;
       if (canWiggle(target) && q.turns > 0 && net < q.len * 0.6 && fields < 2) { a.gesture = 'wiggle'; delete a.to; }
       a.path = q.path.slice();
@@ -287,7 +289,7 @@ export function createScene(canvas: HTMLCanvasElement): SceneAPI & { /** test he
     const blocked = (p: Vector3, r: number) => { rel.copy(p).sub(rig.goalPos); const t = rel.dot(seg); return t < len * 0.96 && rel.addScaledVector(seg, -t).length() < r + Math.max(0, -t) * 2; };
     for (const c of ward.clutter) c.o.visible = !blocked(c.p, c.r) && !(c.p.x > 0.5 && rig.goalPos.x > 0.7);
     ward.window.visible = rig.goalPos.x < 1.2; ward.near[0].visible = camera.position.x > -2.2; ward.near[1].visible = camera.position.z < 2.5;
-    profs.group.visible = ['side', 'foot', 'footLow'].includes(ctx.view) && rig.goalPos.z > -0.4 && rig.goalPos.x < 0.7;
+    profs.group.visible = !manikin && ['side', 'foot', 'footLow'].includes(ctx.view) && rig.goalPos.z > -0.4 && rig.goalPos.x < 0.7;
     profs.gather(ctx.view, W < H);
     const away = rig.goalPos.z < -0.6 || rig.goalPos.x > 0.6; ward.fill.intensity += ((away ? 2.8 : 1) - ward.fill.intensity) * 0.15;
     const close = manikin && exposure === 'legs' && ctx.view === 'abdomen'; if (close) ward.fill.intensity += (1.5 - ward.fill.intensity) * 0.2;
@@ -388,8 +390,8 @@ export function createScene(canvas: HTMLCanvasElement): SceneAPI & { /** test he
       return new Promise((res) => { later(() => { dead = false; ward.flat = false; flash = 0.6; patient?.setReaction('shock', 0.9); patient?.jolt(); }, 420); later(() => patient?.setReaction('relief', 1.4), 1350); later(res, 1700); });
     },
     screenPos,
-    cheer(level, who) { profs.cheer(level, who); },
-    profPos(who) { const p = profs.all.find((q) => q.id === who)!, r = canvas.getBoundingClientRect(), s = project(p.mouthWorld); return { x: r.left + (s.x / W) * r.width, y: r.top + (s.y / H) * r.height, visible: s.ok && profs.group.visible }; },
+    cheer(level, who) { if (!manikin) profs.cheer(level, who); },
+    profPos(who) { const p = profs.all.find((q) => q.id === who)!, r = canvas.getBoundingClientRect(), s = project(p.mouthWorld); return { x: r.left + (s.x / W) * r.width, y: r.top + (s.y / H) * r.height, visible: !manikin && s.ok && profs.group.visible }; },
     start() { if (raf) return; last = performance.now(); raf = requestAnimationFrame(frame); },
     stop() { cancelAnimationFrame(raf); raf = 0; },
     stats: () => ({ calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, ratio }),

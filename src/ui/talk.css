@@ -33,14 +33,15 @@
 
 /* what is being said */
 .t-lane { position: relative; z-index: 2; height: 138px; padding: 10px 12px 4px; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; gap: 5px; }
-.t-bubble { position: relative; width: min(100%, 620px); padding: 7px 14px 9px; border-radius: 14px; background: #fff; color: var(--ink); line-height: 1.32; }
+.t-bubble { position: relative; width: min(100%, 620px); padding: 7px 14px 9px; border-radius: 14px; background: #fff; color: var(--ink); font-size: var(--say, 1rem); line-height: 1.32; }
+.t-bubble small { font-size: .82rem; }
 .t-bubble small { font-weight: 700; color: var(--soft); }
 .t-lane.him .t-bubble::before { content: ''; position: absolute; left: 50%; top: -9px; border: 10px solid transparent; border-top: 0; border-bottom-color: #fff; }
 .t-lane.him .t-bubble { animation: t-say .2s cubic-bezier(.3,1.5,.6,1); }
 .t-lane.you .t-bubble { background: var(--gown); border-bottom-right-radius: 3px; }
 .t-lane.you .t-bubble small { color: var(--ink); }
 .t-lane.tip .t-bubble { background: var(--linen); border-radius: 4px; }
-.t-lane.red .t-bubble { background: var(--linen); border-radius: 4px; border-left: 6px solid var(--red-pen); font-size: .9rem; }
+.t-lane.red .t-bubble { background: var(--linen); border-radius: 4px; border-left: 6px solid var(--red-pen); font-size: var(--say, .92rem); }
 .t-lane.red .t-bubble small { color: var(--red-pen); }
 .t-lane.off { height: 0; padding: 0; }
 .t-bubble.loose { cursor: grab; touch-action: none; transition: transform .16s ease-out; box-shadow: 0 0 0 3px var(--rub); }
@@ -49,6 +50,11 @@
 .t-note.ok { color: #7FE0AC; }
 .t-note.miss { color: #FF9CA2; }
 .t-go { min-height: 44px; padding: 0 22px; border: 0; border-radius: 10px; background: var(--rub); color: var(--ink); font: 800 1.05rem var(--display); }
+/* the question and its button sit side by side: stacked, the cards would hide the button */
+.t-lane.you { flex-direction: row; align-items: center; justify-content: center; gap: 8px; }
+.t-lane.you .t-bubble { width: auto; flex: 0 1 560px; padding-block: 6px; font-size: var(--say, .92rem); line-height: 1.25; }
+.t-lane.you .t-go { flex: none; padding: 0 16px; }
+@media (max-width: 599px) { .t-lane.you .t-bubble small { display: none; } }
 .t-lane.long { height: auto; min-height: 138px; }
 
 /* a held answer passes over the trays */
@@ -82,7 +88,7 @@
 @media (max-width: 599px) { .t-acts .act { flex-direction: column; gap: 1px; line-height: 1.1; min-height: 50px; } }
 .t-acts .act:disabled { opacity: .4; cursor: default; }
 .t-acts .act.over { border-color: var(--rub); background: #35565A; }
-.talk > .t-notes { position: absolute; z-index: 12; left: 50%; bottom: calc(var(--safe-b) + 66px); transform: translateX(-50%); width: min(100% - 24px, 520px); display: grid; gap: 6px; padding: 14px 16px; border: 0; border-radius: 4px; background: repeating-linear-gradient(var(--linen) 0 27px, #B9D2E4 27px 28px); color: var(--ink); text-align: left; box-shadow: 0 16px 36px #000b; }
+.talk > .t-notes { position: absolute; z-index: 12; left: 50%; bottom: calc(var(--safe-b) + 66px); transform: translateX(-50%); width: min(100% - 24px, 520px); display: grid; padding: 10px 16px; border: 0; border-radius: 4px; line-height: 28px; background: repeating-linear-gradient(var(--linen) 0 27px, #B9D2E4 27px 28px) 0 6px var(--linen); color: var(--ink); text-align: left; box-shadow: 0 16px 36px #000b; }
 .t-notes strong { font: 800 1.15rem var(--display); }
 .t-notes small { color: var(--soft); }
 
@@ -111,8 +117,6 @@
   .t-dock.trays.n4 { grid-auto-flow: column; grid-template: none; padding-block: 14px 10px; }
   .t-lane { height: 118px; }
   .t-lane.long { min-height: 118px; }
-  .t-lane.you { flex-direction: row; justify-content: center; }
-  .t-lane.you .t-bubble { width: min(100%, 560px); }
   .easy .t-guide { min-height: 84px; }
 }
 @media (max-height: 700px) and (max-width: 999px) {

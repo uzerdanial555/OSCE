@@ -2,7 +2,7 @@
 // Usage: npm run dev -- --port 5211, then: node tests/e2e/talk.mjs [width] [height] [outDir] [parts, comma separated]
 import { mkdirSync } from 'node:fs';
 import { chromium } from 'playwright-core';
-const [W = '390', H = '844', out = 'shots', only = 'history,badl,iadl,amt,easy,hard,input,death'] = process.argv.slice(2);
+const [W = '390', H = '844', out = 'shots', only = 'fits,history,badl,iadl,amt,easy,hard,input,death'] = process.argv.slice(2);
 const want = (x) => only.split(',').includes(x);
 const port = process.env.PORT || 5211;
 mkdirSync(out, { recursive: true });
@@ -18,12 +18,12 @@ const live = async (on) => { await page.evaluate((on) => (on ? window.__scene.st
 const shot = (n) => page.screenshot({ path: `${out}/${W}-${n}.png` });
 const start = async (query) => { await page.goto(`http://localhost:${port}/tests/e2e/talk.html?${query}`); await page.waitForSelector('.t-card'); await wait(1800); };
 const mid = async (sel) => { const b = await page.locator(sel).first().boundingBox(); if (!b) throw new Error(`no ${sel}`); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; };
-async function drag(from, to, peek) {
+async function drag(from, to, peek, linger = 0) {
   const a = await mid(from), b = await mid(to);
   await page.mouse.move(a.x, a.y); await page.mouse.down();
   await page.mouse.move(b.x, b.y, { steps: 8 });
   if (peek) await shot(peek);
-  await page.mouse.up(); await page.waitForFunction(() => !document.querySelector('.held')); await wait(150);
+  await wait(linger); await page.mouse.up(); await page.waitForFunction(() => !document.querySelector('.held')); await wait(150);
 }
 const next = () => page.evaluate(() => {
   const s = window.__talk.state, g = window.__talk.guide();
@@ -52,6 +52,29 @@ const audit = async (where) => {
     return bad;
   })) fail(`${where}: ${p}`);
 };
+/** Tries every line a station can show in the lane and reports any that would spill out of it. */
+async function fits(id) {
+  await start(`s=${id}`); await live(false);
+  const bad = await page.evaluate(() => {
+    const s = window.__station, lane = document.querySelector('.t-lane'), out = [];
+    const el = (tag, cls, text) => Object.assign(document.createElement(tag), { className: cls, textContent: text });
+    const show = (kind, text, extra) => {
+      const b = el('div', 't-bubble', ''); b.append(el('small', '', 'Who'), el('p', '', text));
+      lane.className = `t-lane ${kind}`; lane.replaceChildren(b, ...(extra ? [extra] : [])); window.__squeeze();
+      const over = Math.max(...[...lane.children].map((c) => Math.max(c.offsetTop + c.offsetHeight - lane.clientHeight, -c.offsetTop)));
+      if (over > 0 || parseFloat(getComputedStyle(b).fontSize) < (innerHeight > 700 ? 12.9 : 12)) out.push(`${kind} +${Math.round(over)}px: ${text.slice(0, 60)}`);
+    };
+    for (const c of [...s.cards, ...s.decoys]) {
+      show('you', c.ask, el('button', 't-go', 'Ask him'));
+      for (const a of Object.values(c.answer ?? { x: c.reply })) show('him', a.replace(/\{([^|]*)\|[^}]*\}/g, '$1'), el('p', 't-note', 'Drag the answer to a tray, or tap the tray.'));
+      if (c.judge) for (const r of new Set(Object.values(c.judge.right))) show('red', `${r}. ${c.judge.why}`, null);
+      if (c.tip) show('tip', `${c.topic}. ${c.tip}`, null);
+    }
+    return out;
+  });
+  for (const b of bad) fail(`${id} ${b}`);
+}
+if (want('fits')) for (const id of ['history', 'badl', 'iadl', 'amt']) await fits(id);
 async function walk(id, mode, extra = '') {
   await start(`s=${id}&mode=${mode}${extra}`);
   await shot(`${id}-${mode}-0`); await audit(`${id} start`);
@@ -102,7 +125,7 @@ await page.click('[data-act=notes]'); await wait(100); await shot('notes'); awai
 await page.click('[data-act=swap]'); await wait(300);
 const hand = () => page.evaluate(() => window.__talk.state.hand.map((c) => c.id).join());
 let before = await hand(); await drag('.t-card', '[data-act=swap]'); if (before === await hand()) fail('dropping on the pile did nothing');
-before = await hand(); await drag('.t-card', '.t-lane'); if (before !== await hand()) fail('a dropped card was played');
+before = await hand(); await drag('.t-card', '.t-lane', null, 600); if (before !== await hand()) fail('a dropped card was played');
 await page.click('[data-act=hint]'); await shot('hint1'); await page.click('[data-act=hint]'); await wait(200); await shot('hint2'); await audit('hint');
 }
 
