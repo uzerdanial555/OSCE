@@ -26,7 +26,7 @@ export function offerRound(o: {
   const no = h('button', { type: 'button', class: 'o-btn no', 'data-swipe': 'left', onclick: () => choose(false) }, icon('cross'), 'Skip');
   const yes = h('button', { type: 'button', class: 'o-btn yes', 'data-swipe': 'right', onclick: () => choose(true) }, 'Offer', icon('tick'));
   const el = h('div', { class: 'offers' },
-    h('div', { class: 'o-top' }, face.el, h('p', { class: 'o-say' }, 'To complete my examination, I would like to…')),
+    h('div', { class: 'o-top' }, face.el, h('p', { class: 'o-say' }, o.station.swipe?.prompt ?? 'To complete my examination, I would like to…')),
     h('div', { class: 'o-meta' }, count, ...(blind ? [] : [tally])),
     ...(limit ? [h('div', { class: 'o-time', 'aria-hidden': 'true' }, bar)] : []),
     stage, note,

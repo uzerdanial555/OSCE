@@ -1,5 +1,6 @@
 /** Who plays the patient, and how the words change with them. The case itself never changes. */
-import type { CharacterId, Phrase } from '../types';
+import type { CharacterId, PatientCase, Phrase } from '../types';
+import { plainReply } from './kit';
 
 export interface Cast { id: CharacterId; name: string; blurb: string; she?: boolean }
 export const CAST: Cast[] = [
@@ -22,7 +23,9 @@ export const voice = (s: string): string => (current.she ? SHE.reduce((t, [a, b]
 
 const LINES: Partial<Record<CharacterId, Record<string, string>>> = {
   vivian: { introduce: 'Lovely to meet you, doctor. Mind the hair.', comfortable: 'I am, darling. Could be a nicer pillow.', thank: 'You were very thorough. Good luck for your exam.', armsOut: 'Like I am drying my nails?' },
-  marcus: { introduce: 'Sure, doc. I skipped the gym for this.', comfortable: 'All good. Is this bed rated for deadlifts?', thank: 'Thanks, doc. Go smash that exam.', armsOut: 'I can hold this all day.' },
-  mochi: { introduce: 'Mrrp? Okay. Warm hands, please.', comfortable: 'Prrrrr.', thank: 'Mrow. You may go.', armsOut: 'Behold: toe beans.', followFinger: 'Is it a laser?', cough: 'Hairball. Sorry.', sayNinetyNine: 'Ninety-nyan. Ninety-nyan.', swallow: 'Lap lap lap.' },
+  marcus: { introduce: 'Sure, doc. I skipped the gym for this.', comfortable: 'All good. Is this bed rated for deadlifts?', thank: 'Thanks, doc. Go smash that exam.', armsOut: 'Like this? I practise in the mirror.' },
+  mochi: { introduce: 'Mrrp? Okay. Warm hands, please.', comfortable: 'Prrrrr.', thank: 'Mrow. You may go.', armsOut: 'Behold: toe beans.', followFinger: 'Is it a laser? Please say it is a laser.', cough: 'Hairball. Sorry.', sayNinetyNine: 'Ninety-nyan. Ninety-nyan.', swallow: 'Lap lap lap.' },
 };
-export const reply = (p: Phrase): string => LINES[current.id]?.[p.id] ?? p.reply;
+/** A case's own answer matters clinically, so it always wins. The manikin never jokes. */
+export const reply = (p: Phrase, c?: PatientCase, manikin = false): string =>
+  c?.replies?.[p.id] ?? (manikin ? plainReply(p) : LINES[current.id]?.[p.id] ?? p.reply);

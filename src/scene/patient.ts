@@ -1,10 +1,14 @@
 /** The vinyl patient: procedural body, posing rig (IK limbs), gown, expressions, hit proxies and target anchors.
  *  Rest frame of the torso: origin mid-hips, +y to the head, +z out of the front, +x = the PATIENT's LEFT. */
 import {
-  Bone, BufferAttribute, BufferGeometry, CapsuleGeometry, CircleGeometry, Color, Group, Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial,
+  Bone, BoxGeometry, BufferAttribute, BufferGeometry, CapsuleGeometry, CircleGeometry, Color, Group, Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial,
   Object3D, Quaternion, Skeleton, SkinnedMesh, SphereGeometry, Vector3,
 } from 'three';
-import type { CharacterId, PatientCase, Reaction, Target, Tool } from '../types';
+import type { Act, CharacterId, PatientCase, Pose, Reaction, Station, Target, Tool } from '../types';
+import { ARM_ACTS, PLAIN, perform, STILL, type ArmGoal, type FaceExtra, type Goals, type LegGoal, type Trunk } from './acts';
+import { choices, FORE, newAnchors, SHIN, THIGH, UPPER, type Env } from './anatomy';
+import { Dress, legSigns, makeLump, Prop, type Limbs, type Lump } from './dress';
+import { addPoses, bend, reshape, RHEUMATOID, Riders, setHand } from './hands';
 import { cap, clamp, ell, box, lerp, march, mesh, mirrorX, smax, smin, smooth, type Sdf } from './sdf';
 import { CALM, Head, type Expression } from './head';
 import { lookOf, type Look } from './look';
@@ -13,12 +17,13 @@ export const MATTRESS = 0.62;
 const HIP_Y = MATTRESS + 0.112;
 const WAIST = 0.13, CHEST = 0.30, NECK = 0.625, HEAD_UP = 0.163, HEAD_FWD = 0.012;
 const SHOULDER = new Vector3(0.186, 0.477, -0.004), HIP = new Vector3(0.082, -0.012, 0);
-const UPPER = 0.262, FORE = 0.232, THIGH = 0.39, SHIN = 0.37;
 const X = new Vector3(1, 0, 0), Y = new Vector3(0, 1, 0);
 
-export type Part = 'torso' | 'head' | 'foreR' | 'foreL' | 'handR' | 'handL' | 'shinR' | 'shinL' | 'arm' | 'thigh' | 'pillow';
+export type Part = 'torso' | 'head' | 'upperR' | 'upperL' | 'foreR' | 'foreL' | 'handR' | 'handL' | 'thighR' | 'thighL' | 'shinR' | 'shinL' | 'footR' | 'footL' | 'pillow' | 'lap' | 'chest';
 export interface Anchor { part: Part; p: Vector3; r: number }
-export type ArmMode = 'rest' | 'clear' | 'offer' | 'out' | 'hug' | 'lateral';
+export type ArmMode = 'rest' | 'clear' | 'offer' | 'out' | 'hug' | 'lateral' | 'lap' | 'pillow' | 'hang' | 'show' | 'bare' | 'armpit';
+/** Hip height when he stands, and where he sits and stands. He sits facing the student's side of the bed and stands beside it facing the foot end. */
+const STAND_Y = 0.832, SEAT = new Vector3(-0.235, HIP_Y + 0.004, 0.05), SPOT = new Vector3(-1.2, STAND_Y, 0.1);
 
 /** Six-pack relief on the front of the belly: how raised (0..1) and how much this point belongs to it. */
 function abs6(x: number, y: number): { h: number; mask: number } {
@@ -50,6 +55,7 @@ const torsoSdf = (l: Look, detail = true): Sdf => {
     d = smin(d, ell(x, y, z, 0, 0.005 - V * 0.012, 0, 0.16 - M * 0.012 + V * 0.013, 0.115 + V * 0.03, 0.102 + V * 0.002), 0.07);
     d = smin(d, cap(x, y, z, 0, 0.52, -0.012, 0, 0.67, 0, 0.06 + M * 0.008 - V * 0.006 + (l.cat ? 0.014 : 0), 0.05 + M * 0.007 - V * 0.005 + (l.cat ? 0.018 : 0)), 0.075);
     d = smin(d, cap(ax, y, z, 0.026, 0.522, 0.062, 0.125, 0.537, 0.044, 0.0075, 0.0065), 0.02);
+    if (l.trainer === 'breast') d = smin(d, ell(ax, y, z, 0.083, 0.395, 0.07, 0.076, 0.074, 0.058), 0.045);
     if (l.cat && detail && y > 0.44) { // a two-tier ruff of soft points that hides the neck and sits over the gown
       const a = Math.atan2(x, z);
       for (const [n, y0, y1, r0, rx, rz, off] of [[11, 0.57, 0.478, 0.07, 0.2, 0.158, 0], [9, 0.625, 0.54, 0.06, 0.16, 0.136, 0.5]]) {
@@ -57,8 +63,9 @@ const torsoSdf = (l: Look, detail = true): Sdf => {
         for (const j of [i, i + (a / w - off > i ? 1 : -1)]) { const q = (j + off) * w, s = Math.sin(q), c = Math.cos(q); d = smin(d, cap(x, y, z, s * r0, y0, c * r0, s * rx, y1 + (1 - Math.abs(c)) * 0.05, c * rz - 0.008, 0.044, 0.007), 0.016); }
       }
     }
+    if (l.goitre && detail && z > 0) { const big = x < 0 ? l.goitreR : 1, f = l.cat ? 0.075 : 0; d = smin(d, ell(ax, y, z, 0.031, 0.588 - f * 0.4, 0.043 + f, 0.031 * big, 0.034 * big, 0.026 * big), 0.022); }
     if (cut && z > 0) { const a = abs6(x, y), o = obliques(x, y); d -= cut * smooth(0, 0.05, z) * (0.0125 * a.h * a.mask + 0.0055 * o.h * o.mask - 0.0025 * a.mask); }
-    d = smax(d, -ell(x, y, z, 0, 0.145, 0.106 + D * 0.078 + H * 0.008 + H1 * 0.028, 0.008, 0.01, 0.014), 0.012);
+    if (!l.blank) d = smax(d, -ell(x, y, z, 0, 0.145, 0.106 + D * 0.078 + H * 0.008 + H1 * 0.028, 0.008, 0.01, 0.014), 0.012);
     d = smax(d, -cap(x, y, z, 0, 0.1, -0.122, 0, 0.47, -0.128, 0.012 + M * 0.004, 0.014 + M * 0.004), 0.035);
     return d;
   };
@@ -113,12 +120,11 @@ function proxy(geo: BufferGeometry, part: Part, parent: Object3D, restY = 0): Me
   return m;
 }
 
-interface ArmState { w: Vector3; f: Vector3; p: Vector3; e: Vector3 }
-interface Arm { side: number; upper: Group; fore: Group; hand: Group; sleeve: Mesh; now: ArmState; goal: ArmState; wrist: Vector3 }
-interface Leg { side: number; thigh: Group; shin: Group; foot: Group; now: Vector3; goal: Vector3; pole: Vector3; pit: Mesh; pitT: number }
+interface Arm { side: number; upper: Group; fore: Group; hand: Group; sleeve: Mesh; mesh: Mesh; riders: Riders; now: ArmGoal; goal: ArmGoal; wrist: Vector3 }
+interface Leg { side: number; thigh: Group; shin: Group; foot: Group; now: LegGoal; goal: LegGoal; sole: Mesh; skin: MeshStandardMaterial; pit: Mesh; pitT: number }
 
 const v = (x: number, y: number, z: number) => new Vector3(x, y, z), t2 = (t: number) => 1.6 - t;
-const tmpA = v(0, 0, 0), tmpB = v(0, 0, 0), tmpC = v(0, 0, 0), tmpM = new Matrix4();
+const WHITE = new Color('#ffffff'), PALE = new Color('#D9DDE4').multiplyScalar(1.12), DUSKY = new Color('#C9606A'), tmpW = v(0, 0, 0), tmpA = v(0, 0, 0), tmpB = v(0, 0, 0), tmpC = v(0, 0, 0), tmpM = new Matrix4();
 
 export function aim(o: Object3D, at: Vector3, dir: Vector3, front: Vector3) {
   // The object's -y runs along dir; its +z leans to front.
@@ -155,10 +161,19 @@ export class Patient {
   gownOff = 0; goalGown = 0;
   breath = 0; breathMode: 'normal' | 'deep' | 'in' | 'out' | 'ninetyNine' = 'normal'; rr = 16;
   reduced = false; dead = false; look3: Vector3 | null = null;
+  // Out of bed: edge and stand run 0..1. trunk is what an act does to the spine and neck.
+  edge = 0; stand = 0; goalEdge = 0; goalStand = 0; readonly trunk: Trunk = { ...STILL }; private goalTrunk: Trunk = { ...STILL };
+  env: Env = { view: 'side', pose: 'supine', exposed: false, exposure: 'gown', manikin: false, joints: false, goitre: false }; tool: Tool = 'look';
+  act: Act | null = null; private actT = 0; weak: 'R' | 'L' | null = null; coverSide = 1; reach: Vector3 | null = null;
+  /** A joint being moved: x and y are how far the finger is from where it began, -1..1 of a full movement. */
+  grab: { t: Target; x: number; y: number } | null = null; private feel = { t: null as Target | null, x: 0, y: 0 };
+  private kick = { t: null as Target | null, amp: 0, s: 9 }; figure4: 'R' | 'L' | null = null; palms: 'up' | 'down' = 'up'; onPillow = false; private quick = 0;
+  dress!: Dress; private prop!: Prop; lump: Lump | null = null; private limbs!: Limbs; private lumpK = 1; torch = 0; private flush = 0;
   private react: Reaction | null = null; private reactT = 0; private t = 0; private blinkAt = 2; private phase = 0; private hop = 0;
 
-  constructor(c: PatientCase, who: CharacterId = 'regular') {
-    const look = (this.look = lookOf(c, who)), skin = skinMaterial(look);
+  readonly kase: PatientCase;
+  constructor(c: PatientCase, who: CharacterId = 'regular', trainer: Look['trainer'] = null) {
+    this.kase = c; const look = (this.look = lookOf(c, who, trainer)), skin = skinMaterial(look);
     const sdf = (this.sdf = torsoSdf(look));
     this.rr = c.respRate;
     this.group.add(this.hips); this.hips.add(this.waist); this.waist.add(this.chest);
@@ -176,7 +191,7 @@ export class Patient {
         const a = abs6(x, y), o = obliques(x, y), under = smooth(0.012, 0, Math.abs(y - 0.374 - Math.abs(Math.abs(x) - 0.075) * 0.25)) * smooth(0.15, 0.13, Math.abs(x)), mid = smooth(0.008, 0, Math.abs(x)) * smooth(0.36, 0.39, y) * smooth(0.49, 0.46, y), k = 1 - look.distended * 0.8;
         col.lerp(look.skin.clone().multiplyScalar(0.5), k * Math.max(0.4 * (1 - a.h) * a.mask, 0.3 * (1 - o.h) * o.mask, 0.45 * under, 0.45 * mid));
       }
-      if (z > 0) {
+      if (z > 0 && !look.blank) {
         col.lerp(look.blush, 0.55 * smooth(0.013, 0.004, Math.hypot(x, y - 0.145)));
         col.lerp(look.blush, 0.12 * smooth(0.07, 0.02, Math.hypot(Math.abs(x) - 0.08, y - 0.41)));
       }
@@ -223,9 +238,14 @@ export class Patient {
     this.hug.castShadow = this.hug.receiveShadow = true; this.hug.position.set(0, 0.15 - CHEST, 0.2 + look.distended * 0.05); this.chest.add(this.hug);
     this.proxies.push(proxy(new SphereGeometry(1, 10, 8).scale(0.17, 0.125, 0.06), 'pillow', this.hug));
 
+    const by = <K extends 'upper' | 'fore' | 'hand'>(k: K) => this.arms.map((a) => a[k]), leg = <K extends 'thigh' | 'shin' | 'foot'>(k: K) => this.legs.map((l) => l[k]);
+    this.limbs = { upper: by('upper'), fore: by('fore'), hand: by('hand'), thigh: leg('thigh'), shin: leg('shin'), foot: leg('foot'), hips: this.hips, waist: this.waist, chest: this.chest, head: this.head.group };
+    this.dress = new Dress(this.limbs, look); this.prop = new Prop(this.arms[1].hand, this.arms[0].hand); this.dress.lap.position.set(0, 0.142, 0.27); if (!look.blank) legSigns(this.limbs, c);
+    this.proxies.push(proxy(new BoxGeometry(0.44, 0.1, 0.27), 'lap', this.dress.lap));
     if (look.spider) this.buildNaevi();
     this.buildTorsoProxies();
     this.buildAnchors();
+    this.showLump(c.look?.lump ?? null);
     this.setArm('rest'); this.setLegs();
     this.snap();
   }
@@ -233,8 +253,10 @@ export class Patient {
   private shadow(o: Object3D) { o.traverse((m) => { if ((m as Mesh).isMesh && m.visible) { const g = (m as Mesh).geometry; m.castShadow = (g.index?.count ?? 0) / 3 > 700 && !(m as Mesh).userData.flat; // nails, lids and lips are too small to matter
       m.receiveShadow = true; } }); }
 
+  private skins: SkinnedMesh[] = [];
   private skinned(geo: BufferGeometry, mat: MeshStandardMaterial, sk: Skeleton, isGown = false): SkinnedMesh {
     const p = geo.getAttribute('position'), n = geo.getAttribute('normal'), N = p.count;
+    const hemUp = new Float32Array(N * 3), shr = new Float32Array(N * 3), gulp = new Float32Array(N * 3);
     const si = new Uint16Array(N * 4), sw = new Float32Array(N * 4), mo = new Float32Array(N * 3), off = new Float32Array(N * 3);
     for (let i = 0; i < N; i++) {
       const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
@@ -243,14 +265,17 @@ export class Patient {
       const front = smooth(-0.06, 0.05, z), w = 0.0105 * smooth(0.2, 0.34, y) * smooth(0.56, 0.44, y) + 0.009 * smooth(0.03, 0.14, y) * smooth(0.3, 0.2, y);
       const am = w * (0.3 + 0.7 * front);
       mo.set([n.getX(i) * am, n.getY(i) * am * 0.4, n.getZ(i) * am], i * 3);
+      const hu = smooth(0.09, 0.03, y); hemUp.set([x * 0.05 * hu, hu * (0.05 + (y + 0.1) * 0.16 - y), z * 0.07 * hu], i * 3);
+      shr.set([0, 0.036 * smooth(0.05, 0.15, Math.abs(x)) * smooth(0.36, 0.48, y), 0], i * 3); gulp.set([0, 0.021 * smooth(0.54, 0.57, y) * smooth(0.65, 0.61, y) * smooth(0.015, 0.045, z) * smooth(0.085, 0.05, Math.abs(x)), 0], i * 3);
       off.set([x * 0.13, -0.05 + (y + 0.1) * 0.1 - y, z * 0.16], i * 3);
     }
     geo.setAttribute('skinIndex', new BufferAttribute(si, 4)); geo.setAttribute('skinWeight', new BufferAttribute(sw, 4));
     geo.morphTargetsRelative = true;
-    geo.morphAttributes.position = isGown ? [new BufferAttribute(mo, 3), new BufferAttribute(off, 3)] : [new BufferAttribute(mo, 3)];
+    geo.morphAttributes.position = isGown ? [new BufferAttribute(mo, 3), new BufferAttribute(off, 3), new BufferAttribute(hemUp, 3)] : [new BufferAttribute(mo, 3)];
     if (this.look.muscle && mat.vertexColors && !isGown) for (const s of [-1, 1]) { // one morph per side of the chest, for showing off
       const f = new Float32Array(N * 3); for (let i = 0; i < N; i++) { const q = p.getZ(i) > 0 ? smooth(0.075, 0.02, Math.hypot(p.getX(i) - s * 0.08, (p.getY(i) - 0.425) * 1.3)) : 0; f.set([0, q * 0.009, q * 0.012], i * 3); } geo.morphAttributes.position.push(new BufferAttribute(f, 3)); }
-    const m = new SkinnedMesh(geo, mat); m.frustumCulled = false; m.castShadow = m.receiveShadow = true;
+    const key = geo.morphAttributes.position.length; geo.morphAttributes.position.push(new BufferAttribute(shr, 3)); if (!isGown && mat.vertexColors) geo.morphAttributes.position.push(new BufferAttribute(gulp, 3));
+    const m = new SkinnedMesh(geo, mat); m.userData.shrug = key; this.skins.push(m); m.frustumCulled = false; m.castShadow = m.receiveShadow = true;
     if (!mat.vertexColors) m.castShadow = false; // shorts lie on the body, which already casts
     this.group.add(m); m.bind(sk, new Matrix4());
     return m;
@@ -279,21 +304,23 @@ export class Patient {
     const nail = new MeshStandardMaterial({ color: L.tip.clone().lerp(new Color('#FFE9E0'), 0.55), roughness: 0.18 });
     for (const side of [-1, 1]) {
       const flip = side === 1, mk = (g: BufferGeometry) => (flip ? mirrorX(g) : g);
-      const upper = new Group(), fore = new Group(), hand = new Group();
-      upper.add(new Mesh(mk(up), skin)); fore.add(new Mesh(mk(fo), skin)); hand.add(new Mesh(mk(ha), skin));
+      const upper = new Group(), fore = new Group(), hand = new Group(), hg = flip ? mirrorX(ha) : ha.clone(), riders: Object3D[] = [];
+      if (L.ra) reshape(hg, RHEUMATOID, side); addPoses(hg, side); const hm = new Mesh(hg, skin); hm.frustumCulled = false;
+      upper.add(new Mesh(mk(up), skin)); fore.add(new Mesh(mk(fo), skin)); hand.add(hm);
+      if (L.ra) for (let i = 0; i < 4; i++) { const u = i - 1.5, k = new Mesh(new SphereGeometry(1, 12, 8).scale(0.0125, 0.0115, 0.0085), new MeshStandardMaterial({ color: sc.clone().lerp(L.blush, 0.8), roughness: 0.42 })); k.position.set(u * 0.0205 * -side, -0.087, -0.0085); hand.add(k); }
       const sleeve = new Mesh(mk(sl), cloth); upper.add(sleeve); sleeve.userData.flat = true;
       const k = L.clubbing ? 1.45 : 1;
-      FINGERTIPS.forEach((f) => { const n = new Mesh(new SphereGeometry(1, 8, 6), nail); n.scale.set(0.0062 * k, 0.0082 * k, 0.0032 * (L.clubbing ? 1.7 : 1)); n.position.set(f.x * -side, f.y + 0.004, f.z - 0.0085 * (L.clubbing ? 1.25 : 1)); n.rotation.x = -0.15; hand.add(n); });
-      const tn = new Mesh(new SphereGeometry(1, 8, 6), nail); tn.scale.set(0.0075 * k, 0.0095 * k, 0.004); tn.position.set(side * 0.064, -0.085, 0.0085 - (L.clubbing ? 0.003 : 0)); tn.rotation.z = side * 0.6; hand.add(tn);
-      if (L.cat) { const bean = new MeshStandardMaterial({ color: L.palm, roughness: 0.4 }), pad = (x: number, y: number, z: number, a: number, b: number) => { const m = new Mesh(new SphereGeometry(1, 10, 6), bean); m.scale.set(a, b, 0.006); m.position.set(x * -side, y, z); hand.add(m); }; FINGERTIPS.forEach((f) => pad(f.x, f.y + 0.008, f.z + 0.0095, 0.0092, 0.0115)); pad(0, -0.058, 0.0145, 0.026, 0.02); pad(-0.062, -0.08, 0.0345, 0.0095, 0.011); }
+      FINGERTIPS.forEach((f) => { const n = new Mesh(new SphereGeometry(1, 8, 6), nail); n.scale.set(0.0062 * k, 0.0082 * k, 0.0032 * (L.clubbing ? 1.7 : 1)); n.position.set(f.x * -side, f.y + 0.004, f.z - 0.0085 * (L.clubbing ? 1.25 : 1)); n.rotation.x = -0.15; hand.add(n); riders.push(n); });
+      const tn = new Mesh(new SphereGeometry(1, 8, 6), nail); tn.scale.set(0.0075 * k, 0.0095 * k, 0.004); tn.position.set(side * 0.064, -0.085, 0.0085 - (L.clubbing ? 0.003 : 0)); tn.rotation.z = side * 0.6; hand.add(tn); riders.push(tn);
+      if (L.cat) { const bean = new MeshStandardMaterial({ color: L.palm, roughness: 0.4 }), pad = (x: number, y: number, z: number, a: number, b: number) => { const m = new Mesh(new SphereGeometry(1, 10, 6), bean); m.scale.set(a, b, 0.006); m.position.set(x * -side, y, z); hand.add(m); if (y < -0.07) riders.push(m); }; FINGERTIPS.forEach((f) => pad(f.x, f.y + 0.008, f.z + 0.0095, 0.0092, 0.0115)); pad(0, -0.058, 0.0145, 0.026, 0.02); pad(-0.062, -0.08, 0.0345, 0.0095, 0.011); }
       for (const g of [upper, fore, hand]) { this.shadow(g); this.group.add(g); }
       this.proxies.push(
-        proxy(new CapsuleGeometry(0.058 + W, UPPER - 0.02, 4, 10).translate(0, -UPPER / 2, 0), 'arm', upper),
+        proxy(new CapsuleGeometry(0.058 + W, UPPER - 0.02, 4, 10).translate(0, -UPPER / 2, 0), flip ? 'upperL' : 'upperR', upper),
         proxy(new CapsuleGeometry(0.04 + W * 0.5, FORE - 0.03, 4, 10).translate(0, -FORE / 2, 0), flip ? 'foreL' : 'foreR', fore),
         proxy(new SphereGeometry(1, 12, 8).scale(0.06, 0.1, 0.034).translate(0, -0.085, 0.004), flip ? 'handL' : 'handR', hand),
       );
-      const st = (): ArmState => ({ w: v(side * 0.28, 0.07, -0.05), f: v(0, -1, 0), p: v(0, 0, 1), e: v(side, 0, -1) });
-      this.arms.push({ side, upper, fore, hand, sleeve, now: st(), goal: st(), wrist: v(0, 0, 0) });
+      const st = (): ArmGoal => ({ w: v(side * 0.28, 0.07, -0.05), f: v(0, -1, 0), p: v(0, 0, 1), e: v(side, 0, -1), along: 0, h: [0, 0, 0, 0, 0] });
+      this.arms.push({ side, upper, fore, hand, sleeve, mesh: hm, riders: new Riders(side, riders, L.ra ? RHEUMATOID : null), now: st(), goal: st(), wrist: v(0, 0, 0) });
     }
   }
 
@@ -308,7 +335,9 @@ export class Patient {
       const thigh = new Group(), shin = new Group(), foot = new Group(), mk = (g: BufferGeometry) => (side === 1 ? mirrorX(g) : g);
       thigh.add(new Mesh(mk(th), skin), new Mesh(mk(sl), shorts)); thigh.children[1].userData.flat = true; shin.add(new Mesh(mk(sh), skin));
       // ft has its big toe at -x, which is medial for his left foot.
-      foot.add(new Mesh(side === 1 ? ft : mirrorX(ft), skin));
+      const fs = skinMaterial(L), fg = side === 1 ? ft.clone() : mirrorX(ft), fp = fg.getAttribute('position'), up1 = new Float32Array(fp.count * 3); // the foot has its own skin so it can pale or flush
+      for (let i = 0; i < fp.count; i++) { const x = fp.getX(i) * -side, y = fp.getY(i), z = fp.getZ(i), big = smooth(0.021, 0.025, x), w = smooth(0.094, 0.112, z) * (big + (1 - big) * 0.35), a = 0.62 * w, dy = y + 0.057, dz = z - 0.104; up1.set([-side * 0.004 * w * (big ? 1 : -1.2), dy * Math.cos(a) + dz * Math.sin(a) - dy, dz * Math.cos(a) - dy * Math.sin(a) - dz], i * 3); }
+      fg.morphTargetsRelative = true; fg.morphAttributes.position = [new BufferAttribute(up1, 3)]; const fm = new Mesh(fg, fs); foot.add(fm);
       if (L.cat) { const bean = new MeshStandardMaterial({ color: L.sole, roughness: 0.4 }), pad = (x: number, y: number, z: number, a: number, b: number) => { const m = new Mesh(new SphereGeometry(1, 10, 6), bean); m.scale.set(a, 0.006, b); m.position.set(x * side, y, z); m.rotation.x = -0.25; foot.add(m); }; pad(0, -0.076, 0.072, 0.027, 0.021); for (let i = 0; i < 5; i++) pad(-0.03 + i * 0.0165, -0.069, 0.127 - i * 0.0065, 0.0075, 0.0095); }
       const pit = new Mesh(new CircleGeometry(0.013, 20), new MeshBasicMaterial({ color: L.skin.clone().multiplyScalar(0.45), transparent: true, opacity: 0, depthWrite: false }));
       shin.add(pit);
@@ -316,11 +345,12 @@ export class Patient {
       pit.castShadow = false;
       const part: Part = side === 1 ? 'shinL' : 'shinR';
       this.proxies.push(
-        proxy(new CapsuleGeometry(0.082, THIGH - 0.03, 4, 10).translate(0, -THIGH / 2, 0), 'thigh', thigh),
+        proxy(new CapsuleGeometry(0.082, THIGH - 0.03, 4, 10).translate(0, -THIGH / 2, 0), side === 1 ? 'thighL' : 'thighR', thigh),
         proxy(new CapsuleGeometry(0.054, SHIN - 0.05, 4, 10).translate(0, -SHIN / 2, 0), part, shin),
-        proxy(new SphereGeometry(1, 10, 8).scale(0.05, 0.05, 0.1).translate(0, -0.04, 0.05), part, foot),
+        proxy(new SphereGeometry(1, 10, 8).scale(0.05, 0.05, 0.1).translate(0, -0.04, 0.05), side === 1 ? 'footL' : 'footR', foot),
       );
-      this.legs.push({ side, thigh, shin, foot, now: v(side * 0.1, -0.75, -0.05), goal: v(side * 0.1, -0.75, -0.05), pole: v(0, 0.1, 1), pit, pitT: 0 });
+      const st = (): LegGoal => ({ a: v(side * 0.1, -0.75, -0.05), pole: v(0, 0.1, 1), pitch: 0.3, yaw: 0.22 });
+      this.legs.push({ side, thigh, shin, foot, now: st(), goal: st(), sole: fm, skin: fs, pit, pitT: 0 });
     }
   }
 
@@ -343,10 +373,16 @@ export class Patient {
     const want = Math.abs(this.roll) > 0.3 ? -Math.sign(this.roll) : 1; T.side += (want - T.side) * 0.12;
     const s = T.side, t = this.t, sw = this.dead ? 0 : Math.sin(t * 1.7) * 0.035 + this.swish * Math.sin(t * 11) * 0.07, lat = Math.abs(this.roll), floor = MATTRESS + 0.046, h = this.hips.position;
     const base = this.hips.localToWorld(v(0, -0.045, -0.07)), P = [base, v(lerp(h.x + s * 0.11, base.x + s * 0.07, lat), lerp(floor, base.y - 0.05, lat * 0.6), h.z + 0.11), v(h.x + s * 0.27, floor, h.z + 0.24), v(h.x + s * (0.315 + sw * 0.4), floor + 0.004, h.z + 0.4), v(h.x + s * (0.27 + sw), floor + 0.035, h.z + 0.52), v(h.x + s * (0.31 + sw * 1.9), floor + 0.1 + Math.abs(sw) * 0.3, h.z + 0.56)];
+    const up = this.upright; if (up > 0.02) {
+      const H = (x: number, y: number, z: number) => this.hips.localToWorld(v(x, y, z)), S = this.stand, c = this.trunk.bend, Q = S > 0.5
+        ? [base, H(0.05, -0.12, -0.15), H(0.13 + sw * 0.5, -0.27 - c * 0.1, -0.2), H(0.25 + sw, -0.33, -0.19), H(0.34 + sw * 1.4, -0.22, -0.17), H(0.33 + sw * 1.8, -0.1, -0.16)]
+        : [base, H(0.03, -0.075, -0.15), H(0.12, -0.065, -0.24), H(0.24 + sw * 0.4, -0.065, -0.27), H(0.34 + sw, -0.045, -0.22), H(0.38 + sw * 1.8, 0.03, -0.17)];
+      for (let i = 0; i < P.length; i++) P[i].lerp(Q[i], up);
+    }
     const n = P.length - 1, R = 22, S = 10, pos = T.mesh.geometry.getAttribute('position'), at = (u: number) => { const f = clamp(u, 0, 0.9999) * n, i = Math.floor(f), w = f - i, a = P[Math.max(0, i - 1)], b = P[i], c = P[i + 1], d = P[Math.min(n, i + 2)], q = (k: 'x' | 'y' | 'z') => 0.5 * (2 * b[k] + (c[k] - a[k]) * w + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * w * w + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * w * w * w); return v(q('x'), q('y'), q('z')); };
     for (let i = 0; i <= R; i++) {
       const u = i / R, p = at(u), d = at(u + 0.02).sub(at(u - 0.02)).normalize(), a = v(0, 1, 0).cross(d); if (a.lengthSq() < 1e-4) a.set(1, 0, 0); a.normalize(); const b = d.clone().cross(a), r = i === R ? 0.002 : (0.03 + 0.024 * smooth(0, 0.6, u)) * Math.sqrt(1 - Math.max(0, (u - 0.88) / 0.125) ** 2);
-      for (let j = 0; j < S; j++) { const q = (j / S) * Math.PI * 2, rr = r * (1 + (j % 2) * 0.07); pos.setXYZ(i * S + j, p.x + (a.x * Math.cos(q) + b.x * Math.sin(q)) * rr, Math.max(MATTRESS - 0.004, p.y + (a.y * Math.cos(q) + b.y * Math.sin(q)) * rr), p.z + (a.z * Math.cos(q) + b.z * Math.sin(q)) * rr); }
+      for (let j = 0; j < S; j++) { const q = (j / S) * Math.PI * 2, rr = r * (1 + (j % 2) * 0.07); pos.setXYZ(i * S + j, p.x + (a.x * Math.cos(q) + b.x * Math.sin(q)) * rr, Math.max(this.stand > 0.3 ? 0.02 : MATTRESS - 0.004, p.y + (a.y * Math.cos(q) + b.y * Math.sin(q)) * rr), p.z + (a.z * Math.cos(q) + b.z * Math.sin(q)) * rr); }
     }
     pos.needsUpdate = true; T.mesh.geometry.computeVertexNormals();
   }
@@ -399,7 +435,7 @@ export class Patient {
     T('flankR', 0.05, this.around(0.14, fl, -1)); T('flankL', 0.05, this.around(0.14, fl, 1));
     T('trachea', 0.03, this.front(0, 0.566)); T('carotidR', 0.028, this.around(0.603, 48, -1)); T('carotidL', 0.028, this.around(0.603, 48, 1));
     T('neck', 0.05, this.around(0.6, 62, -1), this.around(0.6, 62, 1)); 
-    T('chest', 1, this.front(0, 0.41)); T('abdomen', 1, this.front(0, 0.145)); T('back', 1, bk(0, 0.38)); T('gown', 1, this.front(0, 0.26));
+    T('chest', 1, this.front(0, 0.41)); T('abdomen', 1, this.front(0, 0.145)); T('back', 1, bk(0, 0.38)); T('gown', 1, this.front(0, 0.26), this.around(0.26, 90, -1), this.around(0.26, 90, 1), bk(0, 0.26)); A.gown.push({ part: 'thighR', p: v(0, -0.2, 0.08), r: 1 }, { part: 'thighL', p: v(0, -0.2, 0.08), r: 1 });
     const hz = (x: number, y: number) => v(x, y, 0.12);
     put('eyes', 'head', 0.036, v(-0.047, 0.012, 0.12), v(0.047, 0.012, 0.12)); put('mouth', 'head', 0.04, hz(0, -0.085));
     put('parotidR', 'head', 0.044, v(-0.094, -0.06, 0.05)); put('parotidL', 'head', 0.044, v(0.094, -0.06, 0.05)); put('face', 'head', 1, v(0, 0.078, 0.108));
@@ -408,10 +444,21 @@ export class Patient {
     A.hands = [{ part: 'handR', p: v(0, -0.085, 0), r: 1 }, { part: 'handL', p: v(0, -0.085, 0), r: 1 }];
     put('shinR', 'shinR', 1, v(0, -0.2, 0.045)); put('shinL', 'shinL', 1, v(0, -0.2, 0.045));
     A.handrub = [];
+    newAnchors(A, { front: (x, y, d) => this.front(x, y, d), around: (y, a, s) => this.around(y, a, s), cat: this.look.cat, limb: this.look.limb });
   }
 
   /** Which target does a point on this body part belong to, for this tool? */
-  classify(part: Part, p: Vector3, tool: Exclude<Tool, 'move'>, covered: boolean): Target | null {
+  classify(part: Part, p: Vector3, tool: Exclude<Tool, 'move'>, covered: boolean, world?: Vector3): Target | null {
+    const lm = this.lump;
+    if (lm?.live && world && tool !== 'diaphragm' && tool !== 'bell' && !(covered && tool === 'hand' && this.env.exposure === 'gown' && (part === 'torso' || part.startsWith('upper')) && p.y < 0.545)) {
+      const d = world.distanceTo(lm.group.getWorldPosition(tmpW)); if (d < lm.r * 1.02 + 0.001) return 'lump'; if (d < lm.r + 0.021) return 'lumpEdge';
+    }
+    const c = world ? choices(part, p, tool, this.env) : null;
+    if (c) {
+      let best: Target | null = null, bd = Infinity;
+      for (const t of c.list) for (const a of this.anchors[t]) { const d = world!.distanceTo(this.partToWorld(a, tmpW)); if (d < a.r && d < bd) { bd = d; best = t; } }
+      return best ?? c.else;
+    }
     const near = (list: Target[]): Target | null => {
       let best: Target | null = null, bd = 1;
       for (const t of list) for (const a of this.anchors[t]) { const d = p.distanceTo(a.p) / a.r; const s = p.distanceTo(a.p); if (d < 1 && (best === null || s < bd)) { bd = s; best = t; } }
@@ -434,7 +481,6 @@ export class Patient {
       case 'handR': case 'handL': return tool !== 'look' && p.y > -0.045 ? (R ? 'wristR' : 'wristL') : 'hands';
       case 'shinR': return 'shinR';
       case 'shinL': return 'shinL';
-      case 'arm': return covered && tool === 'hand' ? 'gown' : null;
       default: return null;
     }
   }
@@ -447,7 +493,8 @@ export class Patient {
   partToWorld(a: Anchor, out = v(0, 0, 0)): Vector3 {
     if (a.part === 'torso') return this.restToWorld(a.p, out);
     const i = a.part.endsWith('L') ? 1 : 0;
-    const o = a.part === 'head' ? this.head.group : a.part.startsWith('fore') ? this.arms[i].fore : a.part.startsWith('hand') ? this.arms[i].hand : this.legs[i].shin;
+    if (a.part === 'chest') return this.chest.localToWorld(out.set(a.p.x, a.p.y - CHEST, a.p.z));
+    const o = a.part === 'head' ? this.head.group : a.part === 'lap' ? this.dress.lap : a.part.startsWith('upper') ? this.arms[i].upper : a.part.startsWith('fore') ? this.arms[i].fore : a.part.startsWith('hand') ? this.arms[i].hand : a.part.startsWith('thigh') ? this.legs[i].thigh : a.part.startsWith('foot') ? this.legs[i].foot : this.legs[i].shin;
     return o.localToWorld(out.copy(a.p));
   }
   /** Outward surface direction of an anchor, in world space. */
@@ -461,19 +508,33 @@ export class Patient {
     return this.arms.flatMap((a) => [a.goal.w.clone(), a.goal.w.clone().addScaledVector(a.goal.f.clone().normalize(), 0.17), a.goal.w.clone().addScaledVector(a.goal.f.clone().normalize(), -0.07)])
       .map((q) => this.chest.localToWorld(q.setY(q.y - CHEST)));
   }
+  /** Shoulders, elbows and hands as they are now. */
+  armFrame(): Vector3[] { return this.arms.flatMap((a) => [a.upper.localToWorld(v(a.side * 0.06, 0.05, 0)), a.fore.localToWorld(v(a.side * 0.05, 0, 0)), a.fore.localToWorld(v(0, 0, 0)), a.hand.localToWorld(v(0, -0.17, 0)), a.hand.localToWorld(v(a.side * 0.07, -0.08, 0))]); }
+  footFrame(): Vector3[] { return this.legs.flatMap((l) => [v(-0.055, -0.07, -0.05), v(0.055, -0.07, -0.05), v(-0.055, -0.06, 0.15), v(0.055, -0.06, 0.15), v(0, 0.04, 0)].map((q) => l.foot.localToWorld(q))); }
+  hipFrame(): Vector3[] { return this.legs.map((l) => l.thigh.localToWorld(v(l.side * 0.08, 0.06, 0.02))); }
+  /** A point beside his body in the frame he is posed in, leaving out bending and swaying: x to his left, y up, z forward, from the hips. */
+  still(x: number, y: number, z: number): Vector3 { const q = v(x, y, z); return this.goalStand ? q.add(SPOT).setZ(q.z + this.trunk.walk) : q.applyAxisAngle(Y, -Math.PI / 2).add(SEAT); }
+  get upright() { return Math.max(this.edge, this.stand); }
   legFrame(): Vector3[] { return this.legs.flatMap((l) => [v(-0.05, 0.02, 0.05), v(0.05, 0.02, 0.05), v(-0.05, -SHIN - 0.05, 0.1), v(0.05, -SHIN - 0.05, 0.1)].map((q) => l.shin.localToWorld(q))); }
   get headWorld() { return this.head.group.getWorldPosition(v(0, 0, 0)); }
 
   setArm(m: ArmMode) {
     this.arm = m;
-    const lat = this.goalRoll;
+    const lat = this.goalRoll, up = this.goalEdge || this.goalStand, W = this.look.limb;
     for (const a of this.arms) {
-      const s = a.side, g = a.goal, D = this.look.distended;
+      const s = a.side, g = a.goal, D = this.look.distended; g.along = 0; g.h = [0, 0, 0, 0, 0];
+      if (m === 'lap') { g.w.set(s * 0.12, 0.108 + W, 0.2 + D * 0.05); g.f.set(-s * 0.1, -0.1, 1); g.p.set(0, -1, 0); g.e.set(s, -0.1, -0.7); continue; }
+      if (m === 'pillow') { const k = this.palmsDown ? -1 : 1; g.w.set(s * 0.098, 0.213, 0.2); g.f.set(s * 0.06, -0.04, 1); g.p.set(0, k, k < 0 ? 0 : 0.12); g.e.set(s, -0.3, -0.7); continue; }
+      if (m === 'hang') { g.w.set(s * (0.245 + this.look.shoulder + W), -0.005, 0.025); g.f.set(-s * 0.05, -1, 0.08); g.p.set(-s, 0, 0.05); g.e.set(s * 0.35, 0, -1); g.h = [0.18, 0, 0, 0, 0]; continue; }
+      // Forearms across the belly, elbows out: biceps, triceps and supinator tendons all face the examiner.
+      if (m === 'show') { g.w.set(s * 0.088, 0.225 - D * 0.04, 0.205 + D * 0.05); g.f.set(-s * 0.9, -0.22, 0.12); g.p.set(0, 0.42, -0.9); g.e.set(s, -0.05, -0.24); continue; }
+      if (m === 'bare') { g.w.set(s * 0.335, 0.03, 0.13); g.f.set(s * 0.12, -1, 0.22); g.p.set(-s * 0.12, 0.2, 1); g.e.set(s * 0.35, 0, -1); g.along = 0.5; continue; }
+      if (m === 'armpit') { if (s < 0) { g.w.set(-0.42, 0.86, 0.1); g.f.set(0.3, 1, 0); g.p.set(0.2, 0, 1); g.e.set(-1, 0.2, -0.2); g.along = 0.7; } else { g.w.set(0.14, 0.108, 0.2); g.f.set(0, -0.1, 1); g.p.set(0, -1, 0); g.e.set(1, 0, -0.7); if (!up) { g.w.set(0.272, 0.07, -0.055); g.f.set(0.08, -1, 0.02); g.p.set(-0.75, 0, 0.55); } } continue; }
       if (m === 'rest') { g.w.set(s * 0.272, 0.07, -0.055); g.f.set(s * 0.08, -1, 0.02); g.p.set(-s * 0.75, 0, 0.55); g.e.set(s, 0, -0.7); }
       else if (m === 'clear') { g.w.set(s * 0.375, 0.13, -0.06); g.f.set(s * 0.25, -1, 0.02); g.p.set(-s * 0.2, 0, 1); g.e.set(s, 0.3, -0.5); }
       else if (m === 'offer') {
         // Turned so the palm (or the nails) faces someone looking down from the foot end, whatever the backrest angle.
-        const a = ((this.goalSit ? 90 : this.goalBack) * Math.PI) / 180 - Math.PI / 2, k = this.palmsDown ? -1 : 1;
+        const a = ((this.goalSit || up ? 90 : this.goalBack) * Math.PI) / 180 - Math.PI / 2, k = this.palmsDown ? -1 : 1;
         g.w.set(s * 0.1, lerp(0.36, 0.27, clamp(this.goalBack / 45, 0, 1)), 0.335 + D * 0.03);
         g.f.set(s * 0.1, -0.6, 0.78).applyAxisAngle(X, -a); g.p.set(0, 0.78 * k, 0.6 * k).applyAxisAngle(X, -a); g.e.set(s, -0.5, -0.3);
       }
@@ -487,63 +548,121 @@ export class Patient {
     }
   }
   setLegs() {
-    const r = this.goalRoll, semi = clamp(this.goalBack / 45, 0, 1);
+    const r = this.goalRoll, semi = clamp(this.goalBack / 45, 0, 1), V = this.env.view, near = V === 'legs' || V === 'feet', E = this.goalEdge, S = this.goalStand;
     for (const l of this.legs) {
-      const upper = r !== 0 && Math.sign(r) !== l.side;
-      if (r) l.goal.set(l.side * 0.075, upper ? -0.46 : -0.6, upper ? 0.16 : 0.06);
-      else l.goal.set(l.side * 0.11, lerp(-0.745, -0.725, semi), -0.062);
+      const d = l.side, g = l.goal, upper = r !== 0 && Math.sign(r) !== d; g.pole.set(0, 0.1, 1); g.pitch = 0.3; g.yaw = 0.22;
+      if (S) { g.a.set(d * 0.088, -0.756, 0); g.pole.set(0, 0, 1); g.pitch = 0; g.yaw = V === 'legs' ? 0.62 : 0.16; }
+      else if (E) { g.a.set(d * 0.105, -0.335, 0.395); g.pole.set(0, 0.7, 0.7); g.pitch = 0.42; g.yaw = 0.12; }
+      else if (r) g.a.set(d * 0.075, upper ? -0.46 : -0.6, upper ? 0.16 : 0.06);
+      else {
+        g.a.set(d * 0.11, lerp(-0.745, -0.725, semi), -0.062);
+        if (near && this.tool !== 'look') {
+          // Seen from above: feet pointing away a little so their tops show. With the hammer the legs fall outward, knees bent, and the heel tendons come into view.
+          if (V === 'legs') { const ham = this.tool === 'hammer'; g.pitch = ham ? 0.35 : 0.85; g.yaw = ham ? 0.95 : 0.5; g.a.set(d * (ham ? 0.115 : 0.12), ham ? -0.625 : -0.715, -0.056); }
+          else { const ham = this.tool === 'hammer'; g.pitch = this.tool === 'pin' || this.tool === 'fork' ? 0.95 : ham ? 0.1 : 0.16; g.yaw = 0.3; }
+        } else if (V === 'feet') { g.pitch = 0.16; g.yaw = 0.3; }
+      }
     }
   }
 
   setReaction(r: Reaction, sec = 1.4) { this.react = r; this.reactT = sec; }
   get reaction() { return this.react; }
-  jolt() { this.hop = 1; }
+  jolt() { this.hop = this.upright > 0.5 ? 0.6 : 1; }
   pit(side: 'R' | 'L', p: Vector3) { const l = this.legs[side === 'L' ? 1 : 0]; l.shin.worldToLocal(l.pit.position.copy(p)); l.pit.position.z = Math.max(0.03, Math.sqrt(Math.max(0, 0.0028 - l.pit.position.x ** 2))) + 0.004; l.pitT = 5; }
 
   /** Jump straight to the goal pose. */
-  snap() { this.back = this.goalBack; this.sit = this.goalSit; this.roll = this.goalRoll; for (const a of this.arms) { a.now.w.copy(a.goal.w); a.now.f.copy(a.goal.f); a.now.p.copy(a.goal.p); a.now.e.copy(a.goal.e); } for (const l of this.legs) l.now.copy(l.goal); this.place(); }
+  snap() {
+    this.back = this.goalBack; this.sit = this.goalSit; this.roll = this.goalRoll; this.edge = this.goalEdge; this.stand = this.goalStand; Object.assign(this.trunk, this.goalTrunk);
+    for (const a of this.arms) this.easeArm(a, 1); for (const l of this.legs) this.easeLeg(l, 1); this.place();
+  }
+  private easeArm(a: Arm, k: number) { const n = a.now, g = a.goal; n.w.lerp(g.w, k); n.f.lerp(g.f, k); n.p.lerp(g.p, k); n.e.lerp(g.e, k); n.along += (g.along - n.along) * k; n.h = n.h.map((x, i) => x + (g.h[i] - x) * k); }
+  private easeLeg(l: Leg, k: number) { const n = l.now, g = l.goal; n.a.lerp(g.a, k); n.pole.lerp(g.pole, k); n.pitch += (g.pitch - n.pitch) * k; n.yaw += (g.yaw - n.yaw) * k; }
+
+  /** How far a tested joint gives: loose when relaxed, held when he resists, less so where he is weak. */
+  private give(t: Target) {
+    if (this.act !== 'resist') return 1; const m = this.kase.weak?.[t]; if (m !== undefined) return [1, 0.95, 0.85, 0.65, 0.42][m];
+    return this.weak && t.endsWith(this.weak) ? 0.6 : 0.16;
+  }
+  jerk(t: Target, level: 'absent' | 'normal' | 'brisk') { this.kick = { t, amp: level === 'absent' ? 0 : level === 'brisk' ? 2 : 1, s: 0 }; }
+  /** The jerk right now, for a tendon on this side: a quick kick, with a few after-beats when brisk. */
+  private beat(name: string, side: number) {
+    const k = this.kick; if (!k.t || k.s > 1.6 || k.t !== `${name}${side > 0 ? 'L' : 'R'}`) return 0;
+    const q = Math.max(0, k.s - 0.06), a = k.amp; return a * (q < 0.42 ? Math.sin((q / 0.42) * Math.PI) ** 1.3 : a > 1.5 ? 0.32 * Math.max(0, Math.sin((q - 0.42) * 19)) * Math.exp(-(q - 0.42) * 2.6) : 0);
+  }
 
   private place() {
-    const ang = ((lerp(this.back, 66, this.sit)) * Math.PI) / 180, phi = this.roll * 1.16, ar = Math.abs(this.roll);
-    const rollQ = new Quaternion().setFromAxisAngle(Y, phi);
+    const ang = ((lerp(this.back, 66, this.sit)) * Math.PI) / 180, phi = this.roll * 1.16, ar = Math.abs(this.roll), E = this.edge, S = this.stand, up = this.upright, tr = this.trunk;
+    const rollQ = new Quaternion().setFromAxisAngle(Y, phi), rx = (a: number) => new Quaternion().setFromAxisAngle(X, a);
     this.hips.quaternion.setFromAxisAngle(X, -Math.PI / 2 + ang).multiply(rollQ);
     this.limbFrame.setFromAxisAngle(X, -Math.PI / 2).multiply(rollQ);
     this.hips.position.set(-this.roll * 0.05, HIP_Y + ar * 0.052 + this.hopY(), 0.02);
-    this.waist.rotation.x = this.sit * 0.2; this.chest.rotation.x = this.sit * 0.22;
+    const shift = Math.sin(tr.bend) * 0.15 * S;
+    if (up > 0.001) {
+      const seat = new Quaternion().setFromAxisAngle(Y, -Math.PI / 2), st = new Quaternion().setFromAxisAngle(Y, tr.yaw).multiply(new Quaternion().setFromAxisAngle(v(0, 0, 1), tr.sway));
+      this.limbFrame.slerp(seat, E).slerp(st, S); this.hips.quaternion.slerp(seat, E).slerp(st.clone().multiply(rx(tr.bend)), S);
+      this.hips.position.lerp(tmpA.copy(SEAT).setY(SEAT.y + this.hopY()), E).lerp(tmpA.set(0, STAND_Y + tr.rise + this.hopY(), -shift).applyQuaternion(st).add(tmpB.set(SPOT.x, 0, SPOT.z + tr.walk)), S);
+    }
+    const K = this.look.kyphosis * up;
+    this.waist.rotation.set(this.sit * 0.2 + tr.curl - K * 0.06, tr.twist * 0.45, tr.side * 0.45); this.chest.rotation.set(this.sit * 0.22 + tr.curl + K * 0.36, tr.twist * 0.55, tr.side * 0.55);
     this.hug.visible = this.sit > 0.35 && !this.dead; this.hug.scale.setScalar(smooth(0.3, 0.8, this.sit) || 0.001);
     this.group.updateMatrixWorld(true);
-    const cq = this.chest.getWorldQuaternion(new Quaternion());
+    const cq = this.chest.getWorldQuaternion(new Quaternion()), F = this.feel, on = (n: string, side: number) => F.t === `${n}${side > 0 ? 'L' : 'R'}`;
     const flap = this.look.flap && this.arm === 'out' ? Math.max(0, Math.sin(this.t * 5.2)) ** 6 * 0.95 + Math.sin(this.t * 23) * 0.04 : 0;
+    const out = this.act === 'finelyTremor' || this.act === 'armsForward' || this.arm === 'out', trem = this.look.tremor, shakes = this.reduced ? 0 : trem === 'out' ? (out ? 1 : 0) : trem === 'rest' ? (this.act && ARM_ACTS.has(this.act) ? 0.25 : 1) : 0;
     for (const a of this.arms) {
-      const s = this.chest.localToWorld(v((SHOULDER.x + this.look.shoulder) * a.side, SHOULDER.y - CHEST, SHOULDER.z));
+      const s = this.chest.localToWorld(v((SHOULDER.x + this.look.shoulder) * a.side, SHOULDER.y - CHEST + tr.shrug * 0.036, SHOULDER.z));
       const fx = a.side > 0 ? this.flexArm : 0; // the arm away from the student, so nothing is ever in the way
       const target = this.chest.localToWorld(v(lerp(a.now.w.x, a.side * 0.335, fx), lerp(a.now.w.y, 0.66, fx) - CHEST, lerp(a.now.w.z, 0.1, fx)));
       if (this.lift.side === a.side) target.y += this.lift.amount;
       const pole = a.now.e.clone().applyQuaternion(cq), pal = a.now.p.clone().applyQuaternion(cq), fin = a.now.f.clone().applyQuaternion(cq);
       if (fx > 0.01) { pole.lerp(v(a.side, -0.25, 0.1).applyQuaternion(cq), fx); fin.lerp(v(-a.side * 0.8, 0.5, 0).applyQuaternion(cq), fx); pal.lerp(v(-a.side * 0.3, -1, 0).applyQuaternion(cq), fx); }
-      if (flap) { const f0 = fin.clone(); fin.multiplyScalar(Math.cos(flap)).addScaledVector(pal, Math.sin(flap)); pal.multiplyScalar(Math.cos(flap)).addScaledVector(f0, -Math.sin(flap)); }
-      const { mid, end } = joint(s, target, UPPER, FORE, pole);
+      // Passive movement and tendon jerks
+      const flex = (on('elbow', a.side) ? F.y - F.x * 0.3 : 0) * 0.3 + this.beat('biceps', a.side) * 0.2 - this.beat('triceps', a.side) * 0.24 + this.beat('supinator', a.side) * 0.13;
+      if (flex) target.lerp(s, clamp(flex, -0.3, 0.42));
+      if (on('shoulder', a.side)) target.add(v(a.side * 0.14 * (F.x * a.side * -1 + F.y) * 0.8, 0.09 * F.y, 0).applyQuaternion(cq));
+      const { mid, end } = joint(s, target, UPPER, FORE, pole), arm = end.clone().sub(mid).normalize();
+      if (a.now.along > 0.01) fin.normalize().lerp(arm, a.now.along).normalize();
+      const nod = flap + (on('wrist', a.side) ? F.y * 0.75 : 0) + (shakes ? Math.sin(this.t * (trem === 'rest' ? 27 : 52) + a.side) * (trem === 'rest' ? (a.side < 0 ? 0.13 : 0.03) : 0.05) * shakes : 0);
+      if (nod) { const f0 = fin.clone().normalize(), p0 = pal.clone().addScaledVector(f0, -pal.dot(f0)).normalize(); fin.copy(f0).multiplyScalar(Math.cos(nod)).addScaledVector(p0, Math.sin(nod)); pal.copy(p0).multiplyScalar(Math.cos(nod)).addScaledVector(f0, -Math.sin(nod)); }
+      const roll = (on('foreArm', a.side) ? (F.x || F.y) * 1.15 : 0) + this.beat('supinator', a.side) * 0.25; if (roll) pal.applyAxisAngle(arm, roll);
       aim(a.upper, s, mid.clone().sub(s), pole.clone().negate());
       aim(a.fore, mid, end.clone().sub(mid), pal);
       aim(a.hand, end, fin, pal); a.wrist.copy(end);
+      const h = a.now.h.slice(), q = Math.max(Math.abs(F.x), Math.abs(F.y)); if (on('fingers', a.side)) h[0] += q * 0.8; if (on('thumb', a.side)) h[4] += F.x || F.y; for (const n of ['mcp', 'pip', 'dip']) if (on(n, a.side)) h[0] += q * 0.16; h[0] += this.beat('supinator', a.side) * 0.3;
+      setHand(a.mesh, h); a.riders.set(h);
     }
     const pelvis = this.hips.quaternion.clone().slerp(this.limbFrame, 0.5);
     for (const l of this.legs) {
-      const h = v(HIP.x * l.side, HIP.y, HIP.z).applyQuaternion(pelvis).add(this.hips.position);
-      const t = l.now.clone().applyQuaternion(this.limbFrame).add(this.hips.position);
-      const pole = l.pole.clone().applyQuaternion(this.limbFrame), { mid, end } = joint(h, t, THIGH, SHIN, pole);
+      const h = v(HIP.x * l.side, HIP.y, HIP.z).applyQuaternion(pelvis).add(this.hips.position), n = l.now, d = l.side, at = n.a.clone(), po = n.pole.clone(); at.z += shift;
+      let yaw = n.yaw, pitch = n.pitch; const f4 = this.figure4 && this.goalRoll === 0 && !up ? (this.figure4 === 'L') === d > 0 : false; if (f4) { at.set(-d * 0.06, -0.4, 0.115); po.set(d, 0.05, on('knee', d) ? -0.02 : 0.32); yaw = 0; pitch = 0.1; }
+      const lift = clamp(F.y, 0, 1);
+      if (on('heel', d) || (on('ankle', d) && this.act !== 'relax' && this.act !== 'resist')) { const a = lift * 1.25; at.applyAxisAngle(X, a); po.applyAxisAngle(X, a); }
+      if (on('ankle', d) && (this.act === 'relax' || this.act === 'resist')) pitch -= F.y * 0.45 || F.x * 0.4;
+      if (on('knee', d)) { if (this.act === 'resist') { at.y += Math.abs(F.y || F.x) * 0.09; } else if (lift > 0.12 && Math.abs(F.y) > Math.abs(F.x)) { at.lerp(v(d * 0.1, -0.33, 0.1), lift); po.lerp(v(0, 0.35, 1), lift); } else if (!f4) yaw += F.x * d * 0.6; }
+      if (on('hip', d)) { if (this.act === 'resist') at.applyAxisAngle(X, Math.max(0, F.y || Math.abs(F.x)) * 0.5); else yaw += (F.x || F.y) * d * 0.7; }
+      const pk = this.beat('patella', d); if (pk) at.applyAxisAngle(X, pk * 0.17), at.multiplyScalar(1 + pk * 0.05); pitch += this.beat('achilles', d) * 0.4;
+      const turn = new Quaternion().setFromAxisAngle(Y, d * yaw); if (!E || S) po.applyQuaternion(new Quaternion().setFromAxisAngle(Y, d * (yaw - 0.22 * (1 - S)) * (1 - E)));
+      const t = at.applyQuaternion(this.limbFrame).add(this.hips.position), pole = po.applyQuaternion(this.limbFrame), { mid, end } = joint(h, t, THIGH, SHIN, pole);
       aim(l.thigh, h, mid.clone().sub(h), pole); aim(l.shin, mid, end.clone().sub(mid), pole);
-      l.foot.position.copy(end); l.foot.quaternion.copy(this.limbFrame).multiply(new Quaternion().setFromAxisAngle(X, 0.3 + (this.dead ? 0 : this.toes * Math.sin(this.t * 9 + l.side)))).multiply(new Quaternion().setFromAxisAngle(Y, l.side * 0.22));
+      l.foot.position.copy(end); const wig = this.dead ? 0 : this.toes * Math.sin(this.t * 9 + d);
+      if (this.legsFree(d, f4)) l.foot.quaternion.copy(l.shin.quaternion).multiply(rx(pitch + wig - 0.12)); else l.foot.quaternion.copy(this.limbFrame).multiply(turn).multiply(rx(pitch + wig));
+      l.sole.morphTargetInfluences![0] = (on('bigToe', d) ? F.y || F.x : 0) + this.stroke[d > 0 ? 1 : 0];
     }
     this.placeTail();
     this.group.updateMatrixWorld(true);
   }
+  /** The foot follows the shin when the leg is lifted or folded; otherwise it keeps its place on the bed or floor. */
+  private legsFree(d: number, f4: boolean) { const s = d > 0 ? 'L' : 'R', t = this.feel.t; return f4 || this.act === 'legsUp' || (this.act === 'heelShin' && this.t2leg(d)) || ((t === `heel${s}` || t === `ankle${s}` || t === `knee${s}` || t === `hip${s}`) && this.feel.y > 0.12); }
+  private t2leg(d: number) { return (Math.floor(this.actT / 6) % 2 ? 1 : -1) === d; }
+  /** The big toe's answer to a stroke along the sole: up or down, for each foot. */
+  readonly stroke = [0, 0]; private strokeGoal = [0, 0]; private strokeT = 0;
+  plantar(side: 'R' | 'L', up: boolean) { this.strokeGoal[side === 'L' ? 1 : 0] = up ? 1.1 : -0.75; this.strokeT = 1.3; }
   private hopY() { return this.hop > 0 ? Math.sin((1 - this.hop) * Math.PI) * 0.09 : 0; }
 
   // Small habits, played only while nobody is touching him.
   private flexArm = 0; private toes = 0; private swish = 0; private flip = 0; private habit = ''; private habitT = 0; private nextHabit = 5; private winkT = 0;
   private habits(dt: number, idle: number) {
-    const who = this.look.who, quiet = idle > 3.5 && !this.react && !this.dead && !this.reduced && this.breathMode === 'normal';
+    const who = this.look.who, quiet = idle > 3.5 && !this.look.blank && !this.act && !this.upright && !this.react && !this.dead && !this.reduced && this.breathMode === 'normal';
     this.habitT = Math.max(0, this.habitT - dt); if (!quiet || this.habitT <= 0) { this.habit = ''; }
     if (quiet && !this.habit && (this.nextHabit -= dt) <= 0) {
       const all = { regular: ['brow', 'toes', 'brow', 'tilt'], vivian: ['flip', 'brow', 'toes', 'brow'], marcus: ['pecs', 'arm', 'brow', 'pecs'], mochi: ['ear', 'tail', 'ear', 'toes'] }[who], n = Math.floor(this.t * 7.3) % all.length;
@@ -563,8 +682,14 @@ export class Patient {
   update(dt: number, talking: number, pointer: Vector3 | null, idle: number) {
     this.t += dt; const t = this.t, k = 1 - Math.exp(-dt * this.stiff), ka = 1 - Math.exp(-dt * 6);
     this.back += (this.goalBack - this.back) * k; this.sit += (this.goalSit - this.sit) * k; this.roll += (this.goalRoll - this.roll) * k;
-    for (const a of this.arms) { a.now.w.lerp(a.goal.w, ka); a.now.f.lerp(a.goal.f, ka); a.now.p.lerp(a.goal.p, ka); a.now.e.lerp(a.goal.e, ka); }
-    for (const l of this.legs) { l.now.lerp(l.goal, ka); l.pitT = Math.max(0, l.pitT - dt); (l.pit.material as MeshBasicMaterial).opacity = 0.55 * clamp(l.pitT, 0, 1); l.pit.visible = l.pitT > 0; }
+    this.edge += (this.goalEdge - this.edge) * k; this.stand += (this.goalStand - this.stand) * k; for (const n of ['edge', 'stand'] as const) if (Math.abs(this[n] - Math.round(this[n])) < 0.002) this[n] = Math.round(this[n]);
+    const face = this.choreograph(dt), kq = 1 - Math.exp(-dt * (this.quick || 6)), tr = this.trunk;
+    for (const n of Object.keys(tr) as (keyof Trunk)[]) tr[n] += (this.goalTrunk[n] - tr[n]) * (n === 'walk' ? 1 - Math.exp(-dt * 9) : n === 'yaw' && this.goalTrunk.yaw < tr.yaw - 3 ? 1 : Math.max(kq, ka));
+    if (this.act !== 'walk' && this.act !== 'tandem' && Math.abs(tr.yaw) > Math.PI) tr.yaw -= Math.PI * 2;
+    for (const a of this.arms) this.easeArm(a, kq);
+    { const f = this.feel, g = this.grab; if (g) { f.t = g.t; const e = this.give(g.t); f.x += (g.x * e - f.x) * (1 - Math.exp(-dt * 16)); f.y += (g.y * e - f.y) * (1 - Math.exp(-dt * 16)); } else { f.x *= Math.exp(-dt * 7); f.y *= Math.exp(-dt * 7); if (Math.abs(f.x) + Math.abs(f.y) < 0.01) f.t = null; } }
+    this.kick.s += dt; this.strokeT -= dt; if (this.strokeT <= 0) this.strokeGoal = [0, 0]; for (const i of [0, 1]) this.stroke[i] += (this.strokeGoal[i] - this.stroke[i]) * ka;
+    for (const l of this.legs) { this.easeLeg(l, kq); l.pitT = Math.max(0, l.pitT - dt); (l.pit.material as MeshBasicMaterial).opacity = 0.55 * clamp(l.pitT, 0, 1); l.pit.visible = l.pitT > 0; }
     this.hop = Math.max(0, this.hop - dt * 2.6);
 
     this.habits(dt, idle);
@@ -578,8 +703,12 @@ export class Patient {
     this.gownOff += (this.goalGown - this.gownOff) * (1 - Math.exp(-dt * 7));
     if (Math.abs(this.goalGown - this.gownOff) < 0.004) this.gownOff = this.goalGown;
     for (const m of [this.body, this.gown]) m.morphTargetInfluences![0] = this.breath;
-    this.gown.morphTargetInfluences![1] = this.gownOff; this.gown.visible = this.gownOff < 0.97; this.body.castShadow = this.gownOff > 0.3;
-    for (const a of this.arms) { a.sleeve.visible = this.gownOff < 0.9; a.sleeve.scale.set(1, 1 - this.gownOff * 0.8, 1); }
+    const mode = this.env.exposure, off = mode === 'gown' ? this.gownOff : 0, gm = this.gown.morphTargetInfluences!;
+    gm[1] = off; gm[2] = mode === 'legs' ? this.gownOff : 0; this.gown.visible = off < 0.97; this.body.castShadow = off > 0.3;
+    for (const a of this.arms) { a.sleeve.visible = off < 0.9; a.sleeve.scale.set(1, 1 - off * 0.8, 1); }
+    this.dress.update(dt, mode, this.gownOff); for (const m of this.skins) { m.morphTargetInfluences![m.userData.shrug] = tr.shrug; } this.body.morphTargetInfluences![this.body.userData.shrug + 1] = face.gulp;
+    const lapOn = mode === 'sleeves' && this.goalEdge > 0 && this.edge > 0.8; this.dress.lap.visible = lapOn;
+    if (this.lump) this.moveLump(dt, face);
     for (const n of this.naevi) n.m.position.copy(n.p).addScaledVector(n.n, 0.0012 + this.breath * 0.0105);
 
     // Face
@@ -587,7 +716,11 @@ export class Patient {
     if (this.reactT > 0) { this.reactT -= dt; if (this.reactT <= 0) this.react = null; }
     let shake = 0, talk = talking > 0 ? 0.35 + 0.35 * Math.sin(t * 19) * Math.sin(t * 7.3) : 0;
     if (deep || this.breathMode === 'in') { f.open = deep ? 0.35 : 0.1; f.smile = 0.05; f.wide = 0.8; }
-    if (idle > 14 && !this.react) { f.smile *= 0.35; f.lid = Math.max(f.lid, 0.34); f.browTilt = -0.15; }
+    if (this.look.proptosis) f.lid = -0.1; this.head.extra = face; if (face.talk) talk = Math.max(talk, face.talk);
+    if (face.cough > 0.05) Object.assign(f, { lid: 0.85, open: 0.45, smile: -0.2, wide: 0.7, browTilt: 0.3 });
+    if (this.act === 'resist' || this.act === 'clench' || this.act === 'bite') Object.assign(f, { smile: 0.05, wide: 1.12, browTilt: 0.45, browY: -0.35, lid: Math.max(f.lid, this.act === 'clench' ? 0.6 : 0.4) }), face.teeth = this.act === 'clench' ? 0.75 : face.teeth;
+    if (this.act === 'faceMoves') f.browY = 0.4; if (this.act === 'eyesShut' || this.act === 'armsForward') f.smile = 0.5;
+    if (idle > 14 && !this.react && !this.act) { f.smile *= 0.35; f.lid = Math.max(f.lid, 0.34); f.browTilt = -0.15; }
     switch (this.react) {
       case 'wince': Object.assign(f, { lid: 0.86, browY: -0.7, browTilt: 1, smile: -0.9, open: 0.4, wide: 1.2, cheek: 1 }); shake = 0.0012; break;
       case 'relief': Object.assign(f, { lid: 0.62, browY: 0.2, browTilt: -0.5, smile: 0.7 }); break;
@@ -603,13 +736,57 @@ export class Patient {
     this.head.blink = this.blinkAt < 0 ? Math.sin(clamp(-this.blinkAt / 0.15, 0, 1) * Math.PI) : 0;
     let gx = Math.sin(t * 0.31) * 0.12, gy = Math.sin(t * 0.23) * 0.05;
     if (pointer) { const d = this.head.group.worldToLocal(pointer.clone()); const l = d.length() || 1; gx = clamp(Math.atan2(d.x, Math.max(0.12, d.z)), -0.42, 0.42); gy = clamp(-d.y / l * 0.5, -0.34, 0.34); }
+    const still = this.act === 'followFinger' || this.act === 'fixate' || this.act === 'farNear' || face.shut > 0.5;
+    if (this.act === 'followFinger' && pointer) {
+      const d = this.head.group.worldToLocal(pointer.clone()); d.z = 0.36; gx = clamp(Math.atan2(d.x, d.z) * 1.25, -0.62, 0.62); gy = clamp(-Math.atan2(d.y, d.z) * 1.1, -0.5, 0.5);
+      if (/nystagmus: /i.test(this.kase.moves?.followFinger ?? '') || /jerk/i.test(this.kase.moves?.followFinger ?? '')) if (Math.abs(gx) > 0.25) gx -= Math.sign(gx) * 0.13 * ((t * 3.2) % 1);
+      if (/lag/i.test(this.kase.moves?.followFinger ?? '')) f.lid = gy > 0.05 ? -0.1 : 0.05;
+    } else if (this.act === 'fixate' || this.act === 'farNear') { gx = 0; gy = 0; }
+    { const fixed = this.look.ptosisR, lit = Math.max(this.torch, face.converge * 0.85, 0.22 - face.far * 0.15), g = this.head.pupilGoal; g[0] = fixed ? -0.15 : lit; g[1] = lit; this.torch = Math.max(0, this.torch - dt * 1.6); }
     const kg = 1 - Math.exp(-dt * 9), hd = this.head;
     hd.gaze.x += (gx - hd.gaze.x) * kg; hd.gaze.y += (gy - hd.gaze.y) * kg;
     hd.update(dt, this.dead ? 0 : Math.max(0, talk));
     const lat = this.roll;
-    this.neck.rotation.set(-0.02 - this.sit * 0.36 + clamp(hd.gaze.y, -0.1, 0.12) * 0.35, hd.gaze.x * 0.22 - Math.sin(this.flip * Math.PI * 2) * 0.32, lat * 0.12 + (this.dead ? 0.16 : 0) + Math.sin(this.flip * Math.PI) * 0.16 + (this.habit === 'tilt' ? Math.sin(clamp(this.habitT / 1.6, 0, 1) * Math.PI) * 0.12 : 0));
+    const follow = still || this.look.blank ? 0 : 1, up = this.upright;
+    this.neck.rotation.set(-0.02 - this.sit * 0.36 - this.look.kyphosis * 0.24 * up + tr.nod + clamp(hd.gaze.y, -0.1, 0.12) * 0.35 * follow, tr.turn + hd.gaze.x * 0.22 * follow - Math.sin(this.flip * Math.PI * 2) * 0.32, lat * 0.12 + tr.tilt + (this.dead ? 0.16 : 0) + Math.sin(this.flip * Math.PI) * 0.16 + (this.habit === 'tilt' ? Math.sin(clamp(this.habitT / 1.6, 0, 1) * Math.PI) * 0.12 : 0));
     this.group.position.x = this.reduced ? 0 : Math.sin(t * 47) * shake;
-    this.place();
+    this.drain(dt); this.place();
+  }
+
+  /** Works out this frame's goals from the act he is doing, on top of his resting place. */
+  private choreograph(dt: number): FaceExtra {
+    const face: FaceExtra = { ...PLAIN }; this.goalTrunk = { ...STILL }; this.quick = 0; this.lumpIn = false;
+    if (!this.act || this.dead) { this.prop.show(null); return face; }
+    this.actT += dt; if (this.arm !== 'lateral' && ARM_ACTS.has(this.act)) this.setArm(this.goalStand ? 'hang' : this.goalEdge ? 'lap' : 'rest'); this.setLegs();
+    const g: Goals = { arms: this.arms.map((a) => a.goal), legs: this.legs.map((l) => l.goal), trunk: this.goalTrunk, face, prop: null, quick: 0, lumpIn: false }, L = this.lump, onArm = !!L && L.live && (this.limbs.upper.includes(L.parent) || this.limbs.fore.includes(L.parent));
+    perform(this.act, g, { t: this.actT, dt, pose: this.goalStand ? 'standing' : this.goalEdge ? 'sitEdge' : this.goalBack > 30 ? 'semi' : 'supine', look: this.look, text: this.kase.moves?.[this.act] ?? '', weak: this.weak, reach: this.reach, coverSide: this.coverSide, lumpSide: L?.side ?? 0, flexArm: onArm ? L!.side : 0, blank: this.look.blank });
+    this.quick = g.quick; this.lumpIn = g.lumpIn; this.prop.show(g.prop); if (this.reduced) { this.goalTrunk.sway *= 0.3; } return face;
+  }
+  setAct(a: Act | null, weak: 'R' | 'L' | null) { if (a === 'fixate') this.coverSide = this.act === 'fixate' ? -this.coverSide : 1; if (a !== this.act || a !== 'fixate') this.actT = 0; this.act = a; this.weak = weak; this.reach = null; if (a === 'reduce') this.gone = true; }
+  /** A hernia stands out when he is up, jumps with a cough and slips back when he lies down or pushes it in. */
+  private lumpIn = false; private gone = false;
+  private moveLump(dt: number, face: FaceExtra) {
+    const L = this.lump!, groin = L.parent === this.hips, standing = this.goalStand > 0; if (standing && this.act !== 'reduce') this.gone = false;
+    const want = groin ? (this.lumpIn || !standing || this.gone ? (standing && this.act === 'reduce' && !this.lumpIn ? 1 : 0.02) : 1 + face.cough * 0.32) : 1; this.lumpK += (want - this.lumpK) * (1 - Math.exp(-dt * (face.cough ? 16 : 5)));
+    L.group.visible = this.lumpK > 0.08; L.group.scale.setScalar(this.lumpK); L.group.position.copy(L.at).addScaledVector(L.n, -L.r * 0.08); if (L.parent === this.chest) { L.group.position.y -= CHEST; if (!L.live) L.group.position.y += face.gulp * 0.021; L.group.position.addScaledVector(L.n, this.breath * 0.006); }
+  }
+  showLump(t: Target | null) {
+    if (this.lump) { this.lump.group.removeFromParent(); this.lump.group.traverse((o) => { const m = o as Mesh; if (m.isMesh) { m.geometry.dispose(); (m.material as MeshStandardMaterial).dispose(); } }); this.lump = null; }
+    this.anchors.lump = []; this.anchors.lumpEdge = []; if (!t) return;
+    const base = t.startsWith('groin') && /femoral/.test(this.kase.id) ? this.front(t.endsWith('L') ? 0.074 : -0.074, -0.062) : null;
+    const L = (this.lump = makeLump(t, this.limbs, this.look, (q) => { const p = base ?? this.anchors[q][0].p.clone(); return { p, n: this.normal(p) }; }, true)); if (!L) return;
+    if (/femoral/.test(this.kase.id)) L.group.children[0].scale.setScalar(0.62);
+    if (L.live) {
+      const i = (o: Object3D[]) => o.indexOf(L.parent), part: Part = L.parent === this.chest ? 'torso' : i(this.limbs.upper) >= 0 ? (i(this.limbs.upper) ? 'upperL' : 'upperR') : i(this.limbs.fore) ? 'foreL' : 'foreR';
+      const q = new Quaternion().setFromUnitVectors(v(0, 0, 1), L.n), rim = (x: number, y: number) => v(x, y, 0).multiplyScalar(L.r + 0.0085).applyQuaternion(q).add(L.at).addScaledVector(L.n, L.r * 0.12);
+      this.anchors.lump = [{ part, p: L.at.clone().addScaledVector(L.n, L.r * 0.6), r: L.r }]; this.anchors.lumpEdge = [rim(1, 0), rim(-1, 0), rim(0, -1), rim(0, 1)].map((p) => ({ part, p, r: L.r + 0.02 }));
+    }
+    this.lumpK = 1; this.moveLump(1, PLAIN);
+  }
+  /** Raised legs drain; a foot with poor flow goes white, then dusky red once it hangs. */
+  private drain(dt: number) {
+    const a = this.act, up = a === 'legsUp', down = a === 'legsDown'; this.flush += ((up ? -1 : down ? 1 : 0) - this.flush) * (1 - Math.exp(-dt * 0.9));
+    this.legs.forEach((l, i) => { const p = this.look.pale[i ? 1 : 0]; l.skin.color.copy(WHITE); if (p) l.skin.color.lerp(PALE, 0.42 + Math.max(0, -this.flush) * 0.5).lerp(DUSKY, Math.max(0, this.flush) * 0.75); });
   }
 
   dispose() { this.group.traverse((o) => { const m = o as Mesh; if (m.isMesh) { m.geometry.dispose(); for (const x of Array.isArray(m.material) ? m.material : [m.material]) if (x !== invisible) x.dispose(); } }); this.body.skeleton.dispose(); }

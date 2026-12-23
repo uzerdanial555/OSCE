@@ -20,6 +20,8 @@ export interface Look {
   lashes: boolean; stubble: boolean; cat: boolean;
   lid: Color | null;
   ginger: Color; pink: Color;
+  /** signs for the newer stations. blank: the skills-lab manikin, no face at all; trainer: which moulded surface it has. */
+  goitre: number; goitreR: number; proptosis: boolean; facialR: boolean; ptosisR: boolean; tongueR: boolean; tremor: 'rest' | 'out' | null; ra: boolean; kyphosis: number; pale: [number, number]; blank: boolean; trainer: 'breast' | 'groin' | null;
   distended: number; barrel: number; clubbing: boolean; oedema: boolean; spider: boolean; flap: boolean; nicotine: boolean;
 }
 
@@ -52,7 +54,8 @@ const CAST: Record<Exclude<CharacterId, 'regular'>, Persona> = {
 };
 const hash = (s: string) => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
 
-export function lookOf(c: PatientCase, who: CharacterId = 'regular'): Look {
+export function lookOf(c: PatientCase, who: CharacterId = 'regular', trainer: Look['trainer'] = null): Look {
+  if (trainer) who = 'regular';
   const l = (c.look ?? {}) as NonNullable<PatientCase['look']> & { nicotine?: boolean };
   const h = hash(c.id + c.name);
   const age = c.age, me: Persona = who !== 'regular' ? CAST[who] : PEOPLE[c.id] ?? {
@@ -72,7 +75,7 @@ export function lookOf(c: PatientCase, who: CharacterId = 'regular'): Look {
   const cat = who === 'mochi';
   const palm = cat ? pink.clone() : skin.clone().lerp(new Color('#FFD2BC'), 0.35);
   const tip = cat ? pink.clone() : l.cyanosis ? skin.clone().lerp(new Color('#5A63A8'), 0.6) : palm.clone();
-  return {
+  const plastic = new Color('#9FB3A5'), out: Look = {
     skin, blush: skin.clone().lerp(new Color('#E2574C'), l.pallor ? 0.05 : 0.3), lip,
     tongue: new Color(l.cyanosis ? '#8272A8' : l.pallor ? '#E8B4AE' : '#E07A78'), tip, sole: palm, palm: l.palmarErythema ? palm.clone().lerp(new Color('#D8323A'), cat ? 0.8 : 0.55) : palm,
     sclera: new Color(l.icterus ? '#F2D24A' : '#FBF8F1'), hair: new Color(me.hair),
@@ -81,5 +84,10 @@ export function lookOf(c: PatientCase, who: CharacterId = 'regular'): Look {
     who, eye: 1.13, nose: 1, chin: 0, lips: 1, limb: 0, shoulder: 0, muscle: 0, curves: 0, top: null, lashes: false, stubble: false, cat: false, lid: null, ginger: new Color(l.icterus ? '#DDA03A' : '#E59A52'), pink, ...me.who,
     distended: l.distended ? 1 : 0, barrel: l.barrel ? 1 : 0, clubbing: !!l.clubbing, oedema: !!l.oedema, spider: !!l.spiderNaevi, flap: !!l.flap,
     nicotine: !!l.nicotine || c.id === 'resp-copd',
+    goitre: l.goitre ? 1 : 0, goitreR: /mng/.test(c.id) ? 1.3 : 1, proptosis: !!l.proptosis, facialR: !!l.facialR, ptosisR: !!l.ptosisR, tongueR: !!l.tongueR, tremor: l.tremor ? (l.goitre || l.proptosis ? 'out' : 'rest') : null, ra: !!l.raHands, kyphosis: l.kyphosis ? 1 : 0,
+    pale: l.paleFoot ? (/aortoiliac/.test(c.id) ? [1, 1] : [1, 0]) : [0, 0], blank: !!trainer, trainer,
   };
+  if (l.proptosis) out.eye *= 1.12;
+  if (trainer) Object.assign(out, { skin: plastic, blush: plastic.clone(), lip: plastic.clone(), tip: plastic.clone(), palm: plastic.clone(), sole: plastic.clone(), hair: plastic.clone(), shorts: new Color('#3F5560'), style: 'none', moustache: false, glasses: false, heft: 0, jaw: 0, distended: 0, barrel: 0, clubbing: false, oedema: false, spider: false, flap: false, nicotine: false, curves: trainer === 'breast' ? 0.45 : 0, shoulder: trainer === 'breast' ? -0.008 : 0 } satisfies Partial<Look>);
+  return out;
 }

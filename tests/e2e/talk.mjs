@@ -1,8 +1,9 @@
 // Walks every talking station with real pointer drags, then checks taps, keys, death and Hard.
-// Usage: npm run dev -- --port 5211, then: node tests/e2e/talk.mjs [width] [height] [outDir]
+// Usage: npm run dev -- --port 5211, then: node tests/e2e/talk.mjs [width] [height] [outDir] [parts, comma separated]
 import { mkdirSync } from 'node:fs';
 import { chromium } from 'playwright-core';
-const [W = '390', H = '844', out = 'shots'] = process.argv.slice(2);
+const [W = '390', H = '844', out = 'shots', only = 'history,badl,iadl,amt,easy,hard,input,death'] = process.argv.slice(2);
+const want = (x) => only.split(',').includes(x);
 const port = process.env.PORT || 5211;
 mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
@@ -22,7 +23,7 @@ async function drag(from, to, peek) {
   await page.mouse.move(a.x, a.y); await page.mouse.down();
   await page.mouse.move(b.x, b.y, { steps: 8 });
   if (peek) await shot(peek);
-  await page.mouse.up(); await wait(300);
+  await page.mouse.up(); await page.waitForFunction(() => !document.querySelector('.held')); await wait(150);
 }
 const next = () => page.evaluate(() => {
   const s = window.__talk.state, g = window.__talk.guide();
@@ -61,7 +62,7 @@ async function walk(id, mode, extra = '') {
       await audit(`${id} ${g.pending} trays`);
       if (['b-walk', 'a-job', 'h-dx', 'i-meds'].includes(g.pending)) await shot(`${id}-${mode}-${g.pending}`);
       await drag('.t-bubble', `[data-tray="${g.right}"]`, g.pending === 'b-eat' ? `${id}-${mode}-filing` : null);
-      await wait(420); continue;
+      await page.waitForSelector('.t-dock.hand'); continue;
     }
     if (!g.id) { fail(`${id}: nothing useful in hand`); break; }
     await drag(`[data-card="${g.id}"]`, '.t-window', n === 1 ? `${id}-${mode}-drag` : null);
@@ -79,12 +80,13 @@ async function walk(id, mode, extra = '') {
   console.log(`${id} ${mode}: ${n} moves, ${Math.round(r.completion * 100)}%, ${r.grade}, ${r.score}, ×${r.bestCombo}`);
   if (r.completion !== 1 || r.grade !== (mode === 'practice' ? 'B' : 'S')) fail(`${id} ${mode}: ${r.completion} ${r.grade}`);
 }
-for (const id of ['history', 'badl', 'iadl', 'amt']) await walk(id, 'ward');
-await walk('badl', 'practice');
-await walk('amt', 'exam', '&case=amt-osman');
+for (const id of ['history', 'badl', 'iadl', 'amt']) if (want(id)) await walk(id, 'ward');
+if (want('easy')) await walk('badl', 'practice');
+if (want('hard')) await walk('amt', 'exam', '&case=amt-osman');
 
 // keyboard only
-await start('s=badl&mode=ward');
+if (want('input')) {
+await start('s=badl&mode=ward'); await live(false);
 const key = async (id) => { const i = await page.evaluate((id) => window.__talk.state.hand.findIndex((c) => c.id === id), id); await page.keyboard.press(String(i + 1)); await wait(80); return i; };
 let i = await key('b-intro'); await shot('preview'); await audit('preview'); await page.keyboard.press(String(i + 1)); await wait(400);
 const g = await next(); await key(g.id); await page.keyboard.press('ArrowUp'); await wait(400);
@@ -98,10 +100,11 @@ const hand = () => page.evaluate(() => window.__talk.state.hand.map((c) => c.id)
 let before = await hand(); await drag('.t-card', '[data-act=swap]'); if (before === await hand()) fail('dropping on the pile did nothing');
 before = await hand(); await drag('.t-card', '.t-lane'); if (before !== await hand()) fail('a dropped card was played');
 await page.click('[data-act=hint]'); await shot('hint1'); await page.click('[data-act=hint]'); await wait(200); await shot('hint2'); await audit('hint');
+}
 
 // death: every safety answer filed wrong
+if (want('death')) {
 await start('s=badl&case=badl-samad&mode=ward&who=mochi');
-await page.evaluate(() => { const { state } = window.__talk; void state; });
 for (let n = 0; n < 80 && !(await page.$('[data-resus]')); n++) {
   const s = await page.evaluate(() => { const s = window.__talk.state; return { dead: s.dead, card: s.hand.find((c) => window.__station.cards.some((x) => x.id === c.id && x.critical && x.judge))?.id, other: s.hand[0]?.id, right: s.pending?.judge.right[window.__case.id], options: s.pending?.judge.options }; });
   if (s.dead) { await wait(400); continue; }
@@ -112,6 +115,7 @@ for (let n = 0; n < 80 && !(await page.$('[data-resus]')); n++) {
 }
 await wait(300);
 if (await page.$('[data-resus]')) { await shot('dead'); await page.click('[data-resus]'); await wait(500); await shot('revived'); } else fail('never died');
+}
 console.log(problems.length ? `${problems.length} PROBLEMS` : 'no problems');
 await browser.close();
 process.exit(problems.length ? 1 : 0);

@@ -327,7 +327,8 @@ export function talkRound(o: TalkRoundOptions): { el: HTMLElement; stop(): void 
     const t = Math.floor((s.msLeft ?? s.ms) / 1000);
     clock.textContent = `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
     clock.classList.toggle('low', s.msLeft !== null && s.msLeft < 60_000);
-    if (blind || !['ask', 'file'].includes(phase)) return;
+    // while a paper is in the air the engine is one move ahead of the screen: wait for it to land
+    if (blind || !(s.pending ? phase === 'file' : phase === 'ask')) return;
     const g = engine.guide();
     const key = `${phase}|${g?.card.id}|${g?.left}|${points}`;
     if (key === guideKey) return;

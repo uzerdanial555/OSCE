@@ -15,22 +15,22 @@ export function debrief(
     : ({ S: 'Examiner has nothing to add. Rare.', A: 'Clean. A few small things.', B: 'A pass with homework.', C: 'Survivable. Read the red ink.', F: 'Read the red ink, then go again.' } as const)[r.grade];
 
   const sections = station.sections.map((name, i) => {
-    const rows = station.steps.filter((s) => s.section === i && (done.has(s.id) || missed.has(s.id)));
+    const rows = station.steps.filter((s) => s.section === i && (done.has(s.id) || missed.has(s.id) || (s.optional && r.mode !== 'drill')));
     if (!rows.length) return null;
     return h('section', {}, h('h3', {}, name), h('ul', { class: 'marks' }, ...rows.map((s) => {
-      const ok = done.has(s.id);
-      return h('li', { class: ok ? 'ok' : 'miss' },
+      const ok = done.has(s.id), extra = !!s.optional;
+      return h('li', { class: ok ? 'ok' : extra ? 'extra' : 'miss' },
         h('span', { class: 'no' }, s.no),
-        h('span', { class: 'what' }, s.label,
+        h('span', { class: 'what' }, s.label.replace(/^\(Optional\) /, ''), extra ? h('b', { class: 'bonus' }, 'Optional') : null,
           s.critical && !ok ? h('em', {}, ' Critical step.') : null,
           ok && late.has(s.id) ? h('em', {}, ' Done, but later than the routine puts it.') : null,
-          ok ? null : h('span', { class: 'pen' }, s.tip)),
-        h('span', { class: 'mark', role: 'img', 'aria-label': ok ? 'Done' : 'Missed' }, icon(ok ? 'tick' : 'cross')));
+          ok ? null : extra ? h('span', { class: 'small' }, ' Not done. It costs nothing.') : h('span', { class: 'pen' }, s.tip)),
+        ok || !extra ? h('span', { class: 'mark', role: 'img', 'aria-label': ok ? 'Done' : 'Missed' }, icon(ok ? 'tick' : 'cross')) : h('span', { class: 'mark' }, '–'));
     })));
   });
 
   const note = prof(r.grade, performance.now());
-  const f = r.findings;
+  const f = r.findings, talk = station.group === 'talk';
   const lines = (title: string, items: string[], cls: string) =>
     items.length ? [h('h4', {}, title), h('ul', { class: `found ${cls}` }, ...items.map((x) => h('li', {}, x)))] : [];
 
@@ -48,8 +48,8 @@ export function debrief(
         ['Best combo', `×${r.bestCombo}`], ['Time', `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`]] as const)
         .map(([k, v]) => h('div', {}, h('dt', {}, k), h('dd', {}, v)))),
     r.unsafe.length ? h('section', {}, h('h3', {}, 'Unsafe'), h('ul', { class: 'why' }, ...r.unsafe.map((u) => h('li', {}, icon('cross'), u.message)))) : null,
-    f ? h('section', {}, h('h3', {}, 'Your presentation'),
-      h('p', { class: f.diagnosisRight ? 'dx ok' : 'dx miss' }, f.diagnosisRight ? `Diagnosis correct: ${patient.diagnosis}.` : `The diagnosis was ${patient.diagnosis}.`),
+    f ? h('section', {}, h('h3', {}, talk ? 'Your summary' : 'Your presentation'),
+      h('p', { class: f.diagnosisRight ? 'dx ok' : 'dx miss' }, talk ? (f.diagnosisRight ? 'You picked the right summary.' : 'A better summary was available.') : f.diagnosisRight ? `Diagnosis correct: ${patient.diagnosis}.` : `The diagnosis was ${patient.diagnosis}.`),
       ...lines('Right', f.right, 'ok'), ...lines('Not there', f.wrong, 'miss'), ...lines('Left out', f.missed, 'miss')) : null,
     ...sections,
     h('div', { class: 'row sticky' },

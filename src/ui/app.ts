@@ -1,30 +1,33 @@
 /** Screens and game flow. The rules live in ../engine; this file only shows what happened. */
-import { PHRASES, STATIONS } from '../content';
-import { createEngine, resolveNote, resolveSound, START_POSE, type Engine } from '../engine';
-import { getBest, getStreak, pickDrill, saveReport, type Drill } from '../engine/storage';
+import type { GameAudio } from '../audio';
+import { PHRASES, STATIONS, TALKS } from '../content';
+import { createEngine, isOffer, resolveNote, resolveSign, resolveSound, type Engine } from '../engine';
+import { getStreak, pickDrill, saveReport, type Drill } from '../engine/storage';
 import type {
-  Action, Pose, ActResult, AudioAPI, Mode, PatientCase, Phrase, PressInfo, Report, SceneAPI, CharacterId, Station, Target, Tool, View,
+  Act, Action, Pose, ActResult, BodyAction, Mode, PatientCase, Phrase, PressInfo, Report, SceneAPI, CharacterId, Station, Target, Tool, View,
 } from '../types';
+import { board } from './board';
 import { CAST, cast, reply, setCast, voice } from './cast';
+import { bpFor, createCuff } from './cuff';
 import { flirt, resetFlirt } from './flirt';
+import { ACT_POSE, actOf, drawerFor, TOOL_NAME, weakSide } from './kit';
 import { prof, PROF_NAME, resetProfs, type Moment } from './profs';
 import { FAKE, loadDeps } from './deps';
 import { h, icon } from './dom';
 import { partName, VIEWS } from './names';
 import { debrief } from './debrief';
-import { todo, type Todo } from './guide';
+import { nextPart, otherWays, pace, reads, todo, type Todo } from './guide';
 import { offerRound, type OfferRound } from './offers';
+import { talkRound } from './talk';
 
-const TOOLS: [Tool, string][] = [
-  ['look', 'Look'], ['hand', 'Hand'], ['percuss', 'Percuss'], ['diaphragm', 'Diaphragm'], ['bell', 'Bell'], ['move', 'Move'],
-];
 type Level = Exclude<Mode, 'drill'>;
 const LEVELS: [Level, string, string][] = [
   ['practice', 'Easy', 'A guide shows each next step and how to do it. No hearts lost. Best grade B.'],
   ['ward', 'Normal', 'You see the section and steps left. Hints in two stages. Three hearts.'],
   ['exam', 'Hard', 'No hints, no feedback. Eight minutes and three hearts.'],
 ];
-const SYSTEM: Record<Station['id'], string> = { cvs: 'Cardio', resp: 'Resp', abdo: 'Abdo' };
+const TENDON = /^(biceps|triceps|supinator|patella|achilles)/;
+const READING = /\d+\/\d+ mmHg/;
 const CRUMB = 'three-hearts-ui';
 
 interface Prefs { level: Level; muted: boolean; coached: boolean; who: CharacterId; flirty: boolean }
@@ -53,7 +56,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
   stage.append(slips);
   root.append(hud, strip, stage, dock, drawer, layer, fx, live);
 
-  let scene: SceneAPI, audio: AudioAPI;
+  let scene: SceneAPI, audio: GameAudio;
   let bestView: (t: Target, p: Pose) => View;
   try {
     ({ scene, audio, bestView } = await loadDeps(canvas));
@@ -65,7 +68,9 @@ export async function startApp(root: HTMLElement): Promise<void> {
     return;
   }
   audio.setMuted(prefs.muted);
+  scene.setStation({ exposure: STATIONS[0].exposure });
   scene.load(STATIONS[0].cases[0]);
+  const cuff = createCuff(stage, audio);
   scene.setEnabled(false);
   scene.start();
   addEventListener('pointerdown', () => audio.unlock(), { once: true });
@@ -74,15 +79,16 @@ export async function startApp(root: HTMLElement): Promise<void> {
     __scene: scene,
     __next: () => {
       const g = run?.engine?.guide();
-      return g ? { id: g.step.id, ctx: { ...scene.ctx }, match: g.remaining[0], todo: todo(g.remaining[0], scene.ctx, tool, see) } : null;
+      return g ? { id: g.step.id, ctx: { ...scene.ctx }, match: nextPart(g, scene.ctx), todo: todo(nextPart(g, scene.ctx), scene.ctx, tool, see, { station: run!.station, step: g.step }) } : null;
     },
   });
 
   let run: Run | null = null;
+  let talking: { el: HTMLElement; stop: () => void } | null = null;
   let tool: Tool = 'look';
   let ticking = 0, lastActed = 0, lastPatient = '';
   let pointer = { x: 0, y: 0 };
-  let press: { at: number; factor: number; timer: number; el: HTMLElement } | null = null;
+  let press: { at: number; timer: number; el: HTMLElement } | null = null;
   let tag: HTMLElement | null = null;
   let taps: number[] = [];
   addEventListener('pointermove', (e) => { pointer = { x: e.clientX, y: e.clientY }; movePress(); }, { passive: true });
@@ -98,6 +104,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
     root.classList.add('has-panel');
     scene.setEnabled(false);
     for (const n of [hud, strip, stage, dock]) n.inert = true;
+    if (talking) talking.el.inert = true;
     el.focus({ preventScroll: true });
     return el;
   }
@@ -105,7 +112,8 @@ export async function startApp(root: HTMLElement): Promise<void> {
     layer.replaceChildren();
     root.classList.remove('has-panel');
     for (const n of [hud, strip, stage, dock]) n.inert = false;
-    scene.setEnabled(true);
+    if (talking) talking.el.inert = false; // the cards do the talking: the scene stays hands-off
+    else scene.setEnabled(true);
   }
   const muteButton = (cls: string) => {
     const b = h('button', {
@@ -129,27 +137,14 @@ export async function startApp(root: HTMLElement): Promise<void> {
     endRun();
     root.dataset.phase = 'home';
     const streak = getStreak();
-    const pages = STATIONS.map((s, i) => ({ s, bed: i + 1, drill: pickDrill(s) })).filter((p) => p.drill);
-    const beds = h('ol', { class: 'beds' }, ...STATIONS.map((s, i) => h('li', {},
-      h('button', { type: 'button', class: 'bed', 'data-station': s.id, onclick: () => level(s) },
-        h('span', { class: 'bed-no' }, h('small', {}, 'Bed'), String(i + 1)),
-        h('span', { class: 'bed-text' }, h('strong', {}, SYSTEM[s.id]), h('span', {}, s.tagline),
-          h('span', { class: 'bests' }, ...LEVELS.map(([id, name]) => {
-            const best = getBest(s.id, id);
-            return h('span', {}, `${name} `, h('b', { class: best ? `g-${best.grade}` : 'none', 'aria-label': best ? `best grade ${best.grade}` : 'not yet tried' }, best?.grade ?? '–'));
-          })))))));
     screen('home', 'Ward',
       h('div', { class: 'board' },
         h('div', { class: 'clip', 'aria-hidden': 'true' }),
         h('div', { class: 'title' },
           h('h1', {}, 'Three Hearts'),
           h('span', { class: 'hearts', 'aria-hidden': 'true' }, icon('heart'), icon('heart'), icon('heart'))),
-        h('p', { class: 'lede' }, 'One system, one patient.'),
         h('h2', { class: 'ask' }, 'Which system today?'),
-        beds,
-        ...pages.map((p) => h('button', { type: 'button', class: 'pager', 'data-drill': p.s.id, onclick: () => { audio.sfx('page'); card(p.s, p.drill!); } },
-          h('strong', {}, `Bed ${p.bed} is paging you`),
-          h('span', {}, `${p.drill!.weak.length} weak ${p.drill!.weak.length === 1 ? 'step' : 'steps'} from last time`))),
+        ...board({ open: level, drill: (s, d) => { audio.sfx('page'); card(s, d); } }),
         h('div', { class: 'foot' },
           h('p', {}, streak > 0 ? `${streak}-day streak` : 'No streak yet'),
           h('button', { type: 'button', class: 'link', onclick: about }, 'About'),
@@ -164,22 +159,26 @@ export async function startApp(root: HTMLElement): Promise<void> {
         h('ul', {},
           h('li', {}, 'The gestures rehearse the routine, not real technique.'),
           h('li', {}, 'The sounds are schematic.'),
-          h('li', {}, 'The checklist is NUS FCP AY25.')),
-        h('p', {}, 'Keys: 1 to 6 tools, S speak, H hint, V change view, M mute.'),
+          h('li', {}, 'The checklist is NUS FCP AY25.'),
+          h('li', {}, 'Breast and hernia are practised on a plain skills-lab manikin.')),
+        h('p', {}, 'Keys: 1 to 8 tools, S speak, H hint, V change view, M mute.'),
         h('button', { type: 'button', class: 'btn primary', onclick: home }, 'Back to the ward')));
   }
 
   // ---------- difficulty ----------
   function level(station: Station) {
     root.dataset.phase = 'card';
+    const drill = station.group === 'talk' ? null : pickDrill(station);
     const panel = screen('centre', 'How hard?',
       h('div', { class: 'sheet' },
-        h('h2', {}, 'How hard?'),
-        h('p', {}, station.title),
+        h('h2', {}, station.title),
+        h('p', {}, station.tagline),
         ...LEVELS.map(([id, name, blurb]) => h('button', {
           type: 'button', class: 'pick', 'data-level': id, 'aria-current': String(prefs.level === id),
           onclick: () => { prefs.level = id; keep(); card(station); },
         }, h('strong', {}, name), h('span', {}, blurb))),
+        drill ? h('button', { type: 'button', class: 'pager wide', 'data-drill': station.id, onclick: () => { audio.sfx('page'); card(station, drill); } },
+          h('strong', {}, 'Just the weak steps'), h('span', {}, `${drill.weak.length} from last time`)) : null,
         h('button', { type: 'button', class: 'btn', onclick: home }, 'Back')));
     panel.querySelector<HTMLElement>('[aria-current="true"]')?.focus({ preventScroll: true });
   }
@@ -194,13 +193,16 @@ export async function startApp(root: HTMLElement): Promise<void> {
     const rules = drill
       ? `You walk in halfway through. ${drill.weak.length === 1 ? 'One thing is' : `${drill.weak.length} things are`} still to be done well. Do them, then press Finish.`
       : `${LEVELS.find((l) => l[0] === prefs.level)![1]}. ${LEVELS.find((l) => l[0] === prefs.level)![2]}`;
-    const go = () => begin(station, patient, mode(), drill);
+    const lab = !!station.manikin;
+    setCast(lab ? 'regular' : prefs.who);
+    const talk = station.group === 'talk';
+    const go = () => (talk ? converse(station, patient, prefs.level) : begin(station, patient, mode(), drill));
     screen('centre', 'Examiner’s card',
       h('div', { class: 'index-card' },
         h('h2', {}, `${station.title}${drill ? ' drill' : ''}`),
         h('p', { class: 'stem' }, patient.stem),
-        h('fieldset', { class: 'cast' },
-          h('legend', {}, 'Who is in the bed?'),
+        lab ? h('p', { class: 'lab' }, 'You are in the skills lab, working on a manikin.') : h('fieldset', { class: 'cast' },
+          h('legend', {}, 'Who plays the patient?'),
           h('div', { class: 'faces' }, ...CAST.map((c) => h('button', {
             type: 'button', class: 'face', 'data-who': c.id, 'aria-pressed': String(c.id === prefs.who),
             onclick: () => {
@@ -216,7 +218,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
         h('p', { class: 'rules' }, rules),
         h('div', { class: 'row' },
           h('button', { type: 'button', class: 'btn', onclick: () => (drill ? home() : level(station)) }, 'Back'),
-          h('button', { type: 'button', class: 'btn primary', 'data-begin': true, onclick: () => (prefs.coached ? go() : coach(go)) }, 'Begin'))));
+          h('button', { type: 'button', class: 'btn primary', 'data-begin': true, onclick: () => (prefs.coached || talk ? go() : coach(go)) }, 'Begin'))));
   }
 
   // ---------- first-run coach: gestures only, never the order ----------
@@ -225,8 +227,9 @@ export async function startApp(root: HTMLElement): Promise<void> {
       ['look', 'Hold', 'Pick a tool, then press and hold on the patient to look, feel or listen. The clock shows how long.'],
       ['percuss', 'Tap', 'A tap is a tap. Percussion wants nothing more.'],
       ['hand', 'Drag', 'With the hand you can drag too: along him, or from one side to the other.'],
+      ['hammer', 'Back and forth', 'Press on a joint and move back and forth to bend it, or to test how strong it is.'],
       ['move', 'Move him', 'With Move, drag up, down or sideways to change how he lies.'],
-      ['speak', 'Talk', 'Speak opens everything you can say. View walks you around the bed.'],
+      ['speak', 'Talk', 'Speak opens everything you can say, and he will do what you ask. View walks you around the bed.'],
     ];
     let i = 0, timer = 0;
     const done = () => { clearTimeout(timer); prefs.coached = true; keep(); then(); };
@@ -253,8 +256,11 @@ export async function startApp(root: HTMLElement): Promise<void> {
   // ---------- the bedside ----------
   function begin(station: Station, patient: PatientCase, mode: Mode, drill?: Drill) {
     root.dataset.phase = 'bedside';
-    scene.load(patient, prefs.who);
-    scene.setPose(drill?.pose ?? START_POSE[station.id]);
+    scene.setStation({ exposure: station.exposure, manikin: station.manikin });
+    scene.load(patient, station.manikin ? 'regular' : prefs.who);
+    scene.setAct(null);
+    scene.showLump(patient.look?.lump ?? null);
+    scene.setPose(drill?.pose ?? station.startPose);
     if (drill?.exposed) scene.setExposed(true);
     if (drill?.view) scene.setView(drill.view);
     run = {
@@ -280,6 +286,8 @@ export async function startApp(root: HTMLElement): Promise<void> {
   function endRun() {
     clearInterval(ticking);
     run?.round?.stop();
+    talking?.stop(); talking?.el.remove(); talking = null;
+    cuff.cancel(); audio.forkStop(); hush();
     endPress();
     hideTag();
     closeDrawer();
@@ -360,9 +368,9 @@ export async function startApp(root: HTMLElement): Promise<void> {
     hintButton = h('button', { type: 'button', class: 'act', 'data-act': 'hint', onclick: hint }, icon('hint'), 'Hint');
     hintButton.hidden = run!.mode !== 'ward';
     dock.replaceChildren(
-      h('div', { class: 'belt', role: 'group', 'aria-label': 'Tools' }, ...TOOLS.map(([t, name], i) => h('button', {
+      h('div', { class: 'belt', role: 'group', 'aria-label': 'Tools' }, ...run!.station.kit.map((t, i) => h('button', {
         type: 'button', class: 'tool', 'data-tool': t, 'aria-pressed': 'false', 'aria-keyshortcuts': String(i + 1), onclick: () => setTool(t),
-      }, icon(t), h('span', {}, name)))),
+      }, icon(t), h('span', {}, TOOL_NAME[t])))),
       h('div', { class: 'acts' },
         viewButton,
         h('button', { type: 'button', class: 'act speak', 'data-act': 'speak', onclick: openDrawer }, icon('speak'), 'Speak'),
@@ -407,7 +415,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
     if (!run?.engine) return;
     const mode = run.mode;
     const g = mode === 'exam' ? null : run.engine.guide();
-    wanted = mode === 'practice' && g ? todo(g.remaining[0] ?? g.step.need[0], scene.ctx, tool, see) : null;
+    wanted = mode === 'practice' && g ? todo(nextPart(g, scene.ctx), scene.ctx, tool, see, { station: run.station, step: g.step }) : null;
     for (const b of dock.querySelectorAll('.pulse')) b.classList.remove('pulse');
     if (wanted) {
       if (wanted.tool && wanted.tool !== tool) dock.querySelector(`[data-tool="${wanted.tool}"]`)?.classList.add('pulse');
@@ -421,8 +429,10 @@ export async function startApp(root: HTMLElement): Promise<void> {
     strip.hidden = mode === 'exam';
     strip.className = `guide ${mode === 'practice' ? 'full' : 'brief'}`;
     if (mode === 'practice') {
+      strip.scrollTop = 0;
       strip.replaceChildren(...(g && wanted
-        ? [h('p', { class: 'g-step' }, g.step.label), h('p', { class: 'g-how' }, wanted.text), h('p', { class: 'g-tip' }, g.step.tip)]
+        ? [h('p', { class: 'g-step' }, g.step.optional ? h('b', { class: 'bonus' }, 'Bonus') : null, g.step.label.replace(/^\(Optional\) /, '')), h('p', { class: 'g-how' }, wanted.text),
+          h('p', { class: 'g-tip' }, [otherWays(g.step, run.station), g.step.tip].filter(Boolean).join(' '))]
         : [h('p', { class: 'g-step' }, 'That is everything.'), h('p', { class: 'g-how' }, 'Press Finish.')]));
       if (g && wanted) say(`${g.step.label}. ${wanted.text}`);
     } else if (g) {
@@ -435,7 +445,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
     const step = run!.station.steps.find((x) => x.id === stepId);
     if (!step) return '';
     const g = run!.engine!.guide();
-    const t = todo(g?.step.id === stepId ? g.remaining[0] : step.need[0], scene.ctx, tool, see);
+    const t = todo(g?.step.id === stepId ? nextPart(g, scene.ctx) : step.need[0], scene.ctx, tool, see, { station: run!.station, step });
     scene.setGuide(t.targets, t.move);
     const mine = ++glows;
     setTimeout(() => { if (run && glows === mine) scene.setGuide(null); }, 7000);
@@ -475,25 +485,29 @@ export async function startApp(root: HTMLElement): Promise<void> {
     toggleTray(false);
     showTag(p.target, p.screen);
     if (p.target === 'handrub' || p.target === 'gown') return;
+    if (p.tool === 'fork') audio.fork();
+    const bp = p.tool === 'cuff' && measures(p) ? bpFor(run.patient, p.ctx.pose) : undefined;
+    if (bp) { audio.stopMonitor(); cuff.pump(bp[0]); }
     if (p.tool === 'diaphragm' || p.tool === 'bell') {
       const sound = resolveSound(run.patient, p);
+      cuff.cancel(); hush();
       audio.stopMonitor();
       audio.auscultate(sound ?? 'silence', { bpm: run.patient.heartRate, irregular: run.patient.irregular, rr: run.patient.respRate, bell: p.tool === 'bell' });
     }
     if (p.tool === 'percuss') return;
-    const fast = p.target.startsWith('wrist') || (p.tool === 'look' && p.target === 'chest');
-    const face = h('b', {}, '0 s');
+    const speed = pace(p.tool, p.target);
+    const face = h('b', {}, reads(0, p.target));
     const el = fx.appendChild(h('div', { class: 'hold' }, face));
     el.hidden = true;
     pointer = { ...p.screen };
     const started = performance.now();
     press = {
-      at: started, factor: fast ? 10 : 1, el,
+      at: started, el,
       timer: window.setInterval(() => {
         const real = (performance.now() - started) / 1000;
         if (real < 0.3) return;
         el.hidden = false;
-        face.textContent = `${Math.floor(real * (fast ? 10 : 1))} s`;
+        face.textContent = reads(real * speed, p.target);
         el.style.setProperty('--turn', `${(real % 1) * 360}deg`);
         movePress();
       }, 80),
@@ -503,7 +517,39 @@ export async function startApp(root: HTMLElement): Promise<void> {
     endPress();
     hideTag();
     audio.stopAuscultate();
-    if (run?.engine && !run.engine.state.dead) audio.startMonitor(run.patient.heartRate, run.patient.irregular);
+    audio.forkStop();
+    monitor();
+  }
+  /** The bedside monitor, unless the student is listening for something else. */
+  function monitor() {
+    if (run?.engine && !run.engine.state.dead && !cuff.busy) audio.startMonitor(run.patient.heartRate, run.patient.irregular);
+  }
+  /** True where the cuff gives a pressure, not where it only touches him. */
+  const measures = (p: Pick<BodyAction, 'tool' | 'target' | 'ctx'>) =>
+    !!run && READING.test(resolveSign(run.patient, { ...p, gesture: 'hold' }) ?? '') && !!bpFor(run.patient, p.ctx.pose);
+  /** Pump on the press, listen after it. The numbers wait until the cuff is down. */
+  function useCuff(a: BodyAction, reading: string) {
+    const bp = bpFor(run!.patient, a.ctx.pose)!;
+    if (a.gesture !== 'hold' || a.ms < 1000) {
+      cuff.cancel(); audio.velcro(); monitor();
+      slip('sign', 'The cuff is on. To take a pressure, hold it for longer.', 2800);
+      return;
+    }
+    cuff.release(bp, () => { monitor(); slip('sign', reading, 7000); });
+  }
+
+  let purring = 0;
+  function hush() { clearTimeout(purring); audio.stopPurr(); }
+  /** Mochi only. */
+  function purr(ms = 2600) {
+    if (prefs.who !== 'mochi' || run?.station.manikin || cuff.busy) return;
+    hush();
+    audio.purr();
+    purring = window.setTimeout(() => audio.stopPurr(), ms);
+  }
+  function react(r: Parameters<SceneAPI['react']>[0]) {
+    scene.react(r);
+    if (r === 'giggle' || r === 'happy') purr();
   }
 
   // ---------- acting and reacting ----------
@@ -533,11 +579,13 @@ export async function startApp(root: HTMLElement): Promise<void> {
   }
   /** The patient tries their luck. Waits a beat so it never covers a clinical sign for long. */
   function chat(key: string, delay = 900) {
-    const who = run, line = prefs.flirty && who ? flirt(prefs.who, key, performance.now()) : null;
+    const who = run;
+    if (!prefs.flirty || !who || who.station.manikin) return;
+    const line = flirt(prefs.who, ['cvs', 'resp', 'abdo'].includes(who.station.id) ? key : `${who.station.id}.${key}`, performance.now());
     if (!line) return;
     setTimeout(() => {
       if (run !== who || !run?.engine || run.engine.state.dead || press) return;
-      scene.react('talk');
+      scene.react('talk'); purr();
       slip('bubble', line, Math.max(3800, line.length * 75));
     }, delay);
   }
@@ -566,14 +614,20 @@ export async function startApp(root: HTMLElement): Promise<void> {
 
     if (a.kind === 'pose') audio.sfx('bed');
     else if (a.kind === 'body') {
-      if (a.target === 'handrub') { audio.sfx('wash'); scene.react('happy'); }
+      if (a.target === 'handrub') { audio.sfx('wash'); react('happy'); }
       else if (a.target === 'gown') audio.sfx('cloth');
       else if (a.tool === 'percuss') {
         const note = resolveNote(run.patient, a);
         if (note) audio.percuss(note);
+      } else if (a.tool === 'hammer' && (a.gesture === 'tap' || a.gesture === 'hold')) {
+        audio.hammer();
+        if (TENDON.test(a.target)) scene.jerk(a.target, run.patient.reflexes?.[a.target] ?? 'normal');
+      } else if (a.target.startsWith('sole') && (a.gesture === 'drag' || a.gesture === 'link') && ['hand', 'hammer', 'cotton'].includes(a.tool)) {
+        scene.jerk(a.target, run.patient.reflexes?.[a.target] ?? 'normal');
       }
     }
-    if (r.sign) slip('sign', r.sign);
+    if (a.kind === 'body' && a.tool === 'cuff' && measures(a)) useCuff(a, r.sign ?? resolveSign(run.patient, a)!);
+    else if (r.sign) slip('sign', r.sign);
     if (!quiet()) feedback(r, a, after.done.length - before.done.length);
     updateHud();
     refreshGuide();
@@ -622,7 +676,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
         break;
       case 'stray':
         audio.setFlow(1);
-        if (a.kind === 'body' && a.tool === 'hand' && a.target.startsWith('axilla')) scene.react('giggle');
+        if (a.kind === 'body' && a.tool === 'hand' && /^(axilla|sole)/.test(a.target) && !run!.station.manikin) react('giggle');
         else if (a.kind === 'body') {
           const now = performance.now();
           taps = [...taps.filter((t) => now - t < 3000), now];
@@ -636,12 +690,27 @@ export async function startApp(root: HTMLElement): Promise<void> {
     closeDrawer();
     if (!run?.engine) return;
     const r = perform({ kind: 'speech', phrase: p.id, ctx: { ...scene.ctx } });
-    if (!r || r.dead) return;
+    if (!r || r.dead || !run) return; // `run` is gone once the last step of a drill is done
     if (p.effect) scene.applyEffect(p.effect);
+    const act = actOf(p);
+    comply(p.pose ?? (act && ACT_POSE[act]), act);
+    if (!run) return;
     refreshGuide();
     scene.react('talk');
-    slip('bubble', reply(p), 3800);
-    if (p.id === 'introduce') chat('greet', 4000); else if (p.id === 'thank' || p.id === 'comfortable') chat('bye', 4000);
+    slip('bubble', reply(p, run.patient, run.station.manikin), 3800);
+    if (p.id === 'introduce') chat('greet', 4000); else if (p.id === 'thank' || (p.id === 'comfortable' && run.engine!.state.stepsLeft < 3)) chat('bye', 4000);
+    if (p.id === 'comfortable') purr();
+  }
+
+  /** He does as he is told: moves first if he has to, then acts. */
+  function comply(pose: Pose | undefined, act: Act | undefined) {
+    if (pose && pose !== scene.ctx.pose) {
+      scene.setPose(pose);
+      perform({ kind: 'pose', pose, ctx: { ...scene.ctx } });
+    }
+    if (!act || !run) return;
+    const side = weakSide(run.patient, act);
+    scene.setAct(act, side ? { weakSide: side } : undefined);
   }
 
   function hint() {
@@ -652,16 +721,17 @@ export async function startApp(root: HTMLElement): Promise<void> {
     updateHud();
   }
 
-  // ---------- phrase drawer: every line, never filtered to the station ----------
+  // ---------- phrase drawer: the same for every station of a group ----------
   function openDrawer() {
     if (!run) return;
     toggleTray(false);
     scene.setEnabled(false);
     const list = h('div', { class: 'phrases' });
+    const lines = drawerFor(run.station.group);
     const fill = (q: string) => {
       const find = q.trim().length >= 3 ? q.trim().toLowerCase() : '';
       const groups = (['Talk', 'Instruct', 'Ask'] as const).map((cat) => {
-        const items = PHRASES.filter((p) => p.category === cat && (!find || p.text.toLowerCase().includes(find)));
+        const items = lines.filter((p) => p.category === cat && (!find || p.text.toLowerCase().includes(find)));
         return items.length
           ? h('section', {}, h('h3', {}, cat), ...items.map((p) => h('button', { type: 'button', 'data-phrase': p.id, class: wanted?.speak === p.id ? 'wanted' : '', onclick: () => speak(p) }, p.text)))
           : null;
@@ -696,7 +766,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
 
   // ---------- dying, being stopped, finishing ----------
   function flatline() {
-    endPress(); hideTag(); closeDrawer();
+    endPress(); hideTag(); closeDrawer(); cuff.cancel(); hush();
     scene.setEnabled(false);
     audio.stopAuscultate(); audio.stopMonitor(); audio.flatline(); audio.setFlow(0);
     const current = run!;
@@ -727,7 +797,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
 
   function stopped() {
     clearInterval(ticking);
-    endPress(); hideTag(); closeDrawer();
+    endPress(); hideTag(); closeDrawer(); cuff.cancel(); hush();
     audio.stopAuscultate(); audio.stopMonitor();
     screen('centre', 'The examiner stops you',
       h('div', { class: 'sheet' },
@@ -741,10 +811,11 @@ export async function startApp(root: HTMLElement): Promise<void> {
     toggleTray(false);
     if (run.drill) { conclude(); return; }
     const left = run.engine.state.stepsLeft;
-    screen('centre', 'Finished with him?',
+    const title = run.station.manikin ? 'Finished?' : 'Finished with him?';
+    screen('centre', title,
       h('div', { class: 'sheet' },
-        h('h2', {}, 'Finished with him?'),
-        h('p', {}, 'There is no coming back to the bedside. Next, you tell the examiner what else you would offer.'),
+        h('h2', {}, title),
+        h('p', {}, `There is no coming back to the bedside. Next, you ${run.station.steps.some(isOffer) ? 'tell the examiner what else you would offer' : 'present what you found'}.`),
         run.mode === 'practice' && left > 0 ? h('p', { class: 'verdict' }, `The guide still has ${left} ${left === 1 ? 'step' : 'steps'} for you.`) : '',
         h('div', { class: 'row' },
           h('button', { type: 'button', class: 'btn', onclick: closePanel }, 'Not yet'),
@@ -757,7 +828,9 @@ export async function startApp(root: HTMLElement): Promise<void> {
     audio.stopMonitor(); audio.stopAuscultate(); audio.setFlow(0);
     fx.replaceChildren();
     slips.replaceChildren();
+    cuff.cancel(); hush();
     r.engine!.startOffers();
+    if (!r.station.steps.some(isOffer)) { present(); return; }
     r.round = offerRound({ station: r.station, engine: r.engine!, mode: r.mode, ctx: scene.ctx, audio, say, done: present });
     screen('full', 'What would you offer?', r.round.el);
   }
@@ -796,7 +869,48 @@ export async function startApp(root: HTMLElement): Promise<void> {
       drill: drill ? () => card(r.station, drill) : undefined,
       ward: home,
     }));
+    stars(report);
+  }
+  function stars(report: Report) {
     if (report.stars) for (let i = 0; i < report.stars; i++) setTimeout(() => audio.sfx('star', i + 1), 500 + i * 250);
+  }
+
+  // ---------- the talking stations ----------
+  function converse(station: Station, patient: PatientCase, mode: Level) {
+    const talk = TALKS.find((t) => t.id === station.id)!;
+    root.dataset.phase = 'talk';
+    scene.setStation({ exposure: 'none' });
+    scene.load(patient, prefs.who);
+    scene.setAct(null); scene.showLump(null);
+    slips.replaceChildren();
+    resetFlirt(); resetProfs();
+    layer.replaceChildren();
+    if (import.meta.env.DEV) Object.assign(window, { __case: patient.id });
+    const mine = talking = talkRound({
+      station: talk, caseId: patient.id, mode, scene, audio,
+      say: (text) => { say(text); aside(); },
+      leave,
+      done: (report) => {
+        saveReport(report);
+        endRun();
+        root.dataset.phase = 'debrief';
+        audio.sfx(report.stars ? 'win' : 'select');
+        screen('full', 'Mark sheet', debrief(station, patient, report, { again: () => card(station), ward: home }));
+        stars(report);
+      },
+    });
+    closePanel();
+    root.insertBefore(mine.el, layer);
+    /** A cheeky word between questions, once the answer has been read. */
+    function aside() {
+      setTimeout(() => {
+        if (!mine || talking !== mine || mine.el.inert || mine.el.classList.contains('dragging') || !mine.el.querySelector('.t-dock.hand')) return;
+        const line = prefs.flirty ? flirt(prefs.who, `${station.id}.talk`, performance.now()) : null;
+        if (!line) return;
+        scene.react('talk'); purr();
+        slip('bubble', line, Math.max(3800, line.length * 75));
+      }, 2600);
+    }
   }
 
   // ---------- wiring ----------
@@ -819,7 +933,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
     if (run?.round && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); if (!e.repeat) run.round.key(e.key); return; }
     if (!run || root.classList.contains('has-panel') || drawer.firstChild) return;
     const n = Number(k);
-    if (n >= 1 && n <= TOOLS.length) setTool(TOOLS[n - 1][0]);
+    if (n >= 1 && n <= run.station.kit.length) setTool(run.station.kit[n - 1]);
     else if (k === 's') { e.preventDefault(); openDrawer(); }
     else if (k === 'h' && !hintButton.hidden) hint();
     else if (k === 'v') {

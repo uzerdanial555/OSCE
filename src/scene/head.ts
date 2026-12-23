@@ -2,6 +2,7 @@
 import { BufferAttribute, BufferGeometry, CapsuleGeometry, CircleGeometry, Color, CylinderGeometry, DoubleSide, Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, SphereGeometry, TorusGeometry, Vector3 } from 'three';
 import { cap, clamp, ell, lerp, march, mesh, smax, smin, smooth, type Sdf } from './sdf';
 import type { Look } from './look';
+import { PLAIN, type FaceExtra } from './acts';
 
 export interface Expression { lid: number; browY: number; browTilt: number; smile: number; open: number; wide: number; cheek: number }
 export const CALM: Expression = { lid: 0.25, browY: 0, browTilt: 0, smile: 0.6, open: 0, wide: 1, cheek: 0 };
@@ -23,7 +24,9 @@ const catSdf: Sdf = (x, y, z) => {
   return smin(d, ell(x, y, z, 0, -0.094, 0.08, 0.026, 0.017, 0.027), 0.025);
 };
 
-export const headSdf = (l: Pick<Look, 'cat' | 'jaw' | 'nose' | 'chin'>): Sdf => l.cat ? catSdf : (x, y, z) => {
+/** The manikin's head: a plain egg on a neck. */
+const eggSdf: Sdf = (x, y, z) => smin(ell(x, y, z, 0, 0.012, -0.004, 0.102, 0.142, 0.116), cap(x, y, z, 0, -0.08, -0.015, 0, -0.17, -0.02, 0.055, 0.056), 0.05);
+export const headSdf = (l: Pick<Look, 'cat' | 'jaw' | 'nose' | 'chin'> & { blank?: boolean }): Sdf => l.blank ? eggSdf : l.cat ? catSdf : (x, y, z) => {
   const ax = Math.abs(x), jaw = l.jaw, n = l.nose, ch = l.chin;
   let d = ell(x, y, z, 0, 0.028, -0.01, 0.12, 0.127, 0.125);
   d = smin(d, ell(x, y, z, 0, -0.06, 0.018, 0.092 + jaw * 0.009, 0.088 + jaw * 0.003, 0.092), 0.06);
@@ -42,7 +45,7 @@ export const headSdf = (l: Pick<Look, 'cat' | 'jaw' | 'nose' | 'chin'>): Sdf => 
 };
 
 /** Big glossy waves: a side-parted crown, a sweep over one temple, and locks that fall behind the ears, clear of neck and chest. */
-const waves: Sdf = (x, y, z) => {
+const wavesOf = (up: boolean): Sdf => (x, y, z) => {
   const ax = Math.abs(x);
   const shell = ell(x, y, z, 0, 0.04, -0.02, 0.137, 0.147, 0.142);
   const line = z - 0.05 - (y - 0.082 + x * 0.22) * 0.8 + ax * 0.12;
@@ -54,6 +57,10 @@ const waves: Sdf = (x, y, z) => {
     const u = clamp((y - y1) / (y0 - y1), 0, 1), yy = y - lerp(y1, y0, u), w = Math.sin(y * 44 + ph) * 0.012 * (1.15 - u), taper = 0.55 + 0.45 * smooth(0, 0.3, u);
     return (Math.hypot((ax - cx - w - (1 - u) * 0.014) / (rx * taper), yy / 0.03, (z - cz - w * 0.6) / (rz * taper)) - 1) * Math.min(rx, rz) * taper * 0.75;
   };
+  if (up) { // pinned up in a soft bun, so the neck and back are clear
+    d = smin(d, ell(x, y, z, 0, 0.142, -0.112, 0.058, 0.052, 0.05), 0.02); d = smin(d, ell(ax, y, z, 0.07, -0.02, -0.082, 0.05, 0.05, 0.045), 0.04);
+    return d + Math.sin(ax * 120 + z * 80 + Math.sin(y * 44) * 1.6) * 0.0013;
+  }
   d = smin(d, lock(0.04, -0.185, 0.119, -0.03, 0.031, 0.05, 0), 0.022);
   d = smin(d, lock(0.03, -0.2, 0.074, -0.092, 0.047, 0.04, 1.4), 0.03);
   d = smin(d, lock(0.02, -0.19, 0.0, -0.104, 0.052, 0.036, 0.6), 0.03);
@@ -67,7 +74,7 @@ export const swept: Sdf = (x, y, z) => {
   return d + Math.sin(x * 190 - z * 70) * 0.0009;
 };
 
-const hairSdf = (style: Look['style']): Sdf => style === 'waves' ? waves : style === 'swept' ? swept : (x, y, z) => {
+const hairSdf = (style: Look['style'], up = false): Sdf => style === 'waves' ? wavesOf(up) : style === 'swept' ? swept : (x, y, z) => {
   const shell = ell(x, y, z, 0, 0.032, -0.014, 0.129, style === 'bald' ? 0.13 : 0.14, 0.135) - (style === 'bald' ? 0.004 : 0);
   const part = style === 'side' ? x * 0.28 : 0;
   // Everything in front of this slanted surface is face.
@@ -111,16 +118,16 @@ class Mouth {
     return lerp(lerp(g(i, j), g(i + 1, j), a), lerp(g(i, j + 1), g(i + 1, j + 1), a), b);
   }
   /** smirk lifts one corner of the mouth. */
-  set(smile: number, open: number, wide: number, smirk = 0) {
+  set(smile: number, open: number, wide: number, smirk = 0, grin = 0) {
     const n = this.n, p = this.pos, w = 0.031 * wide;
     const put = (r: number, i: number, x: number, y: number, lift: number) => { const o = (r * n + i) * 3; p[o] = x; p[o + 1] = y; p[o + 2] = this.z(x, y) + lift; };
     for (let i = 0; i < n; i++) {
       const u = (i / (n - 1)) * 2 - 1, x = u * w, bow = Math.pow(Math.max(0, 1 - u * u), 0.55);
       const base = MOUTH_Y + smile * 0.018 * (u * u - 0.45) + smirk * 0.007 * u - (this.look.cat ? 0.0065 * Math.abs(Math.sin(Math.PI * u)) * (1 - open * 0.7) - 0.004 : 0);
-      const up = base + open * 0.009 * bow, lo = base - open * 0.027 * bow, gap = up - lo;
+      const up = base + open * (0.009 + grin * 0.004) * bow, lo = base - open * (0.027 - grin * 0.004) * bow, gap = up - lo;
       put(0, i, x, up, 0.0006); put(1, i, x, lo, 0.0006);
       put(2, i, x * 0.7, lerp(lo, up, 0.42 * bow), 0.0012); put(3, i, x * 0.7, lo, 0.0012);
-      put(4, i, x * 0.86, up, 0.0016); put(5, i, x * 0.86, up - Math.min(gap * 0.3, 0.006), 0.0016);
+      put(4, i, x * 0.86, up, 0.0016); put(5, i, x * 0.86, up - Math.min(gap * (0.3 + grin * 0.62), 0.006 + grin * 0.016), 0.0016);
       const rad = 0.0027 * (1 + (this.look.lips - 1) * bow) * (0.45 + 0.55 * Math.pow(1 - Math.abs(u), 0.35));
       for (let t = 0; t < 2; t++) for (let s = 0; s < 6; s++) {
         const a = (s / 6) * Math.PI * 2;
@@ -139,14 +146,16 @@ export class Head {
   blink = 0; dead = 0;
   readonly gaze = { x: 0, y: 0 };
   private eyes: { ball: Group; upper: Mesh; lower: Mesh; brow: Mesh; cross: Group; side: number }[] = [];
-  private mouth: Mouth; private tongueOut: Mesh; private key = ''; private Z: Depth; private ears: { g: Group; side: number }[] = []; private look: Look;
+  private mouth: Mouth | null = null; private tongueOut!: Mesh; private uvula!: Mesh; private skull: Mesh; private loose: Mesh | null = null; private tied: Mesh | null = null;
+  /** What an act asks of the face, and how tight each pupil is (0 wide .. 1 pinpoint), right then left. */
+  extra: FaceExtra = { ...PLAIN }; readonly pupil = [0.25, 0.25]; readonly pupilGoal = [0.25, 0.25]; private pupils: Mesh[] = []; private tongueAt = 0; private cry = 0; private key = ''; private Z: Depth; private ears: { g: Group; side: number }[] = []; private look: Look;
   /** earMood: -1 flat with worry .. 1 pricked. twitch: a flick of one ear. wink: 0..1, his left eye. sass: one raised brow and a half smile. */
   earMood = 0; twitch = 0; twitchSide = 1; wink = 0; sass = 0; private smirk = 0;
 
   constructor(look: Look, skinMat: MeshStandardMaterial) {
     this.look = look; const EYE_R = 0.0285 * look.eye;
     const sdf = headSdf(look), Z = (this.Z = depth(sdf));
-    const skull = new Mesh(mesh(sdf, [-0.19, -0.2, -0.15], [0.19, 0.19, 0.17], 0.0062, (x, y, z, c) => {
+    const skull = this.skull = new Mesh(mesh(sdf, [-0.19, -0.2, -0.15], [0.19, 0.19, 0.17], 0.0062, (x, y, z, c) => {
       c.copy(look.skin);
       const ax = Math.abs(x);
       if (look.cat) {
@@ -167,13 +176,19 @@ export class Head {
       if (look.stubble) { const s = smooth(-0.035, -0.075, y - ax * 0.32 + 0.012) * smooth(-0.03, 0.02, z) * (1 - 0.8 * smooth(0.034, 0.02, Math.hypot(x * 0.75, y + 0.083))); c.lerp(look.hair, 0.42 * Math.max(s, 0.8 * smooth(0.014, 0.006, Math.abs(y + 0.058)) * smooth(0.042, 0.03, ax) * smooth(0.06, 0.09, z))); }
     }), skinMat);
     this.group.add(skull);
+    if (look.blank) return;
+    { // cheeks that can fill with air
+      const g = skull.geometry, p = g.getAttribute('position'), n = g.getAttribute('normal'), d = new Float32Array(p.count * 3);
+      for (let i = 0; i < p.count; i++) { const x = p.getX(i), leak = look.facialR && x < 0 ? 0.1 : 1, w = smooth(0.056, 0.012, Math.hypot(Math.abs(x) - 0.068, p.getY(i) + 0.066, (p.getZ(i) - 0.075) * 0.7)) * 0.021 * leak; d.set([n.getX(i) * w, n.getY(i) * w, n.getZ(i) * w], i * 3); }
+      g.morphTargetsRelative = true; g.morphAttributes.position = [new BufferAttribute(d, 3)]; skull.updateMorphTargets();
+    }
 
     const long = look.style === 'waves', hairMat = new MeshStandardMaterial({ vertexColors: true, roughness: long ? 0.36 : 0.55 });
     const shine = look.hair.clone().lerp(new Color(long ? '#C07E4E' : '#8A7768'), long ? 0.6 : 0.25);
     if (look.style !== 'none') {
-      const hair = new Mesh(mesh(hairSdf(look.style), [-0.19, long ? -0.25 : -0.12, -0.19], [0.19, 0.22, 0.14], long ? 0.0082 : 0.0078, (x, y, z, c) => {
+      for (const up of long ? [false, true] : [false]) { const hair = new Mesh(mesh(hairSdf(look.style, up), [-0.19, long ? -0.25 : -0.12, -0.19], [0.19, 0.22, 0.14], long ? 0.0082 : 0.0078, (x, y, z, c) => {
         c.copy(look.hair); if (long || look.style === 'swept') c.lerp(shine, 0.42 * smooth(-0.6, 1, Math.sin(Math.abs(x) * 120 + z * 80 + Math.sin(y * 44) * 1.6)) + (long ? 0.35 * smooth(-0.02, -0.19, y) : 0));
-      }), hairMat); hair.userData.flat = true; this.group.add(hair);
+      }), hairMat); hair.userData.flat = true; this.group.add(hair); if (up) { this.tied = hair; hair.visible = false; } else this.loose = hair; }
     }
 
     const lidMat = new MeshStandardMaterial({ color: look.lid ? look.skin.clone().lerp(look.lid, 0.6) : look.cat ? look.skin.clone().lerp(look.ginger, 0.35) : look.skin.clone().lerp(look.blush, 0.18), roughness: 0.5, side: DoubleSide });
@@ -187,7 +202,10 @@ export class Head {
     for (const side of [-1, 1]) {
       const at = new Group(); at.position.set(EYE.x * side * (look.cat ? 1.08 : 1), EYE.y, EYE.z - (look.eye - 1) * (look.cat ? 0.034 : 0.022)); at.rotation.y = side * 0.16; this.group.add(at);
       const ball = new Group(); at.add(ball);
-      ball.add(new Mesh(new SphereGeometry(EYE_R, 24, 16), white), disc(EYE_R * 1.006, look.cat ? 0.74 : 0.57, iris), disc(EYE_R * 1.012, look.cat ? 0.5 : 0.33, pupil));
+      const hole = disc(EYE_R * 1.012, look.cat ? 0.58 : 0.4, pupil), tiny = new SphereGeometry(EYE_R * 1.012, 24, 8, 0, Math.PI * 2, 0, look.cat ? 0.14 : 0.1), hp0 = hole.geometry.getAttribute('position'), hp1 = tiny.getAttribute('position'), dh = new Float32Array(hp0.count * 3);
+      for (let i = 0; i < hp0.count; i++) dh.set([hp1.getX(i) - hp0.getX(i), hp1.getY(i) - hp0.getY(i), hp1.getZ(i) - hp0.getZ(i)], i * 3);
+      hole.geometry.morphTargetsRelative = true; hole.geometry.morphAttributes.position = [new BufferAttribute(dh, 3)]; hole.updateMorphTargets(); tiny.dispose(); this.pupils.push(hole);
+      ball.add(new Mesh(new SphereGeometry(EYE_R, 24, 16), white), disc(EYE_R * 1.006, look.cat ? 0.74 : 0.57, iris), hole);
       const hl = disc(EYE_R * 1.03, 0.14, glint), hp = new Group(); hp.add(hl); hp.rotation.set(-0.27, 0.22, 0); ball.add(hp);
       const h2 = disc(EYE_R * 1.028, 0.06, glint), hq = new Group(); hq.add(h2); hq.rotation.set(0.24, -0.24, 0); ball.add(hq);
       const lid = new SphereGeometry(EYE_R * 1.09, 24, 10, 0, Math.PI * 2, 0, Math.PI / 2);
@@ -218,6 +236,7 @@ export class Head {
     this.tongueOut.scale.set(0.013, 0.02, 0.007); this.tongueOut.position.set(0.012, MOUTH_Y - 0.022, Z(0.012, MOUTH_Y - 0.02) + 0.002); this.tongueOut.visible = false;
     this.group.add(this.tongueOut);
 
+    this.uvula = new Mesh(new CapsuleGeometry(0.0026, 0.0055, 4, 8), new MeshStandardMaterial({ color: '#E98A8E', roughness: 0.35 })); this.uvula.position.set(0, MOUTH_Y + 0.0005, Z(0, MOUTH_Y) + 0.0016); this.uvula.scale.z = 0.5; this.uvula.visible = false; this.group.add(this.uvula);
     if (look.moustache) {
       const f: Sdf = (x, y, z) => { const ax = Math.abs(x); return ell(ax, y + ax * 0.32, z, 0.016, -0.0595, 0.121 - ax * 0.35, 0.021, 0.0085, 0.012); };
       this.group.add(new Mesh(mesh(f, [-0.05, -0.09, 0.08], [0.05, -0.04, 0.15], 0.004), browMat));
@@ -253,7 +272,12 @@ export class Head {
   }
 
   /** Damp toward the goal expression and write it to the meshes. */
+  /** Long hair goes up in a bun when someone needs to see the neck or back. */
+  pinUp(b: boolean) { if (this.tied && this.loose) { this.tied.visible = b; this.loose.visible = !b; } }
   update(dt: number, talk: number) {
+    if (this.look.blank) return;
+    for (let i = 0; i < 2; i++) { this.pupil[i] += (this.pupilGoal[i] - this.pupil[i]) * (1 - Math.exp(-dt * 9)); this.pupils[i].morphTargetInfluences![0] = this.pupil[i]; }
+    this.tongueAt += (this.extra.tongue - this.tongueAt) * (1 - Math.exp(-dt * 9)); this.cry += (this.extra.ah - this.cry) * (1 - Math.exp(-dt * 9)); this.skull.morphTargetInfluences![0] += (this.extra.puff - this.skull.morphTargetInfluences![0]) * (1 - Math.exp(-dt * 10));
     const k = 1 - Math.exp(-dt * 11), e = this.expr;
     for (const n of Object.keys(e) as (keyof Expression)[]) e[n] += (this.goal[n] - e[n]) * k;
     this.smirk += ((this.look.lashes || this.look.stubble ? 0.75 : 0) * clamp(this.goal.smile, 0, 1) + this.sass * 0.5 - this.smirk) * k;
@@ -261,22 +285,27 @@ export class Head {
   }
 
   private pose(talk = 0) {
-    const e = this.expr;
+    const e = this.expr, L = this.look, X = this.extra;
     for (const y of this.eyes) {
-      const shut = clamp(Math.max(e.lid, this.blink, y.side > 0 ? this.wink : 0), 0, 1);
-      y.ball.rotation.set(this.gaze.y, this.gaze.x, 0);
+      const right = y.side < 0, weak = right && L.facialR; let shut = clamp(Math.max(e.lid, this.blink, X.shut, y.side > 0 ? this.wink : 0), L.proptosis ? -0.1 : 0, 1);
+      if (weak) shut = Math.min(shut, 0.42); if (right && L.ptosisR) shut = Math.max(shut, 0.86);
+      // Each eye turns in to look at something near. A right third nerve palsy leaves that eye down and out.
+      const palsy = right && L.ptosisR; y.ball.rotation.set(palsy ? 0.3 : this.gaze.y + (weak && X.shut > 0.5 ? -0.5 : 0) + X.converge * 0.06, palsy ? Math.min(-0.42, this.gaze.x * 0.5) : clamp(this.gaze.x - y.side * X.converge * 0.38, -0.75, 0.75), 0);
       // The hemisphere's pole starts at the top of the eye; tilting it forward closes the lid.
       y.upper.rotation.set(lerp(-0.72, 0.42, shut), 0, -y.side * 0.08 + y.side * e.browTilt * 0.12);
-      y.lower.rotation.set(Math.PI + lerp(0.86, 0.36, clamp(shut * 0.5 + e.cheek * 0.6, 0, 1)), 0, 0);
-      const by = EYE.y + 0.049 + (this.look.eye - 1) * 0.02 + (e.browY + (y.side < 0 ? this.sass : 0)) * 0.013 - this.blink * 0.001, bx = 0.047 * y.side;
+      y.lower.rotation.set(Math.PI + lerp(0.86, 0.36, clamp(shut * 0.5 + e.cheek * 0.6 - (weak ? 0.5 : 0), -0.3, 1)), 0, 0);
+      const by = EYE.y + 0.049 + (this.look.eye - 1) * 0.02 + (weak ? -0.45 : e.browY + (right ? this.sass : 0) - Math.max(0, X.shut - 1) * 2.5) * 0.013 - this.blink * 0.001, bx = 0.047 * y.side;
       y.brow.position.set(bx, by, this.Z(bx, by) + 0.002);
       y.brow.rotation.set(-0.35, y.side * 0.42, y.side * (0.03 - e.browTilt * 0.42 + (this.look.lashes ? 0.12 : this.look.stubble ? 0.16 : 0)));
       y.cross.visible = this.dead > 0.5; y.ball.visible = y.upper.visible = y.lower.visible = this.dead <= 0.5;
     }
     for (const e of this.ears) { const tw = e.side === this.twitchSide ? Math.sin(this.twitch * Math.PI * 4) * this.twitch : 0, low = Math.max(0, -this.earMood); e.g.rotation.set(-0.06 - low * 0.5, e.side * (0.22 + tw * 0.4), -e.side * (0.3 + low * 0.75 - Math.max(0, this.earMood) * 0.12 + tw * 0.22)); }
-    this.tongueOut.visible = this.dead > 0.5;
-    const open = this.dead > 0.5 ? 0.35 : clamp(e.open + talk, 0, 1);
-    const key = `${e.smile.toFixed(2)}|${open.toFixed(2)}|${e.wide.toFixed(2)}|${this.smirk.toFixed(2)}`;
-    if (key !== this.key) { this.key = key; this.mouth.set(e.smile, open, e.wide * (1 - talk * 0.18), this.smirk); }
+    const T = this.tongueOut, out = this.dead > 0.5 ? 0 : this.tongueAt, dev = L.tongueR ? -0.35 : 0; T.visible = this.dead > 0.5 || out > 0.05;
+    if (out > 0.05) { T.scale.set(0.0145, 0.012 + 0.017 * out, 0.0085); T.rotation.set(-0.38, 0, dev); T.position.set(dev * 0.02, MOUTH_Y - 0.006 - 0.021 * out, this.Z(0, MOUTH_Y - 0.02) + 0.004 + 0.008 * out); } else { T.scale.set(0.013, 0.02, 0.007); T.rotation.set(0, 0, 0); T.position.set(0.012, MOUTH_Y - 0.022, this.Z(0.012, MOUTH_Y - 0.02) + 0.002); }
+    this.uvula.visible = this.cry > 0.6; const grin = X.teeth;
+    const open = this.dead > 0.5 ? 0.35 : clamp(Math.max(e.open + talk, this.cry * 1.05, out * 0.42, grin * 0.5) * (1 - X.puff), 0, 1.05);
+    const wide = (e.wide * (1 - talk * 0.18) + grin * 0.42 - this.cry * 0.12) * (1 - X.puff * 0.4), sag = L.facialR ? -0.75 - grin * 1.1 : 0;
+    const key = `${e.smile.toFixed(2)}|${open.toFixed(2)}|${wide.toFixed(2)}|${(this.smirk - sag).toFixed(2)}|${grin.toFixed(1)}`;
+    if (key !== this.key) { this.key = key; this.mouth?.set(e.smile * (1 - this.cry * 0.6), open, wide, this.smirk - sag, grin); }
   }
 }
