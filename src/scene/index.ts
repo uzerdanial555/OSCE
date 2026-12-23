@@ -1,0 +1,317 @@
+/** The 3D bedside: implements SceneAPI. Owns rendering, posing and turning touches into BodyActions. */
+import { Fog, Mesh, MeshBasicMaterial, NeutralToneMapping, Object3D, PCFShadowMap, PerspectiveCamera, PMREMGenerator, Raycaster, Scene, SphereGeometry, Color, BackSide, Vector2, Vector3, WebGLRenderer } from 'three';
+import type { BodyAction, Context, PatientCase, Pose, Reaction, SceneAPI, SceneEvents, Target, Tool } from '../types';
+import { clamp } from './sdf';
+import { Patient, type Part } from './patient';
+import { GuideRings, MoveGuide, Props, Soul } from './props';
+import { framing, Rig } from './views';
+import { Ward } from './ward';
+export { bestView } from './views';
+
+type PressTool = Exclude<Tool, 'move'>;
+interface Hit { target: Target; point: Vector3; normal: Vector3 }
+interface Press { id: number; x: number; y: number; cx: number; cy: number; t0: number; tool: Tool; hit: Hit | null; ctx: Context; started: boolean; moved: boolean; timer: number; axis: 'x' | 'y' | null; back0: number; roll0: number }
+
+const TRAVEL = 11, HOLD = 350, SETTLE = 110;
+const FAMILY: Record<string, string> = {};
+for (const t of ['hands', 'wristR', 'wristL']) FAMILY[t] = 'arms';
+for (const t of ['face', 'eyes', 'mouth', 'parotidR', 'parotidL', 'neck', 'trachea', 'carotidR', 'carotidL']) FAMILY[t] = 'head';
+for (const t of ['shinR', 'shinL']) FAMILY[t] = 'legs';
+const family = (t: Target) => FAMILY[t] ?? (t === 'gown' || t === 'handrub' ? t : 'trunk');
+
+export function createScene(canvas: HTMLCanvasElement): SceneAPI & { /** test helpers: advance the simulation without drawing; what a press at this client point would report */ settle(seconds: number): void; probe(x: number, y: number, tool: PressTool): Target | null; stats(): { calls: number; triangles: number; ratio: number } } {
+  const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = PCFShadowMap; renderer.toneMapping = NeutralToneMapping; renderer.toneMappingExposure = 1.05;
+  let ratio = Math.min(window.devicePixelRatio || 1, 2); renderer.setPixelRatio(ratio);
+  canvas.style.touchAction = 'none'; canvas.style.userSelect = 'none';
+  const scene = new Scene(); scene.background = new Color('#0B1F24'); scene.fog = new Fog('#0B1F24', 4.2, 9);
+  const camera = new PerspectiveCamera(32, 1, 0.05, 20); scene.add(camera);
+  const rig = new Rig(camera), ward = new Ward(), props = new Props(), arrows = new MoveGuide(), rings = new GuideRings(), soul = new Soul();
+  scene.add(ward.group, props.group, rings.group, soul.group); camera.add(arrows.group);
+
+  // A tiny softbox room gives the vinyl its highlights.
+  {
+    const env = new Scene(), pm = new PMREMGenerator(renderer), room = new Mesh(new SphereGeometry(8, 16, 12), new MeshBasicMaterial({ color: '#2C4348', side: BackSide })); env.add(room);
+    const lamp = (c: string, k: number, x: number, y: number, z: number, r: number) => { const m = new Mesh(new SphereGeometry(r, 16, 12), new MeshBasicMaterial({ color: new Color(c).multiplyScalar(k) })); m.position.set(x, y, z); env.add(m); };
+    lamp('#FFE9C8', 7, -1.5, 5, 1.5, 1.5); lamp('#9FD0EE', 3.5, 5, 1.6, -2, 1.1); lamp('#FFD2B0', 2, -4, 1, 4, 1.1);
+    const rt = pm.fromScene(env, 0.05); scene.environment = rt.texture; scene.environmentIntensity = 0.55; pm.dispose();
+    env.traverse((o) => { const m = o as Mesh; if (m.isMesh) { m.geometry.dispose(); (m.material as MeshBasicMaterial).dispose(); } });
+  }
+
+  const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let still = media.matches; const onMedia = () => { still = media.matches; if (patient) patient.reduced = still; }; media.addEventListener('change', onMedia);
+
+  const ctx: Context = { view: 'side', pose: 'supine', breath: 'normal', exposed: false, armsOut: false };
+  let patient: Patient | null = null, theCase: PatientCase | null = null, tool: Tool = 'look', enabled = true, press: Press | null = null;
+  let breathLeft = 0, armsLeft = 0, talkLeft = 0, idle = 0, palms = 0, guide: Target[] | null = null, guideMove: Pose | null = null, guideTick = 0, flash = 0, cut = true;
+  let raf = 0, last = 0, slow = 0, frames = 0, dead = false, W = 1, H = 1; const mouse = { x: 0, y: 0, over: false };
+  const timers = new Set<number>(); const later = (fn: () => void, ms: number) => { const id = window.setTimeout(() => { timers.delete(id); fn(); }, ms); timers.add(id); };
+
+  const listeners: { [K in keyof SceneEvents]: Set<SceneEvents[K]> } = { action: new Set(), pressStart: new Set(), pressEnd: new Set(), hover: new Set(), view: new Set() };
+  const emit = <K extends keyof SceneEvents>(k: K, ...a: Parameters<SceneEvents[K]>) => { for (const f of [...listeners[k]]) (f as (...x: Parameters<SceneEvents[K]>) => void)(...a); };
+  const snapCtx = (): Context => ({ ...ctx });
+
+  // ---------- picking ----------
+  const ray = new Raycaster(), ndc = new Vector2();
+  const bedParts: Object3D[] = ward.occluders;
+  function cast(px: number, py: number, t: PressTool): Hit | 'blocked' | null {
+    if (!patient) return null;
+    ndc.set((px / W) * 2 - 1, 1 - (py / H) * 2); ray.setFromCamera(ndc, camera);
+    const list: Object3D[] = [...patient.proxies, ward.dispenserProxy, ...bedParts]; if (ward.folded.visible) list.push(ward.foldedProxy);
+    for (const h of ray.intersectObjects(list, false)) {
+      const o = h.object as Mesh, u = o.userData as { part?: Part; restY?: number; fixed?: string };
+      if (u.part === 'pillow' && !o.parent!.visible) continue;
+      const normal = (h.face?.normal.clone() ?? new Vector3(0, 0, 1)).transformDirection(o.matrixWorld); if (normal.dot(ray.ray.direction) > 0) normal.negate();
+      if (u.fixed === 'handrub') { if (!ward.dispenser.visible) continue; return { target: 'handrub', point: h.point, normal }; }
+      if (u.fixed === 'gown') return t === 'hand' ? { target: 'gown', point: h.point, normal } : 'blocked';
+      if (!u.part) return 'blocked';
+      const local = o.parent!.worldToLocal(h.point.clone()); local.y += u.restY ?? 0;
+      const target = patient.classify(u.part, local, t, !ctx.exposed);
+      return target ? { target, point: h.point, normal } : 'blocked';
+    }
+    return null;
+  }
+  /** A finger is wider than a ray: when it lands just beside him, take the nearest thing within a few pixels. */
+  function pick(px: number, py: number, t: PressTool): Hit | null {
+    const h = cast(px, py, t); if (h && h !== 'blocked') return h;
+    for (const r of [7, 14]) for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2, q = cast(px + Math.cos(a) * r, py + Math.sin(a) * r, t); if (q && q !== 'blocked') return q; }
+    return null;
+  }
+  const local = (e: PointerEvent) => { const r = canvas.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H }; };
+
+  const project = (p: Vector3) => { const q = p.clone().project(camera); return { x: (q.x * 0.5 + 0.5) * W, y: (0.5 - q.y * 0.5) * H, ok: q.z < 1 && Math.abs(q.x) < 1 && Math.abs(q.y) < 1 }; };
+  function spots(t: Target): Vector3[] {
+    if (!patient) return [];
+    if (t === 'handrub') return [ward.dispenser.localToWorld(new Vector3(0, 0.99, 0))];
+    if (t === 'gown' && ctx.exposed) return [ward.folded.localToWorld(new Vector3(0, 0.055, 0))];
+    return patient.anchors[t].map((a) => patient!.partToWorld(a));
+  }
+  function reach(t: Target, at: Vector3): Hit | null {
+    const s = project(at); if (!s.ok) return null;
+    const order: PressTool[] = [...(tool === 'move' ? [] : [tool]), 'look', 'hand', 'percuss'];
+    for (const k of order) { const h = cast(s.x, s.y, k); if (h && h !== 'blocked' && h.target === t) return h; }
+    return null;
+  }
+  function screenPos(t: Target) {
+    const r = canvas.getBoundingClientRect(), all = spots(t); let first: { x: number; y: number } | null = null;
+    for (const w of all) { const s = project(w), out = { x: r.left + (s.x / W) * r.width, y: r.top + (s.y / H) * r.height }; if (reach(t, w)) return { ...out, visible: true }; first ??= out; }
+    return { ...(first ?? { x: 0, y: 0 }), visible: false };
+  }
+
+  // ---------- pose ----------
+  function refreshArms() {
+    if (!patient) return;
+    const p = ctx.pose, lat = Math.abs(patient.goalRoll) > 0.45, v = ctx.view;
+    patient.setArm(lat ? 'lateral' : ctx.armsOut ? 'out' : v === 'hands' ? 'offer' : p === 'sitForward' && patient.goalSit > 0.4 ? 'hug' : v === 'chest' || v === 'abdomen' || v === 'kneel' ? 'clear' : 'rest');
+    patient.setLegs();
+  }
+  function applyPose(p: Pose, instant = false) {
+    ctx.pose = p; if (!patient) return;
+    patient.stiff = 5; patient.goalSit = p === 'sitForward' ? 1 : 0; patient.goalRoll = p === 'leftLateral' ? 1 : p === 'rightLateral' ? -1 : 0;
+    patient.goalBack = p === 'semi' ? 45 : p === 'sitForward' ? 0 : p === 'supine' ? 0 : 8;
+    refreshArms(); if (instant) { patient.snap(); cut = true; }
+  }
+  const rollSign = () => { const right = new Vector3().setFromMatrixColumn(camera.matrixWorld, 0); return right.x >= 0 ? 1 : -1; };
+
+  function dragBed(q: Press, final: boolean) {
+    if (!patient) return;
+    const dx = q.cx - q.x, dy = q.cy - q.y;
+    if (!q.axis) { if (Math.hypot(dx, dy) < TRAVEL) return; q.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y'; }
+    const before = ctx.pose; patient.stiff = 16;
+    if (q.axis === 'y') {
+      const deg = clamp(q.back0 - (dy / H) * 190, 0, 84); patient.goalRoll = 0;
+      if (!final) { patient.goalBack = Math.min(deg, 62); patient.goalSit = clamp((deg - 62) / 40, 0, 1); q.hit = null; readout = `${Math.round(deg)}°`; return; }
+      if (deg > 58) applyPose('sitForward'); else if (deg >= 35) applyPose('semi'); else if (deg <= 18) applyPose('supine');
+      // left half way: no position counts yet, and whichever he settles in next will be announced
+      else { patient.goalSit = 0; patient.goalBack = deg; ctx.pose = 'supine'; halfway = true; patient.stiff = 5; refreshArms(); return; }
+    } else {
+      const span = Math.min(W * 0.3, 210), r = clamp(q.roll0 + (dx / span) * rollSign(), -1, 1);
+      if (!final) { patient.goalRoll = r; patient.goalSit = 0; patient.goalBack = before === 'semi' ? 45 - Math.abs(r) * 37 : before === 'sitForward' ? 0 : patient.goalBack; refreshArms(); readout = ''; return; }
+      applyPose(r > 0.45 ? 'leftLateral' : r < -0.45 ? 'rightLateral' : Math.abs(q.roll0) > 0.45 ? 'supine' : before);
+    }
+    if (ctx.pose !== before || halfway) emit('action', { kind: 'pose', pose: ctx.pose, ctx: snapCtx() });
+    halfway = false;
+  }
+  let readout = '', halfway = false;
+
+  function setExposed(b: boolean) { ctx.exposed = b; if (patient) patient.goalGown = b ? 1 : 0; if (!b) ward.popFolded(false); }
+
+  // ---------- pointer ----------
+  function begin(e: PointerEvent) {
+    if (!enabled || dead || press || !patient || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    e.preventDefault(); const p = local(e); idle = 0; mouse.x = p.x; mouse.y = p.y; mouse.over = true;
+    try { canvas.setPointerCapture(e.pointerId); } catch { /* pointer already gone */ }
+    const hit = pick(p.x, p.y, tool === 'move' ? 'look' : tool);
+    const q: Press = { id: e.pointerId, x: p.x, y: p.y, cx: p.x, cy: p.y, t0: performance.now(), tool, hit, ctx: snapCtx(), started: false, moved: false, timer: 0, axis: null, back0: ctx.pose === 'sitForward' ? 74 : patient.goalBack, roll0: patient.goalRoll };
+    press = q;
+    if (tool === 'move' && hit?.target !== 'handrub') return;
+    if (!hit) return;
+    emit('hover', hit.target, { x: e.clientX, y: e.clientY });
+    props.setDown(true); if (hit.target !== 'handrub') props.place(hit.point, hit.normal, new Vector3().setFromMatrixColumn(camera.matrixWorld, 1));
+    if (hit.target !== 'handrub' && hit.target !== 'gown') q.timer = window.setTimeout(() => {
+      if (press !== q || q.moved) return; q.started = true;
+      emit('pressStart', { tool: q.tool as PressTool, target: hit.target, ctx: q.ctx, screen: { x: e.clientX, y: e.clientY } });
+      if (q.tool === 'hand') {
+        if (theCase?.tender === hit.target && patient) patient.setReaction('wince', 1.3);
+        if (theCase?.look?.oedema && patient && (hit.target === 'shinR' || hit.target === 'shinL')) patient.pit(hit.target === 'shinR' ? 'R' : 'L', hit.point);
+      }
+    }, SETTLE);
+  }
+  function move(e: PointerEvent) {
+    const p = local(e); mouse.x = p.x; mouse.y = p.y; mouse.over = true; idle = Math.min(idle, 5);
+    const q = press;
+    if (!q) { if (e.pointerType === 'mouse' && enabled) hoverMouse(); return; }
+    if (e.pointerId !== q.id || !patient) return;
+    q.cx = p.x; q.cy = p.y; const dist = Math.hypot(p.x - q.x, p.y - q.y);
+    if (q.tool === 'move' && q.hit?.target === 'handrub' && dist > TRAVEL) q.hit = null; // it was a pull on the bed after all
+    if (q.tool === 'move' && q.hit?.target !== 'handrub') { dragBed(q, false); return; }
+    if (!q.moved && dist > TRAVEL) { q.moved = true; clearTimeout(q.timer); if (q.started) { q.started = false; emit('pressEnd'); } }
+    if (!q.moved || !q.hit) return;
+    const t = q.hit.target;
+    if (t === 'gown') { if (!q.ctx.exposed && q.tool === 'hand') patient.goalGown = clamp(dist / 220, 0, 0.55); return; }
+    if (q.tool === 'hand' && (t === 'wristR' || t === 'wristL')) { patient.lift.side = t === 'wristL' ? 1 : -1; patient.lift.amount = clamp((q.y - p.y) / H * 0.9, -0.03, 0.26); }
+    const now = pick(p.x, p.y, q.tool as PressTool);
+    if (now && now.target !== 'handrub') { props.place(now.point, now.normal, new Vector3().setFromMatrixColumn(camera.matrixWorld, 1)); emit('hover', now.target, { x: e.clientX, y: e.clientY }); } else emit('hover', null, { x: e.clientX, y: e.clientY });
+  }
+  function end(e: PointerEvent, cancelled = false) {
+    const q = press; if (!q || e.pointerId !== q.id) return;
+    if (!cancelled) { const p = local(e); q.cx = p.x; q.cy = p.y; }
+    press = null; clearTimeout(q.timer); props.setDown(false); if (e.pointerType !== 'mouse') { props.hide(); mouse.over = false; }
+    if (patient) { patient.lift.side = 0; patient.lift.amount = 0; }
+    if (q.started) emit('pressEnd');
+    readout = ''; idle = 0;
+    emit('hover', null, { x: e.clientX, y: e.clientY });
+    if (q.tool === 'move' && q.hit?.target !== 'handrub') { if (cancelled) applyPose(q.ctx.pose); else dragBed(q, true); return; }
+    if (cancelled || !q.hit) { if (patient) patient.goalGown = ctx.exposed ? 1 : 0; return; }
+    const ms = performance.now() - q.t0, target = q.hit.target, dx = q.cx - q.x, dy = q.cy - q.y, t = (q.tool === 'move' ? 'hand' : q.tool) as PressTool;
+    if (target === 'handrub') { ward.squirt(); emit('action', { kind: 'body', tool: 'hand', target, gesture: 'tap', ms, ctx: q.ctx }); return; }
+    const a: BodyAction = { kind: 'body', tool: t, target, gesture: ms < HOLD ? 'tap' : 'hold', ms, ctx: q.ctx };
+    if (q.moved || Math.hypot(dx, dy) > TRAVEL) {
+      a.gesture = 'drag'; a.dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : dy > 0 ? 'down' : 'up';
+      const to = target === 'gown' ? null : pick(q.cx, q.cy, t);
+      if (to && to.target !== target && family(to.target) === family(target)) { a.gesture = 'link'; a.to = to.target; }
+    }
+    // Poking the gown does nothing but ruffle it: it has to be drawn aside.
+    if (target === 'gown' && !q.ctx.exposed && a.gesture !== 'drag') { if (patient) patient.gownOff = Math.max(patient.gownOff, 0.1); return; }
+    if (target === 'gown' && (a.gesture === 'drag' || q.ctx.exposed)) setExposed(!q.ctx.exposed); 
+    if (t === 'percuss' && !q.moved) { props.place(q.hit.point, q.hit.normal, new Vector3().setFromMatrixColumn(camera.matrixWorld, 1)); props.tap(); if (e.pointerType !== 'mouse') props.hide(); }
+    emit('action', a);
+  }
+  function hoverMouse() {
+    if (tool === 'move') { canvas.style.cursor = 'grab'; props.hide(); return; }
+    const h = pick(mouse.x, mouse.y, tool); canvas.style.cursor = h ? 'pointer' : 'default';
+    if (h && h.target !== 'handrub') props.place(h.point, h.normal, new Vector3().setFromMatrixColumn(camera.matrixWorld, 1)); else props.hide();
+  }
+  const cancel = (e: PointerEvent) => end(e, true), leave = () => { if (!press) { mouse.over = false; props.hide(); } }, noMenu = (e: Event) => e.preventDefault();
+  canvas.addEventListener('pointerdown', begin); canvas.addEventListener('pointermove', move); canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', cancel); canvas.addEventListener('pointerleave', leave); canvas.addEventListener('contextmenu', noMenu);
+  function abort() { const q = press; if (!q) return; press = null; clearTimeout(q.timer); if (q.started) emit('pressEnd'); emit('hover', null, { x: 0, y: 0 }); props.setDown(false); props.hide(); readout = ''; if (patient) { patient.lift.side = 0; patient.goalGown = ctx.exposed ? 1 : 0; if (q.axis) applyPose(q.ctx.pose); } }
+
+  // ---------- size ----------
+  function resize() {
+    W = Math.max(1, canvas.clientWidth); H = Math.max(1, canvas.clientHeight); camera.aspect = W / H; camera.fov = W < H ? 34 : 29; camera.updateProjectionMatrix(); renderer.setSize(W, H, false); cut = true;
+  }
+  const ro = new ResizeObserver(resize); ro.observe(canvas); resize();
+
+  // ---------- frame ----------
+  const seg = new Vector3(), rel = new Vector3();
+  function hideClutter() {
+    seg.copy(rig.goalFocus).sub(rig.goalPos); const len = seg.length(); seg.divideScalar(len);
+    const blocked = (p: Vector3, r: number) => { rel.copy(p).sub(rig.goalPos); const t = rel.dot(seg); return t < len * 0.96 && rel.addScaledVector(seg, -t).length() < r + Math.max(0, -t) * 2; };
+    for (const c of ward.clutter) c.o.visible = !blocked(c.p, c.r) && !(c.p.x > 0.5 && rig.goalPos.x > 0.7);
+    ward.window.visible = rig.goalPos.x < 1.2; ward.near[0].visible = camera.position.x > -2.2; ward.near[1].visible = camera.position.z < 2.5;
+    const away = rig.goalPos.z < -0.6 || rig.goalPos.x > 0.6; ward.fill.intensity += ((away ? 2.8 : 1) - ward.fill.intensity) * 0.15;
+    ward.fill.position.copy(camera.position); ward.fill.position.y += 1.2; ward.fill.target = ward.spot.target;
+    const d = new Vector3(-0.72, 0.95, 0.98); ward.dispenser.visible = ctx.view === 'side' || ctx.view === 'foot' || !blocked(d, 0.4);
+  }
+  function hintDir(): { x: number; y: number } | null {
+    if (!guideMove || !patient || guideMove === ctx.pose) return null;
+    const lat = ctx.pose === 'leftLateral' ? 1 : ctx.pose === 'rightLateral' ? -1 : 0, s = rollSign();
+    if (guideMove === 'leftLateral') return { x: s, y: 0 }; if (guideMove === 'rightLateral') return { x: -s, y: 0 };
+    if (guideMove === 'supine') return lat ? { x: -lat * s, y: 0 } : { x: 0, y: -1 };
+    if (guideMove === 'semi') return { x: 0, y: ctx.pose === 'sitForward' ? -1 : 1 };
+    return { x: 0, y: 1 };
+  }
+  function placeRings() {
+    if (!guide || !patient || dead) { rings.set([]); return; }
+    const out: { at: Vector3; n: Vector3; r: number }[] = [];
+    for (const t of guide) for (const [i, w] of spots(t).entries()) {
+      if (!reach(t, w)) continue;
+      const toCam = camera.position.clone().sub(w).normalize(), big = ['chest', 'abdomen', 'back', 'gown'].includes(t);
+      const a = t === 'handrub' || (t === 'gown' && ctx.exposed) ? null : patient.anchors[t][i];
+      const n = a && a.part === 'torso' ? patient.anchorNormal(a).lerp(toCam, 0.35).normalize() : toCam;
+      const perPx = (2 * Math.tan((camera.fov * Math.PI) / 360) * camera.position.distanceTo(w)) / H;
+      const base = big ? 0.085 : t === 'handrub' ? 0.12 : t === 'face' ? 0.09 : a && a.r < 1 ? Math.min(a.r * 0.62, 0.036) : 0.055;
+      out.push({ at: w, n, r: Math.max(base, 13 * perPx) });
+    }
+    rings.set(out);
+  }
+  const eyeAt = new Vector3();
+  function step(dt: number) {
+    if (!patient) return;
+    const p = patient; idle += dt;
+    if (breathLeft > 0 && !press?.started && (breathLeft -= dt) <= 0) { ctx.breath = 'normal'; }
+    if (armsLeft > 0 && !press?.started && (armsLeft -= dt) <= 0) { ctx.armsOut = false; refreshArms(); }
+    talkLeft = Math.max(0, talkLeft - dt); p.breathMode = ctx.breath;
+    // While someone looks at his offered hands he turns them over, slowly.
+    if (ctx.view === 'hands' && p.arm === 'offer') { palms += dt; const down = tool === 'look' && palms % 6.4 < 3.4; if (down !== p.palmsDown) { p.palmsDown = down; p.setArm('offer'); } } else palms = 0;
+    if (mouse.over || press) { ndc.set((mouse.x / W) * 2 - 1, 1 - (mouse.y / H) * 2); ray.setFromCamera(ndc, camera); eyeAt.copy(ray.ray.origin).addScaledVector(ray.ray.direction, camera.position.distanceTo(p.headWorld) * 0.72); } else eyeAt.copy(camera.position);
+    p.reduced = still; p.dead = dead;
+    p.update(dt, ctx.breath === 'ninetyNine' ? 1 : talkLeft, dead ? null : eyeAt, idle);
+    const lean = p.sit; ward.update(dt, p.back * (1 - lean), p.roll);
+    if (ctx.exposed && p.gownOff > 0.93 && !ward.folded.visible) ward.popFolded(true);
+    const shot = framing(ctx.view, ctx.pose, p, W < H, ctx.exposed); if (dead) shot.pts.push(p.headWorld.add(new Vector3(0, 0.62, 0)));
+    rig.aim(shot, dt, cut || still); cut = false; hideClutter();
+    flash = Math.max(0, flash - dt * 2.2); const gloom = dead ? 0.5 : 1; ward.spot.intensity += (44 * gloom - ward.spot.intensity) * (1 - Math.exp(-dt * 4)); ward.hemi.intensity = 0.95 * (dead ? 0.8 : 1) + (still ? 0 : flash * 2.5);
+    props.update(dt); rings.update(dt, still);
+    if (--guideTick <= 0) { guideTick = 4; placeRings(); }
+    const hh = 2 * Math.tan((camera.fov * Math.PI) / 360), q = press;
+    let dir: { x: number; y: number } | null = null; if (q?.axis === 'x') dir = { x: Math.sign(q.cx - q.x), y: 0 }; else if (q?.axis === 'y') dir = { x: 0, y: -Math.sign(q.cy - q.y) };
+    arrows.update(dt, tool === 'move' && enabled && !dead, dir, dead ? null : hintDir(), readout, hh * camera.aspect, hh, H, still);
+    soul.update(dt, camera.getWorldPosition(new Vector3()), still);
+    scene.updateMatrixWorld(true);
+  }
+  function frame(now: number) {
+    raf = requestAnimationFrame(frame); const raw = (now - last) / 1000; last = now; const dt = clamp(raw, 0.001, 0.1);
+    step(dt); renderer.render(scene, camera);
+    // Phones that cannot keep up get fewer pixels, never fewer frames.
+    if (raw < 0.5) { slow += raw; if (++frames >= 90) { const avg = slow / frames; if (avg > 0.021 && ratio > 1) { ratio = Math.max(1, ratio - 0.25); renderer.setPixelRatio(ratio); renderer.setSize(W, H, false); } slow = frames = 0; } }
+  }
+
+  const api: ReturnType<typeof createScene> = {
+    ctx,
+    on(k, fn) { listeners[k].add(fn); return () => { listeners[k].delete(fn); }; },
+    load(c) {
+      abort(); for (const t of timers) clearTimeout(t); timers.clear();
+      if (patient) { scene.remove(patient.group); patient.dispose(); }
+      theCase = c; patient = new Patient(c); patient.reduced = still; scene.add(patient.group);
+      Object.assign(ctx, { view: 'side', pose: 'supine', breath: 'normal', exposed: false, armsOut: false } satisfies Context);
+      dead = false; breathLeft = armsLeft = talkLeft = idle = 0; guide = null; guideMove = null; soul.hide(); ward.popFolded(false); ward.hr = c.heartRate; ward.irregular = !!c.irregular; ward.flat = false;
+      applyPose('supine', true); step(0.016); emit('view', 'side');
+    },
+    setTool(t) { if (t === tool) return; abort(); tool = t; props.set(t); palms = t === 'look' ? 0 : 4; props.hide(); if (mouse.over) hoverMouse(); },
+    setView(v) { abort(); ctx.view = v; refreshArms(); props.hide(); emit('view', v); },
+    setPose(p) { abort(); applyPose(p); },
+    setExposed,
+    applyEffect(e) { if (e === 'armsOut') { ctx.armsOut = true; armsLeft = 20; refreshArms(); } else { ctx.breath = e; breathLeft = e === 'normal' ? 0 : 12; } idle = 0; },
+    react(r: Reaction) { idle = 0; if (r === 'talk') talkLeft = 1.5; else patient?.setReaction(r, r === 'sigh' ? 1.8 : 1.4); },
+    setGuide(t, m) { guide = t && t.length ? [...t] : null; guideMove = m ?? null; guideTick = 0; },
+    setEnabled(b) { enabled = b; if (!b) abort(); },
+    die() { abort(); dead = true; ward.flat = true; if (patient) soul.rise(patient.headWorld); return new Promise((res) => later(res, 2600)); },
+    revive() {
+      soul.fall(); flash = 1; patient?.jolt();
+      return new Promise((res) => { later(() => { dead = false; ward.flat = false; flash = 0.6; patient?.setReaction('shock', 0.9); patient?.jolt(); }, 420); later(() => patient?.setReaction('relief', 1.4), 1350); later(res, 1700); });
+    },
+    screenPos,
+    start() { if (raf) return; last = performance.now(); raf = requestAnimationFrame(frame); },
+    stop() { cancelAnimationFrame(raf); raf = 0; },
+    stats: () => ({ calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, ratio }),
+    probe(x, y, t) { const r = canvas.getBoundingClientRect(); return pick(((x - r.left) / r.width) * W, ((y - r.top) / r.height) * H, t)?.target ?? null; },
+    settle(s) { for (let i = 0; i < s * 20; i++) step(0.05); },
+    dispose() {
+      api.stop(); abort(); for (const t of timers) clearTimeout(t); ro.disconnect(); media.removeEventListener('change', onMedia);
+      canvas.removeEventListener('pointerdown', begin); canvas.removeEventListener('pointermove', move); canvas.removeEventListener('pointerup', end); canvas.removeEventListener('pointercancel', cancel); canvas.removeEventListener('pointerleave', leave); canvas.removeEventListener('contextmenu', noMenu);
+      patient?.dispose(); scene.traverse((o) => { const m = o as Mesh; if (m.isMesh) { m.geometry.dispose(); for (const x of Array.isArray(m.material) ? m.material : [m.material]) x.dispose(); } }); scene.environment?.dispose(); renderer.dispose();
+    },
+  };
+  return api;
+}

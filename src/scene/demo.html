@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Scene demo</title>
+<style>html,body{margin:0;height:100%;background:#0B1F24;overflow:hidden}canvas{width:100%;height:100dvh;display:block}#bar{position:fixed;left:8px;bottom:8px;display:flex;flex-wrap:wrap;gap:4px;max-width:96vw}#bar button{font:12px system-ui}#log{position:fixed;left:8px;top:8px;color:#fff;font:12px ui-monospace,monospace;pointer-events:none}.bare #bar,.bare #log{display:none}</style></head>
+<body><canvas id="c"></canvas><div id="log"></div><div id="bar"></div>
+<script type="module">
+import { createScene, bestView } from './index.ts';
+import { STATIONS } from '../content/index.ts';
+import { TARGETS } from '../types.ts';
+const q = new URLSearchParams(location.search); if (q.has('bare')) document.body.className = 'bare';
+const cases = STATIONS.flatMap((s) => s.cases), scene = createScene(document.getElementById('c')), log = [];
+const t0 = performance.now(); scene.load(cases.find((c) => c.id === q.get('case')) ?? cases[0]); console.log('load ms', Math.round(performance.now() - t0));
+Object.assign(window, { scene, cases, TARGETS, bestView, log });
+scene.on('action', (a) => { log.push(a); document.getElementById('log').textContent = [a.kind, a.tool, a.target ?? a.pose, a.gesture, a.to, a.dir].filter(Boolean).join(' '); });
+if (!q.has('hold')) scene.start();
+const bar = document.getElementById('bar'), add = (n, f) => { const b = document.createElement('button'); b.textContent = n; b.onclick = f; bar.append(b); };
+for (const t of ['look', 'hand', 'percuss', 'diaphragm', 'bell', 'move']) add(t, () => scene.setTool(t));
+for (const v of ['side', 'foot', 'footLow', 'kneel', 'head', 'hands', 'chest', 'abdomen', 'back', 'legs']) add(v, () => scene.setView(v));
+for (const p of ['supine', 'semi', 'sitForward', 'leftLateral', 'rightLateral']) add(p, () => scene.setPose(p));
+add('gown', () => scene.setExposed(!scene.ctx.exposed)); add('armsOut', () => scene.applyEffect('armsOut')); add('die', () => scene.die().then(() => scene.revive()));
+for (const r of ['wince', 'relief', 'giggle', 'sigh', 'shiver', 'happy', 'shock', 'talk']) add(r, () => scene.react(r));
+window.ready = true;
+</script></body></html>

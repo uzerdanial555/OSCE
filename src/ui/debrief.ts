@@ -1,0 +1,55 @@
+/** The examiner's mark sheet: ticks, red-pen misses, a stamped grade. */
+import type { PatientCase, Report, Station } from '../types';
+import { h, icon } from './dom';
+
+export function debrief(
+  station: Station, patient: PatientCase, r: Report,
+  go: { again: () => void; drill?: () => void; ward: () => void },
+): HTMLElement {
+  const done = new Set(r.done), missed = new Set(r.missed), late = new Set(r.outOfFlow);
+  const pct = (n: number) => `${Math.round(n * 100)}%`;
+  const secs = Math.round(r.ms / 1000);
+  const verdict = r.unsafe.length && r.grade === 'F' ? 'The patient would like a different student.'
+    : ({ S: 'Examiner has nothing to add. Rare.', A: 'Clean. A few small things.', B: 'A pass with homework.', C: 'Survivable. Read the red ink.', F: 'Read the red ink, then go again.' } as const)[r.grade];
+
+  const sections = station.sections.map((name, i) => {
+    const rows = station.steps.filter((s) => s.section === i && (done.has(s.id) || missed.has(s.id)));
+    if (!rows.length) return null;
+    return h('section', {}, h('h3', {}, name), h('ul', { class: 'marks' }, ...rows.map((s) => {
+      const ok = done.has(s.id);
+      return h('li', { class: ok ? 'ok' : 'miss' },
+        h('span', { class: 'no' }, s.no),
+        h('span', { class: 'what' }, s.label,
+          s.critical && !ok ? h('em', {}, ' Critical step.') : null,
+          ok && late.has(s.id) ? h('em', {}, ' Done, but later than the routine puts it.') : null,
+          ok ? null : h('span', { class: 'pen' }, s.tip)),
+        h('span', { class: 'mark', role: 'img', 'aria-label': ok ? 'Done' : 'Missed' }, icon(ok ? 'tick' : 'cross')));
+    })));
+  });
+
+  const f = r.findings;
+  const lines = (title: string, items: string[], cls: string) =>
+    items.length ? [h('h4', {}, title), h('ul', { class: `found ${cls}` }, ...items.map((x) => h('li', {}, x)))] : [];
+
+  return h('div', { class: 'sheet tall report' },
+    h('div', { class: 'head' },
+      h('div', {},
+        h('h2', {}, `${station.title}${r.mode === 'drill' ? ' drill' : ''}`),
+        h('p', {}, `${patient.name}, ${patient.age}`),
+        h('p', { class: 'total' }, h('b', { 'data-total': true }, String(r.score)), ' points')),
+      h('span', { class: `stamp g-${r.grade}`, role: 'img', 'aria-label': `Grade ${r.grade}` }, r.grade)),
+    h('p', { class: 'verdict' }, verdict),
+    h('dl', { class: 'stats' },
+      ...([['Completion', pct(r.completion)], ['Technique', pct(r.technique)], ['Flow', pct(r.flow)], ['Comfort', pct(r.comfort)],
+        ['Best combo', `×${r.bestCombo}`], ['Time', `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`]] as const)
+        .map(([k, v]) => h('div', {}, h('dt', {}, k), h('dd', {}, v)))),
+    r.unsafe.length ? h('section', {}, h('h3', {}, 'Unsafe'), h('ul', { class: 'why' }, ...r.unsafe.map((u) => h('li', {}, icon('cross'), u.message)))) : null,
+    f ? h('section', {}, h('h3', {}, 'Your presentation'),
+      h('p', { class: f.diagnosisRight ? 'dx ok' : 'dx miss' }, f.diagnosisRight ? `Diagnosis correct: ${patient.diagnosis}.` : `The diagnosis was ${patient.diagnosis}.`),
+      ...lines('Right', f.right, 'ok'), ...lines('Not there', f.wrong, 'miss'), ...lines('Left out', f.missed, 'miss')) : null,
+    ...sections,
+    h('div', { class: 'row sticky' },
+      h('button', { type: 'button', class: 'btn', 'data-ward': true, onclick: go.ward }, 'Ward'),
+      go.drill ? h('button', { type: 'button', class: 'btn', onclick: go.drill }, 'Drill weak steps') : null,
+      h('button', { type: 'button', class: 'btn primary', onclick: go.again }, 'Try again')));
+}
