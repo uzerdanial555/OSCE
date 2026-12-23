@@ -293,3 +293,4 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 
 /* keyboard focus must not look like the Easy guide's yellow pulse */
 .dock :focus-visible { outline-color: var(--linen); }
+@media (min-width: 900px) { .guide.brief p { justify-content: center; gap: 24px; } }

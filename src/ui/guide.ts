@@ -19,9 +19,10 @@ const MOVES: Record<Pose, string> = {
 };
 const SPOTS: Partial<Record<string, string>> = {
   aortic: 'aortic area', pulmonary: 'pulmonary area', tricuspid: 'lower left sternal edge', mitral: 'apex', parasternal: 'left sternal edge',
-  rhc: 'right upper quadrant', lhc: 'left upper quadrant', rif: 'right iliac fossa', lif: 'left iliac fossa',
+  rhc: 'right hypochondrium', lhc: 'left hypochondrium', rif: 'right iliac fossa', lif: 'left iliac fossa',
   epigastric: 'epigastrium', suprapubic: 'suprapubic area', umbilical: 'umbilical area', lumbarR: 'right lumbar area', lumbarL: 'left lumbar area',
-  carotidR: 'right carotid', carotidL: 'left carotid', parotidR: 'right cheek, in front of the ear', parotidL: 'left cheek, in front of the ear', wristR: 'right wrist', wristL: 'left wrist',
+  carotidR: 'right carotid', carotidL: 'left carotid', flankR: 'right flank', flankL: 'left flank', renalR: 'belly just above and to his right of the umbilicus', renalL: 'belly just above and to his left of the umbilicus', sacrum: 'sacrum', shinR: 'lower shin', shinL: 'lower shin',
+  parotidR: 'right cheek, in front of the ear', parotidL: 'left cheek, in front of the ear', wristR: 'right wrist', wristL: 'left wrist',
 };
 export function spotName(t: Target): string {
   const known = SPOTS[t];

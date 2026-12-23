@@ -159,7 +159,7 @@ describe('unsafe', () => {
   it('abdomen needs the pain question, once, abdo only', () => {
     const e = ready({ station: { ...station, id: 'abdo' } });
     expect(e.act(perc('lif')).unsafe).toBe('palpateNoPainAsk');
-    expect(e.act(perc('lif')).kind).toBe('stray');
+    expect(e.act(perc('lif')).kind).toBe('neutral');
     const ok = ready({ station: { ...station, id: 'abdo' } });
     ok.act(say('askPain'));
     expect(ok.act(body('lif')).kind).toBe('stray');

@@ -10,6 +10,7 @@ export function debrief(
   const pct = (n: number) => `${Math.round(n * 100)}%`;
   const secs = Math.round(r.ms / 1000);
   const verdict = r.unsafe.length && r.grade === 'F' ? 'The patient would like a different student.'
+    : r.mode === 'practice' && r.completion >= 0.95 ? 'Every step done. Now try it on Normal.'
     : ({ S: 'Examiner has nothing to add. Rare.', A: 'Clean. A few small things.', B: 'A pass with homework.', C: 'Survivable. Read the red ink.', F: 'Read the red ink, then go again.' } as const)[r.grade];
 
   const sections = station.sections.map((name, i) => {

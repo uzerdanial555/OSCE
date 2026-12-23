@@ -7,7 +7,7 @@ export function partName(t: Target): string {
   if (/^(post|back)/.test(t)) return 'Back';
   if (/^(rhc|epigastric|lhc|lumbar|umbilical|rif|suprapubic|lif|abdomen)/.test(t)) return 'Abdomen';
   if (/^(carotid|neck|trachea)/.test(t)) return 'Neck';
-  if (/^renal/.test(t)) return 'Back';
+  if (/^renal/.test(t)) return 'Abdomen';
   if (t.startsWith('flank')) return 'Side';
   const named: Partial<Record<Target, string>> = {
     handrub: 'Hand rub', gown: 'Gown', face: 'Face', eyes: 'Eyes', mouth: 'Mouth', hands: 'Hands',

@@ -259,7 +259,8 @@ export function createEngine(o: EngineOptions): Engine {
           bestCombo = Math.max(bestCombo, combo);
           combo = Math.min(5, combo + 1);
         }
-        if (!isOffer(s)) maxSection = Math.max(maxSection, s.section);
+        // asking after comfort or pain, or washing again, never means he has moved on
+        if (!isOffer(s) && !['comfort', 'askPain', 'wash2'].includes(s.id)) maxSection = Math.max(maxSection, s.section);
       }
       score += points;
       return result(inFlow ? 'step' : 'outOfFlow', { stepId: completed[0].id, points, ...sign(a) });
@@ -278,6 +279,8 @@ export function createEngine(o: EngineOptions): Engine {
 
     // moving, talking and fiddling with the gown are free
     if (!offer && (a.kind !== 'body' || a.target === 'gown' || a.target === 'handrub')) return result('neutral', sign(a));
+    // percussing on the way to a border is good technique, not a mistake
+    if (station.id === 'abdo' && a.kind === 'body' && a.tool === 'percuss') return result('neutral', sign(a));
     combo = 1;
     strays++;
     return result('stray', sign(a));

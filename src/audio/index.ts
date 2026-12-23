@@ -121,14 +121,14 @@ function heartCycle(v: Voice, t: number, id: SoundId, len: number, bell: boolean
     const k = bell ? 0.4 : 1;
     v.noise(s2 + 0.04, 750, [[0.025, 0.55 * k], [d * 0.45, 0.22 * k], [d, 0]], { q: 1.2, to: 620 });
   } else if (id === 'heartMS') {
-    // opening snap, then a low mid-diastolic rumble building into S1; faint without the bell
+    // opening snap, then a low mid-diastolic rumble that fades (no presystolic swell: this patient is in AF); faint without the bell
     const k = bell ? 1 : 0.1;
     v.tone(s2 + 0.08, 420, 0.03, bell ? 0.2 : 0.1, { type: 'triangle' });
     const from = s2 + 0.13;
     const d = Math.max(0.1, t + len - from - 0.01);
     for (let x = 0; x < d - 0.02; x += 0.034) {
       const p = x / d;
-      const amp = (p < 0.5 ? 0.75 - p * 0.8 : 0.35 + (p - 0.5) * 1.2) * k;
+      const amp = (0.75 - p * 0.5) * k;
       v.noise(from + x, 230, [[0.012, amp], [0.033, 0]], { q: 2 });
       v.tone(from + x, 105, 0.033, amp * 0.25, { type: 'triangle', attack: 0.012 });
     }

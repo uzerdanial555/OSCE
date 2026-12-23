@@ -44,7 +44,7 @@ export const cvs: Station = {
     offer('liver', '27', 6, 'offerHepatomegaly', 'Offers to examine for hepatomegaly'),
     offer('urine', '28', 6, 'offerUrine', 'Offers to perform urine dipstick test'),
     offer('fundus', '29', 6, 'offerFundoscopy', 'Offers to do a fundoscopy'),
-    { id: 'wash2', no: '30', section: 6, label: 'Washes hands after examination', need: [{ target: 'handrub' }], after: ['mitral'], nudge: 'Finish the way you started.', tip: 'Hand rub again before you present.' },
+    { id: 'wash2', no: '30', section: 6, label: 'Washes hands after examination', need: [{ target: 'handrub' }], after: ['expose'], nudge: 'Finish the way you started.', tip: 'Hand rub again before you present.' },
     { id: 'comfort', no: '31', section: 6, label: 'Ensures patient comfort throughout examination', need: [{ phrase: 'comfortable' }], nudge: 'How is he doing?', tip: 'Ask him. Any point in the station counts.' },
   ],
   findingPool: ['Regular pulse, normal volume', 'Irregularly irregular pulse', 'Slow-rising pulse', 'Collapsing pulse', 'Apex beat not displaced', 'Displaced apex beat', 'Tapping apex beat', 'Parasternal heave', 'Ejection systolic murmur, loudest at the aortic area', 'Early diastolic murmur at the LLSE in expiration', 'Mid-diastolic rumble at the apex, bell, left lateral', 'Murmur radiates to the carotids', 'Normal heart sounds, no murmurs', 'No pedal oedema', 'Bibasal crackles'],

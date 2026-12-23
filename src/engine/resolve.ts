@@ -1,4 +1,5 @@
-/** Case tables are keyed `base[^armsOut][@pose][#breath][!gesture]`; the key with most matching suffixes wins. */
+/** Case tables are keyed `base[^armsOut][@pose][#breath][!gesture]`; the key with most matching suffixes wins.
+ *  Signs may also be keyed `tool:from>to` for a drag between two targets, which beats everything. */
 import type { Context, Gesture, PatientCase, PercussNote, SoundId, Target, Tool } from '../types';
 
 export type Where = Pick<Context, 'pose' | 'breath'> & { armsOut?: boolean };
@@ -19,9 +20,9 @@ export function lookup<T>(table: Partial<Record<string, T>>, base: string, ctx: 
 }
 
 /** A PressInfo or a BodyAction both fit. */
-export interface At { target: Target; ctx: Where; gesture?: Gesture }
+export interface At { target: Target; ctx: Where; gesture?: Gesture; to?: Target }
 
 export const resolveSign = (p: PatientCase, at: At & { tool: Tool }): string | undefined =>
-  lookup(p.signs, `${at.tool}:${at.target}`, at.ctx, at.gesture);
+  (at.to && p.signs[`${at.tool}:${at.target}>${at.to}`]) || lookup(p.signs, `${at.tool}:${at.target}`, at.ctx, at.gesture);
 export const resolveSound = (p: PatientCase, at: At): SoundId | undefined => lookup(p.sounds, at.target, at.ctx, at.gesture);
 export const resolveNote = (p: PatientCase, at: At): PercussNote | undefined => lookup(p.notes, at.target, at.ctx, at.gesture);

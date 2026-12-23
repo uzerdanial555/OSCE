@@ -108,7 +108,7 @@ export function offerRound(o: {
       let line: string;
       if (offer === null) line = 'Too slow.';
       else if (right) line = `Right. +${r!.points}`;
-      else line = offer ? 'No. That is not part of this routine.' : 'Missed one. This station wants it offered.';
+      else line = offer ? 'No. That is not an offer on this station’s sheet.' : 'Missed one. This station wants it offered.';
       if (mode === 'practice' && !right) line += ` (“${phrase.text}”)`;
       note.textContent = line;
       note.className = `o-note ${right ? 'ok' : 'miss'}`;
