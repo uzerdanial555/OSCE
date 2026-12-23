@@ -13,7 +13,7 @@ export const PHRASES: Phrase[] = [
   { id: 'sayNinetyNine', category: 'Instruct', text: 'Say "ninety-nine" each time I touch you', reply: 'Ninety-nine. Ninety-nine.', effect: 'ninetyNine' },
   { id: 'armsOut', category: 'Instruct', text: 'Arms straight out, cock your wrists back', reply: 'Like stopping traffic?', effect: 'armsOut' },
   { id: 'cough', category: 'Instruct', text: 'Give me a cough', reply: 'Ahem.' },
-  { id: 'followFinger', category: 'Instruct', text: 'Keep your head still and follow my finger', reply: 'Which finger?' },
+  { id: 'followFinger', category: 'Instruct', text: 'Keep your head still and follow my finger', reply: 'Which finger?', act: 'followFinger' },
   { id: 'swallow', category: 'Instruct', text: 'Take a sip of water and swallow', reply: 'Gulp.' },
 
   { id: 'askPain', category: 'Ask', text: 'Any pain here before I press?', reply: 'I will tell you if it hurts.' },

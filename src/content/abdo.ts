@@ -9,7 +9,9 @@ const right = { pose: 'rightLateral' as const };
 const regions = [...nine];
 
 export const abdo: Station = {
-  id: 'abdo', title: 'Abdomen', tagline: '30 steps. Watch his face, not your hands.', parMs: 6 * 60_000,
+  id: 'abdo', group: 'medical', short: 'Abdo', kit: ['look', 'hand', 'percuss', 'diaphragm', 'bell', 'move', 'hammer', 'torch'], startPose: 'semi', exposure: 'gown',
+  swipe: { prompt: 'To complete my examination, I would like to...' },
+  title: 'Abdomen', tagline: '30 steps. Watch his face, not your hands.', parMs: 6 * 60_000,
   sections: ['Set up', 'Hands to chest', 'Palpate', 'Organs', 'Roll him over', 'Listen', 'Wrap up'],
   steps: [
     { id: 'wash1', no: '1', section: 0, critical: true, label: 'Washes hands', need: [{ target: 'handrub' }], nudge: 'Before you go near him…', tip: 'Hand rub first, every time.' },

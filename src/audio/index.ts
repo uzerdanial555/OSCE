@@ -189,6 +189,59 @@ function bowelCycle(v: Voice, t: number): number {
   return 0.5 + Math.random() * 1.6;
 }
 
+/** ---------- instruments ---------- */
+
+/** A tendon hammer on a thumb: a soft rubbery knock. */
+function hammerTap(v: Voice, t: number) {
+  v.tone(t, 240, 0.07, 0.45, { to: 150, attack: 0.002 });
+  v.tone(t, 640, 0.035, 0.18, { type: 'triangle', attack: 0.002 });
+  v.noise(t, 900, [[0.002, 0.35], [0.03, 0]], { q: 1 });
+}
+
+/** 128 Hz is below a phone speaker, so the octaves above carry it. It dies away like a real fork. */
+function forkHum(v: Voice, t: number) {
+  v.noise(t, 2600, [[0.002, 0.25], [0.02, 0]], { q: 3 });
+  for (const [f, a] of [[128, 0.2], [256, 0.14], [384, 0.07]]) v.tone(t, f, 8, a, { attack: 0.02 });
+}
+
+function velcroRip(v: Voice, t: number) {
+  for (let i = 0; i < 22; i++) {
+    v.noise(t + i * 0.016 + Math.random() * 0.008, 2200 + Math.random() * 1800, [[0.002, 0.3], [0.012, 0]], { q: 1.5 });
+  }
+}
+
+/** One squeeze of the bulb and the puff of air into the cuff. */
+function cuffPump(v: Voice, t: number) {
+  v.noise(t, 500, [[0.05, 0.3], [0.2, 0.1], [0.26, 0]], { q: 1.2, to: 900 });
+  v.tone(t, 95, 0.1, 0.12, { to: 70 });
+}
+
+/** A happy cat: low pulses, fast, swelling with each breath. */
+function purrCycle(v: Voice, t: number): number {
+  for (let x = 0; x < 1.5; x += 0.042) {
+    const swell = 0.35 + 0.65 * Math.sin((Math.PI * x) / 1.5);
+    v.noise(t + x, 190, [[0.008, 0.5 * swell], [0.034, 0]], { q: 2.5 });
+    v.tone(t + x, 140, 0.03, 0.1 * swell, { type: 'triangle' });
+  }
+  return 1.7;
+}
+
+/** How loud each Korotkoff sound is as the cuff comes down. `p` runs from 0 at systolic to 1 at diastolic. */
+function korotkoff(v: Voice, t: number, p: number) {
+  if (p < 0.2) { // I: clear tapping
+    v.tone(t, 190, 0.06, 0.4, { to: 130 });
+    v.noise(t, 700, [[0.004, 0.45], [0.04, 0]], { q: 1.5 });
+  } else if (p < 0.45) { // II: softer, swishing
+    v.tone(t, 180, 0.06, 0.25, { to: 130 });
+    v.noise(t + 0.02, 520, [[0.03, 0.35], [0.14, 0]], { q: 2 });
+  } else if (p < 0.8) { // III: crisp and loud
+    v.tone(t, 210, 0.07, 0.55, { to: 140 });
+    v.noise(t, 800, [[0.004, 0.55], [0.05, 0]], { q: 1.5 });
+  } else { // IV: muffled, fading
+    v.tone(t, 150, 0.08, 0.3 * (1.3 - p), { to: 110, attack: 0.02 });
+  }
+}
+
 /** ---------- effects ---------- */
 
 function playSfx(v: Voice, t: number, s: Sfx, level: number) {
@@ -240,7 +293,29 @@ const LAYERS: ((v: Voice, t: number) => number)[] = [
   (v, t) => { [1319, 1568, 1760].forEach((f, i) => v.tone(t + i * 0.27, f, 0.2, 0.01)); return 1.6; },
 ];
 
-export function createAudio(): AudioAPI {
+/** Cuff pressure over one deflation, so the gauge on screen can follow the sound. */
+export interface Deflation { from: number; to: number; mmHgPerSecond: number; durationMs: number }
+export const DEFLATE_RATE = 6;
+export function deflationPlan(systolic: number, diastolic: number): Deflation {
+  const from = systolic + 20;
+  const to = Math.max(0, diastolic - 15);
+  return { from, to, mmHgPerSecond: DEFLATE_RATE, durationMs: ((from - to) / DEFLATE_RATE) * 1000 };
+}
+
+/** AudioAPI plus the instruments of the later stations. All are silent until unlock(). */
+export interface GameAudio extends AudioAPI {
+  hammer(): void;
+  /** Strikes the tuning fork; it rings for 8 s or until forkStop(). */
+  fork(): void; forkStop(): void;
+  velcro(): void;
+  pump(): void;
+  /** Lets the cuff down with a hiss. Korotkoff sounds are heard between systolic and diastolic. */
+  deflate(systolic: number, diastolic: number, bpm: number): Deflation;
+  stopDeflate(): void;
+  purr(): void; stopPurr(): void;
+}
+
+export function createAudio(): GameAudio {
   let ac: AudioContext | undefined;
   let master: GainNode;
   let noiseBuf: AudioBuffer;
@@ -248,6 +323,9 @@ export function createAudio(): AudioAPI {
   let monitor: Voice | undefined;
   let ausc: Voice | undefined;
   const layers: (Voice | undefined)[] = [];
+  let ringing: Voice | undefined;
+  let cuff: Voice | undefined;
+  let cat: Voice | undefined;
 
   const voice = (level = 1) => new Voice(ac!, master, noiseBuf, level);
 
@@ -289,7 +367,42 @@ export function createAudio(): AudioAPI {
     setTimeout(() => v.stop(), ms);
   }
 
+  function forkStop() { ringing?.stop(); ringing = undefined; }
+  function stopDeflate() { cuff?.stop(); cuff = undefined; }
+  function stopPurr() { cat?.stop(); cat = undefined; }
+
   return {
+    forkStop, stopDeflate, stopPurr,
+    hammer: () => oneShot(300, hammerTap),
+    velcro: () => oneShot(700, velcroRip),
+    pump: () => oneShot(500, cuffPump),
+    fork() {
+      if (!ac) return;
+      forkStop();
+      ringing = voice();
+      forkHum(ringing, ac.currentTime + 0.02);
+    },
+    deflate(systolic, diastolic, bpm) {
+      const plan = deflationPlan(systolic, diastolic);
+      if (!ac) return plan;
+      stopDeflate();
+      const v = (cuff = voice());
+      const start = ac.currentTime + 0.05;
+      const secs = plan.durationMs / 1000;
+      v.noise(start, 3200, [[0.1, 0.05], [secs - 0.1, 0.02], [secs, 0]], { q: 0.7, to: 2400 });
+      v.loop((t) => {
+        const pressure = plan.from - (t - start) * plan.mmHgPerSecond;
+        if (pressure <= systolic && pressure >= diastolic) korotkoff(v, t, (systolic - pressure) / Math.max(1, systolic - diastolic));
+        return beatLength(bpm);
+      });
+      return plan;
+    },
+    purr() {
+      if (!ac) return;
+      stopPurr();
+      const v = (cat = voice(0.7));
+      v.loop((t) => purrCycle(v, t));
+    },
     unlock,
     get muted() { return muted; },
     setMuted(b) {

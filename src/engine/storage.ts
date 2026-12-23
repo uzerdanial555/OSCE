@@ -1,6 +1,5 @@
 /** Progress kept on this device. Every access is guarded: private mode and full quotas must not break the game. */
 import type { Mode, Pose, Report, Station, Step, View } from '../types';
-import { START_POSE } from '.';
 import { isOffer } from './offers';
 
 const KEY = 'three-hearts-v1';
@@ -80,7 +79,7 @@ const first = <T>(v: T | T[] | undefined): T | undefined => (Array.isArray(v) ? 
 export function pickDrill(station: Station): Drill | null {
   const boxes = getBoxes(station.id);
   const weakSteps: Step[] = station.steps
-    .filter((s) => !isOffer(s) && boxes[s.id] !== undefined && boxes[s.id] <= 2)
+    .filter((s) => !isOffer(s) && !s.optional && boxes[s.id] !== undefined && boxes[s.id] <= 2)
     .sort((a, b) => boxes[a.id] - boxes[b.id])
     .slice(0, DRILL_SIZE);
   if (!weakSteps.length) return null;
@@ -90,7 +89,7 @@ export function pickDrill(station: Station): Drill | null {
   const at = Math.min(...weakSteps.map((s) => station.steps.indexOf(s)));
   const step = station.steps[at];
   const before = station.steps.slice(0, at).flatMap((s) => s.need);
-  const pose = first(step.need.find((m) => m.pose)?.pose) ?? [...before].reverse().find((m) => m.becomes)?.becomes ?? START_POSE[station.id];
+  const pose = first(step.need.find((m) => m.pose)?.pose) ?? [...before].reverse().find((m) => m.becomes)?.becomes ?? station.startPose;
   const view = first(step.need.find((m) => m.view)?.view);
   const exposed = before.some((m) => first(m.target) === 'gown');
   return { stationId: station.id, weak, startAt, exposed, pose, ...(view ? { view } : {}) };

@@ -12,7 +12,7 @@ const step = (id: string, section: number, need: Step['need'], extra: Partial<St
 
 const sides: Target[] = ['antUpperR', 'antUpperL', 'antLowerR', 'antLowerL'];
 const station: Station = {
-  id: 'resp', title: 't', tagline: 't', sections: [], cases: [], findingPool: [], diagnosisPool: [], parMs: 1,
+  id: 'resp', group: 'medical', short: 't', kit: [], startPose: 'supine', exposure: 'gown', title: 't', tagline: 't', sections: [], cases: [], findingPool: [], diagnosisPool: [], parMs: 1,
   steps: [
     step('wash', 0, [{ target: 'handrub' }]),
     step('intro', 0, [{ phrase: 'introduce' }], { critical: true }),

@@ -6,7 +6,9 @@ const c = (p: Omit<PatientCase, 'signs' | 'sounds' | 'notes'> & Partial<PatientC
 });
 
 export const cvs: Station = {
-  id: 'cvs', title: 'Cardiovascular', tagline: '31 steps. One heart to listen to, three to lose.', parMs: 6 * 60_000,
+  id: 'cvs', group: 'medical', short: 'Cardio', kit: ['look', 'hand', 'percuss', 'diaphragm', 'bell', 'move', 'hammer', 'torch'], startPose: 'supine', exposure: 'gown',
+  swipe: { prompt: 'To complete my examination, I would like to...' },
+  title: 'Cardiovascular', tagline: '31 steps. One heart to listen to, three to lose.', parMs: 6 * 60_000,
   sections: ['Set up', 'Hands and pulse', 'Face and neck', 'Feel the chest', 'Listen', 'Sit him up', 'Wrap up'],
   steps: [
     { id: 'wash1', no: '1', section: 0, critical: true, label: 'Washes hands', need: [{ target: 'handrub' }], nudge: 'Before you go near him…', tip: 'Hand rub first, every time.' },

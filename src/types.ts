@@ -126,7 +126,8 @@ export interface Step {
   nudge: string;               // first-level hint: hints at the region only
 }
 
-export interface Phrase { id: string; category: 'Talk' | 'Instruct' | 'Ask' | 'Offer'; text: string; reply: string; effect?: Breath | 'armsOut'; act?: Act; stations?: string[] }
+export interface Phrase { id: string; category: 'Talk' | 'Instruct' | 'Ask' | 'Offer'; text: string; reply: string; effect?: Breath | 'armsOut'; act?: Act; pose?: Pose; plain?: string; stations?: string[] }
+/** pose = he moves there when asked (the UI calls scene.setPose and sends a PoseAction). plain = neutral reply used on the manikin stations. */
 /** stations = station groups that see this phrase in the drawer; omitted = all. Drawers must stay the same across a whole group. */
 
 export type SoundId =
@@ -153,6 +154,7 @@ export interface PatientCase {
   reflexes?: Partial<Record<Target, 'absent' | 'normal' | 'brisk'>>; // tendon targets; default normal
   weak?: Partial<Record<Target, 0 | 1 | 2 | 3 | 4>>;                 // MRC power at joint targets; default 5
   moves?: Partial<Record<Act, string>>;                              // what an act shows, e.g. armsForward: 'The right arm drifts down and pronates.'
+  replies?: Record<string, string>;  // phrase id -> this patient's own answer, when it matters clinically
   bp?: { supine: [number, number, number]; standing: [number, number, number] }; // systolic, diastolic, HR
   findings: string[];          // correct findings to present, taken from the station's findingPool
 }
@@ -164,6 +166,7 @@ export interface Station {
   kit: Tool[];                 // always in the same order as Tool
   startPose: Pose;
   exposure: 'gown' | 'sleeves' | 'legs' | 'none'; // what dragging the gown does; 'legs' rolls it to the hip, shorts stay
+  fairOffers?: string[];       // offers that are sensible here though not on the sheet; never dealt as decoys
   manikin?: boolean;           // breast and hernia: plain skills-lab manikin, no character, no flirting
   swipe?: { prompt: string };  // false-free: omitted when the sheet has no offers
   title: string; tagline: string; sections: string[];
@@ -234,6 +237,8 @@ export interface Guide {
 /** Who plays the patient. 'regular' = the look that comes with the case. */
 export type CharacterId = 'regular' | 'vivian' | 'marcus' | 'mochi';
 
+export type ProfId = 'checks' | 'stripes' | 'redtie';
+
 /** ---------- scene ---------- */
 
 export interface PressInfo { tool: Exclude<Tool, 'move'>; target: Target; ctx: Context; screen: { x: number; y: number } }
@@ -265,6 +270,8 @@ export interface SceneAPI {
   setEnabled(b: boolean): void;                 // ignore input while a panel is open
   die(): Promise<void>;                         // cartoon: monitor flatlines, a little soul floats up
   revive(): Promise<void>;                      // defib jolt
+  cheer(level: 1 | 2 | 3, who?: ProfId): void;  // the professors at the back: nod, clap, jump
+  profPos(who: ProfId): { x: number; y: number; visible: boolean };
   screenPos(t: Target): { x: number; y: number; visible: boolean }; // client px; used by tests and FX
   start(): void; stop(): void; dispose(): void;
 }

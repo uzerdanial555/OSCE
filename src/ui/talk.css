@@ -1,0 +1,117 @@
+/* Talking stations. Rows: score, guide, the patient, what is being said, your cards. */
+#app:has(.talk) > .stage { position: fixed; left: 0; right: 0; top: var(--talk-top, 58px); height: var(--talk-height, 40dvh); }
+.talk { position: fixed; inset: 0; z-index: 20; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(120px, 1fr) auto auto auto; pointer-events: none; user-select: none; -webkit-user-select: none; }
+.talk > :not(.t-window) { pointer-events: auto; background: var(--night); }
+.talk .t-hud { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: calc(var(--safe-t) + 4px) calc(var(--safe-r) + 14px) 4px calc(var(--safe-l) + 10px); }
+.talk .tally { flex: 1; justify-content: center; }
+.t-guide { padding: 6px 14px; line-height: 1.3; }
+.talk .t-guide { background: var(--linen); color: var(--ink); }
+.t-guide > * { max-width: 760px; margin-inline: auto; }
+.easy .t-guide { border-left: 6px solid var(--rub); min-height: 112px; }
+.t-guide p { user-select: text; }
+.t-guide .g-step { display: flex; justify-content: space-between; gap: 12px; }
+.t-brief { display: flex; justify-content: space-between; gap: 12px; font-size: .9rem; }
+.t-amt { font-weight: 700; color: #14503A; white-space: nowrap; }
+
+/* the gap the patient is seen through */
+.t-window { position: relative; overflow: hidden; }
+.t-catch { position: absolute; inset: 8px; display: grid; place-items: end center; padding-bottom: 10px; border: 3px dashed transparent; border-radius: 18px; }
+.t-catch span { opacity: 0; padding: 4px 14px; border-radius: 4px; background: var(--rub); color: var(--ink); font: 700 1rem var(--display); }
+.dragging .t-window .t-catch { border-color: #F1F3EC88; }
+.t-window.over .t-catch { border-color: var(--rub); border-style: solid; }
+.t-window.over .t-catch span { opacity: 1; }
+.dragging:has(.t-bubble.held) .t-catch { border-color: transparent; }
+.t-pop { position: absolute; left: 50%; top: 16px; transform: translateX(-50%); font: 800 2rem var(--display); white-space: nowrap; text-shadow: 0 2px 0 var(--night), 0 0 10px var(--night); animation: rise 1.1s ease-out forwards; }
+.t-pop.hot { color: var(--rub); font-size: 2.5rem; }
+.t-pop.late { color: var(--gown); font-size: 1.4rem; }
+.t-pop.bad { color: #FF9CA2; font-size: 1.5rem; }
+.t-picture { position: absolute; right: 10px; bottom: 10px; width: clamp(116px, 32vw, 220px); padding: 6px; background: #fff; border-radius: 3px; transform: rotate(3deg); box-shadow: 0 6px 16px #0008; animation: drop .2s ease-out; }
+.t-picture svg { display: block; width: 100%; }
+
+/* what is being said */
+.t-lane { position: relative; z-index: 2; height: 138px; padding: 10px 12px 4px; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; gap: 5px; }
+.t-bubble { position: relative; width: min(100%, 620px); padding: 7px 14px 9px; border-radius: 14px; background: #fff; color: var(--ink); line-height: 1.32; }
+.t-bubble small { font-weight: 700; color: var(--soft); }
+.t-lane.him .t-bubble::before { content: ''; position: absolute; left: 50%; top: -9px; border: 10px solid transparent; border-top: 0; border-bottom-color: #fff; }
+.t-lane.him .t-bubble { animation: t-say .2s cubic-bezier(.3,1.5,.6,1); }
+.t-lane.you .t-bubble { background: var(--gown); border-bottom-right-radius: 3px; }
+.t-lane.you .t-bubble small { color: var(--ink); }
+.t-lane.tip .t-bubble { background: var(--linen); border-radius: 4px; }
+.t-lane.red .t-bubble { background: var(--linen); border-radius: 4px; border-left: 6px solid var(--red-pen); font-size: .9rem; }
+.t-lane.red .t-bubble small { color: var(--red-pen); }
+.t-lane.off { height: 0; padding: 0; }
+.t-bubble.loose { cursor: grab; touch-action: none; transition: transform .16s ease-out; box-shadow: 0 0 0 3px var(--rub); }
+.t-bubble.loose.held { transition: none; cursor: grabbing; z-index: 9; box-shadow: 0 12px 28px #000a; opacity: .94; }
+.t-note { max-width: 620px; font-size: .88rem; font-weight: 700; text-align: center; line-height: 1.25; }
+.t-note.ok { color: #7FE0AC; }
+.t-note.miss { color: #FF9CA2; }
+.t-go { min-height: 44px; padding: 0 22px; border: 0; border-radius: 10px; background: var(--rub); color: var(--ink); font: 800 1.05rem var(--display); }
+.t-lane.long { height: auto; min-height: 138px; }
+
+/* cards and trays share one box, so the patient never jumps */
+.t-dock { position: relative; z-index: 3; height: 164px; padding: 6px 12px; display: grid; gap: 8px; justify-content: center; }
+.t-dock.hand { grid-template: repeat(2, 1fr) / repeat(3, minmax(0, 200px)); }
+.t-dock.dealt .t-card { animation: t-deal .22s ease-out backwards; }
+.t-dock.dealt .t-card:nth-child(n+3) { animation-delay: .04s; }
+.t-card { position: relative; display: grid; place-items: center; min-width: 0; padding: 6px 8px; border: 0; border-radius: 8px; background: var(--linen); color: var(--ink); font: 600 .98rem/1.15 var(--display); text-align: center; hyphens: auto; overflow-wrap: anywhere; box-shadow: 0 4px 10px #0007, inset 0 0 0 1.5px #fff; transform: rotate(var(--lean, 0deg)); transition: transform .16s ease-out; touch-action: none; cursor: grab; }
+.t-card::before { content: ''; position: absolute; left: 10px; right: 10px; top: 5px; height: 2px; background: var(--red-pen); opacity: .55; }
+@media (hover: hover) { .t-card:hover { transform: rotate(0) translateY(-5px); } }
+.t-card[aria-pressed='true'] { transform: translateY(-7px); background: var(--gown); }
+.t-card.held { transition: none; z-index: 9; cursor: grabbing; box-shadow: 0 16px 30px #000a; }
+.t-card.pulse { outline-offset: 0; }
+.t-empty { grid-column: 1 / -1; align-self: center; text-align: center; }
+.t-dock.trays { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow: column; grid-auto-columns: minmax(0, 200px); grid-template-columns: none; padding-block: 14px 10px; }
+.t-dock.trays.n4 { grid-auto-flow: row; grid-template: repeat(2, 1fr) / repeat(2, minmax(0, 200px)); padding-block: 6px; }
+.t-tray { position: relative; min-width: 0; display: grid; place-items: center; padding: 14px 6px 6px; border: 3px solid #4E7A72; border-top: 0; border-radius: 4px 4px 14px 14px; background: linear-gradient(#071519, var(--curtain) 26px); font: 600 1rem/1.15 var(--display); transition: transform .14s, border-color .14s; }
+.t-tray::before { content: ''; position: absolute; left: -9px; right: -9px; top: -3px; height: 7px; border-radius: 4px; background: #4E7A72; }
+.t-tray.over { transform: scale(1.05); border-color: var(--rub); }
+.t-tray.over::before { background: var(--rub); }
+.t-tray.gulp { animation: t-gulp .3s; }
+.t-tray .ico { position: absolute; right: 6px; bottom: 6px; width: 34px; height: 34px; stroke-width: 3.4; animation: t-say .2s; }
+.t-tray.good .ico { color: #7FE0AC; }
+.t-tray.bad .ico { color: #FF9CA2; }
+.t-acts { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 150px); justify-content: center; gap: 6px; padding: 6px 12px calc(var(--safe-b) + 10px); }
+.t-acts .act { min-height: 46px; font-size: .85rem; gap: 4px; padding: 0 4px; }
+.t-acts .act .ico { width: 20px; height: 20px; }
+@media (max-width: 599px) { .t-acts .act { flex-direction: column; gap: 1px; line-height: 1.1; min-height: 50px; } }
+.t-acts .act:disabled { opacity: .4; cursor: default; }
+.t-acts .act.over { border-color: var(--rub); background: #35565A; }
+.talk > .t-notes { position: absolute; z-index: 12; left: 50%; bottom: calc(var(--safe-b) + 66px); transform: translateX(-50%); width: min(100% - 24px, 520px); display: grid; gap: 6px; padding: 14px 16px; border: 0; border-radius: 4px; background: repeating-linear-gradient(var(--linen) 0 27px, #B9D2E4 27px 28px); color: var(--ink); text-align: left; box-shadow: 0 16px 36px #000b; }
+.t-notes strong { font: 800 1.15rem var(--display); }
+.t-notes small { color: var(--soft); }
+
+/* the end of the station */
+.t-dock.panel { height: auto; min-height: 120px; align-content: center; grid-template-columns: minmax(0, 620px); padding-bottom: calc(var(--safe-b) + 14px); color: var(--ink); }
+.t-dock.panel:not(.confirm, .stopped) + .t-acts { display: none; }
+.talk .t-dock.sum { gap: 7px; }
+.talk:has(.t-dock.sum) .t-lane { height: auto; padding-bottom: 6px; }
+.t-card.wide { min-height: 52px; padding: 10px 14px 8px; place-items: center start; text-align: left; font: 400 .92rem/1.28 var(--text); hyphens: none; }
+.t-card.wide em { display: none; margin-top: 2px; font: 700 .85rem var(--text); }
+.t-card.wide[aria-pressed='true'] { transform: none; }
+.t-card.wide[aria-pressed='true'] em { display: block; }
+.t-paper { padding: 14px 16px; border-radius: 4px; background: var(--linen); display: grid; gap: 6px; }
+.t-paper ul { padding-left: 18px; }
+.t-paper .ok { color: var(--green-pen); }
+.t-paper .miss { color: var(--red-pen); }
+
+@media (min-width: 1000px) {
+  .t-dock { height: 132px; }
+  .t-dock.hand { grid-template: 1fr / repeat(6, 156px); gap: 10px; align-items: end; padding-top: 12px; }
+  .t-dock.hand .t-card { height: 100%; }
+  .t-dock.trays.n4 { grid-auto-flow: column; grid-template: none; padding-block: 14px 10px; }
+  .t-lane { height: 118px; }
+  .t-lane.long { min-height: 118px; }
+  .t-lane.you { flex-direction: row; justify-content: center; }
+  .t-lane.you .t-bubble { width: min(100%, 560px); }
+  .easy .t-guide { min-height: 84px; }
+}
+@media (max-height: 700px) and (max-width: 999px) {
+  .t-dock { height: 128px; }
+  .t-lane { height: 118px; }
+  .easy .t-guide { min-height: 0; }
+  .easy .t-guide .g-how { display: none; }
+}
+@keyframes t-say { from { transform: scale(.7); opacity: 0; } }
+@keyframes t-deal { from { transform: translateY(40px) rotate(8deg); opacity: 0; } }
+@keyframes t-gulp { 40% { transform: scale(1.09, .9); } 70% { transform: scale(.97, 1.05); } }
+@media (prefers-reduced-motion: reduce) { .t-card, .t-tray, .t-bubble { transition: none !important; } .t-pop { animation: none !important; } }

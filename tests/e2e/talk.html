@@ -1,0 +1,24 @@
+<!doctype html>
+<!-- Plays one talking station outside the app: /tests/e2e/talk.html?s=badl&case=badl-tan&mode=ward&who=mochi -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Talking station</title><link rel="icon" href="data:,"></head>
+<body><div id="app"><main class="stage"><canvas></canvas></main></div>
+<script type="module">
+import '/src/ui/style.css';
+import '@fontsource/bricolage-grotesque/600.css'; import '@fontsource/bricolage-grotesque/800.css';
+import '@fontsource/atkinson-hyperlegible/400.css'; import '@fontsource/atkinson-hyperlegible/700.css';
+import { createScene } from '/src/scene/index.ts';
+import { createAudio } from '/src/audio/index.ts';
+import { setCast } from '/src/ui/cast.ts';
+import { asPatient } from '/src/engine/talk.ts';
+import { talkRound, TALKS } from '/src/ui/talk.ts';
+const q = new URLSearchParams(location.search), app = document.getElementById('app');
+const station = TALKS.find((t) => t.id === (q.get('s') ?? 'badl')), caseId = q.get('case') ?? station.cases[0].id, who = q.get('who') ?? 'regular';
+setCast(who);
+const scene = createScene(document.querySelector('canvas')), audio = createAudio();
+audio.setMuted(true);
+scene.load(asPatient(station, caseId), who);
+scene.start();
+const round = talkRound({ station, caseId, mode: q.get('mode') ?? 'ward', scene, audio, say: () => {}, leave: () => {}, done: (r) => { window.__report = r; round.el.remove(); } });
+app.append(round.el);
+Object.assign(window, { __station: station, __case: station.cases.find((c) => c.id === caseId), __round: round });
+</script></body></html>

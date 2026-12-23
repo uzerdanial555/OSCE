@@ -12,7 +12,9 @@ const sit = { pose: 'sitForward' as const };
 const zones = (p: [Target, Target][]) => p.flat();
 
 export const resp: Station = {
-  id: 'resp', title: 'Respiratory', tagline: '30 steps. Compare left with right, or it does not count.', parMs: 6 * 60_000,
+  id: 'resp', group: 'medical', short: 'Resp', kit: ['look', 'hand', 'percuss', 'diaphragm', 'bell', 'move', 'torch', 'tape'], startPose: 'supine', exposure: 'gown',
+  swipe: { prompt: 'To complete my examination, I would like to...' },
+  title: 'Respiratory', tagline: '30 steps. Compare left with right, or it does not count.', parMs: 6 * 60_000,
   sections: ['Set up', 'Hands and pulse', 'Face and neck', 'Front of the chest', 'Back of the chest', 'Wrap up'],
   steps: [
     { id: 'wash1', no: '1', section: 0, critical: true, label: 'Washes hands', need: [{ target: 'handrub' }], nudge: 'Before you go near him…', tip: 'Hand rub first, every time.' },

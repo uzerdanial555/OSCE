@@ -1,6 +1,6 @@
 /** Rules engine for Three Hearts. Pure: no DOM, no timers; time comes from `now`. */
 import type {
-  Action, ActResult, BodyAction, Context, Guide, Match, Mode, PatientCase, Pose, Report,
+  Action, ActResult, BodyAction, Context, Guide, Match, Mode, PatientCase, Report,
   Station, Step, Target, UnsafeCode,
 } from '../types';
 import { isOffer } from './offers';
@@ -13,8 +13,6 @@ export const MAX_HEARTS = 3;
 export const EXAM_MS = 8 * 60 * 1000;
 export const TENDER_MS = 1600;
 export const SKIP_POINTS = 25;
-/** Backrest position each station starts in; the scene should be set to this after load(). */
-export const START_POSE: Record<Station['id'], Pose> = { cvs: 'supine', resp: 'supine', abdo: 'semi' };
 
 export interface EngineOptions {
   station: Station; patient: PatientCase; mode: Mode;
@@ -30,7 +28,7 @@ export interface EngineState {
   ms: number; msLeft: number | null;
   dead: boolean; timeUp: boolean; over: boolean;
   washed: boolean; introduced: boolean;
-  /** examination steps still to do, offers not counted */
+  /** examination steps still to do, offers and optional steps not counted */
   stepsLeft: number;
   /** true once the swipe round has begun: the clock is stopped and only offers count */
   offering: boolean;
@@ -56,11 +54,20 @@ const UNSAFE_MESSAGE: Record<UnsafeCode, string> = {
   touchBeforeIntro: 'You touched the patient before introducing yourself.',
   exposeBeforeIntro: 'You pulled the gown before introducing yourself.',
   bothCarotids: 'Never press both carotids at once.',
+  noStandby: 'You asked him to stand and balance from across the room. Be beside him first.',
+  sharpBeforeAsk: 'You produced a pin without explaining it first.',
   pressedTender: 'You pressed hard on a tender spot.',
   palpateNoPainAsk: 'You pressed on the abdomen without asking about pain.',
 };
 
 const ABDO_REGIONS: Target[] = ['rhc', 'epigastric', 'lhc', 'lumbarR', 'umbilical', 'lumbarL', 'rif', 'suprapubic', 'lif'];
+
+/** Phrases that put him on his feet with his balance at stake. */
+const STANDBY_PHRASES = ['romberg', 'walkForMe', 'tandemWalk'];
+const STANDBY_VIEWS = ['front', 'side', 'behind'];
+const TOUCHLESS: string[] = ['handrub', 'clock', 'pillowHands', 'fieldUR', 'fieldUL', 'fieldLR', 'fieldLL'];
+/** Saying these (or cleaning your hands) never means you have moved on from the examination so far. */
+const ASIDES = ['comfortable', 'askPain', 'thank'];
 
 const list = <T>(v: T | T[] | undefined): T[] | undefined => (v === undefined ? undefined : Array.isArray(v) ? v : [v]);
 const fits = <T>(want: T | T[] | undefined, got: T | undefined): boolean => {
@@ -70,7 +77,8 @@ const fits = <T>(want: T | T[] | undefined, got: T | undefined): boolean => {
 
 type Fit = 'no' | 'full' | 'short' | 'ctx';
 
-/** How well one action satisfies one Match. 'short' = right thing, not held long enough; 'ctx' = wrong position. */
+/** How well one action satisfies one Match. 'short' = right thing, not finished (too brief, not wiggled,
+ *  not taken through every point); 'ctx' = right thing, wrong position or instruction. */
 function fit(m: Match, a: Action): Fit {
   let short = false;
   if (a.kind === 'speech') {
@@ -80,26 +88,42 @@ function fit(m: Match, a: Action): Fit {
   } else {
     if (m.phrase !== undefined || m.becomes !== undefined) return 'no';
     if (!fits(m.tool, a.tool)) return 'no';
-    if (a.gesture === 'link' && (m.to !== undefined || list(m.gesture)?.includes('link'))) {
-      const forward = fits(m.target, a.target) && fits(m.to, a.to);
-      const back = fits(m.target, a.to) && fits(m.to, a.target);
-      if (!forward && !back) return 'no';
+    if (m.through) {
+      // a sweep: where it starts and ends matters less than what it passes over
+      const path = a.path ?? [a.target, ...(a.to ? [a.to] : [])];
+      if (!['drag', 'link', 'wiggle'].includes(a.gesture) || !path.some((t) => m.through!.includes(t))) return 'no';
+      if (!m.through.every((t) => path.includes(t))) short = true;
     } else {
-      if (!fits(m.target, a.target) || m.to !== undefined) return 'no';
-    }
-    if (!fits(m.gesture, a.gesture)) {
-      // a released-too-early hold arrives as a tap
-      if (a.gesture === 'tap' && list(m.gesture)?.includes('hold')) short = true;
-      else return 'no';
+      if (a.gesture === 'link' && (m.to !== undefined || list(m.gesture)?.includes('link'))) {
+        const forward = fits(m.target, a.target) && fits(m.to, a.to);
+        const back = fits(m.target, a.to) && fits(m.to, a.target);
+        if (!forward && !back) return 'no';
+      } else if (!fits(m.target, a.target) || m.to !== undefined) return 'no';
+      if (!fits(m.gesture, a.gesture)) {
+        // a released-too-early hold arrives as a tap; a half-hearted wiggle as something simpler
+        if (a.gesture === 'tap' && list(m.gesture)?.includes('hold')) short = true;
+        else if (a.gesture !== 'link' && list(m.gesture)?.includes('wiggle')) short = true;
+        else return 'no';
+      }
     }
     if (m.dir !== undefined && m.dir !== a.dir) return 'no';
     if (m.minMs !== undefined && a.ms < m.minMs) short = true;
   }
   const c = a.ctx;
-  if (!fits(m.view, c.view) || !fits(m.pose, c.pose) || !fits(m.breath, c.breath)) return 'ctx';
+  if (!fits(m.view, c.view) || !fits(m.pose, c.pose) || !fits(m.breath, c.breath) || !fits(m.act, c.act)) return 'ctx';
   if (m.armsOut !== undefined && m.armsOut !== c.armsOut) return 'ctx';
   return short ? 'short' : 'full';
 }
+
+/** Every complete way of earning a step. */
+const waysOf = (s: Step): Match[][] => [s.need, ...(s.alt ?? [])];
+const targetsOf = (m: Match): Target[] =>
+  m.phrase !== undefined || m.becomes !== undefined ? [] : [...(list(m.target) ?? []), ...(list(m.to) ?? [])];
+/** The side-to-side pairs that apply to one way: those whose two sides it examines. Indices into step.pairs. */
+const pairsOf = (s: Step, way: Match[]): number[] => {
+  const named = new Set(way.flatMap(targetsOf));
+  return (s.pairs ?? []).flatMap(([l, r], i) => (named.has(l) && named.has(r) ? [i] : []));
+};
 
 interface Progress { needs: Set<number>; sides: Set<Target>; pairs: Set<number>; prev: Target | null }
 
@@ -112,7 +136,7 @@ export function createEngine(o: EngineOptions): Engine {
   const late: string[] = [];
   const unsafe: Report['unsafe'] = [];
   const onceFired = new Set<UnsafeCode>();
-  const progress = new Map<string, Progress>();
+  const progress = new Map<string, Progress[]>(); // per step, one per way
   const hinted = new Map<string, number>();
 
   let score = 0, combo = 1, bestCombo = 1, maxSection = 0, fumbles = 0, strays = 0;
@@ -124,17 +148,20 @@ export function createEngine(o: EngineOptions): Engine {
   const offerSteps = station.steps.filter(isOffer);
   const offerId = (s: Step) => s.need[0].phrase!;
   const examSteps = station.steps.filter((s) => !isOffer(s));
+  /** what completion is measured on */
+  const required = examSteps.filter((s) => !s.optional);
   // last known state of the patient, so guide() can put the easiest part first
-  let here: Pick<Context, 'pose' | 'breath' | 'armsOut'> = { pose: START_POSE[station.id], breath: 'normal', armsOut: false };
+  let here: Pick<Context, 'pose' | 'breath' | 'armsOut' | 'act'> = { pose: station.startPose, breath: 'normal', armsOut: false };
 
   // flags already earned by seeded steps (only the first step of each kind counts)
   const seededBy = (pred: (m: Match) => boolean) => {
-    const first = station.steps.find((s) => s.need.some(pred));
+    const first = station.steps.find((s) => waysOf(s).some((w) => w.some(pred)));
     return !!first && seeded.has(first.id);
   };
   let washed = seededBy((m) => !!list(m.target)?.includes('handrub'));
   let introduced = seededBy((m) => m.phrase === 'introduce');
   let askedPain = seededBy((m) => m.phrase === 'askPain');
+  let explainedPin = seededBy((m) => m.phrase === 'explainPin');
 
   const ms = () => (offeringAt ?? endedAt ?? now()) - start;
   const timeUp = () => mode === 'exam' && ms() >= EXAM_MS;
@@ -147,16 +174,20 @@ export function createEngine(o: EngineOptions): Engine {
   });
 
   function checkUnsafe(a: Action): UnsafeCode | null {
+    if (a.kind === 'speech') {
+      return STANDBY_PHRASES.includes(a.phrase) && !STANDBY_VIEWS.includes(a.ctx.view) ? 'noStandby' : null;
+    }
     if (a.kind !== 'body') return null;
     const { tool, target, to, gesture } = a;
     const once = (code: UnsafeCode) => (onceFired.has(code) ? null : (onceFired.add(code), code));
     if (target === 'gown') return gesture === 'drag' && !introduced ? 'exposeBeforeIntro' : null;
-    if (target === 'handrub' || tool === 'look') return null;
+    if (TOUCHLESS.includes(target) || tool === 'look' || tool === 'torch') return null;
     const carotids = [target, to];
     if (tool === 'hand' && gesture === 'link' && carotids.includes('carotidR') && carotids.includes('carotidL')) return 'bothCarotids';
     let code: UnsafeCode | null = null;
     if (!washed) code = once('touchBeforeWash');
     if (!code && !introduced) code = once('touchBeforeIntro');
+    if (!code && tool === 'pin' && !explainedPin) code = once('sharpBeforeAsk');
     if (code) return code;
     if (tool === 'hand' && gesture === 'hold' && target === patient.tender && a.ms >= TENDER_MS) return 'pressedTender';
     if (station.id === 'abdo' && !askedPain && (tool === 'hand' || tool === 'percuss') && ABDO_REGIONS.includes(target)) {
@@ -171,30 +202,41 @@ export function createEngine(o: EngineOptions): Engine {
     return text === undefined ? {} : { sign: text };
   }
 
+  const progressOf = (s: Step): Progress[] => {
+    let p = progress.get(s.id);
+    if (!p) progress.set(s.id, (p = waysOf(s).map(() => ({ needs: new Set(), sides: new Set(), pairs: new Set(), prev: null }))));
+    return p;
+  };
+
   /** Records this action against one unfinished, unblocked step. */
   function advance(s: Step, a: Action): { matched: boolean; fresh: boolean; complete: boolean } {
-    let p = progress.get(s.id);
-    if (!p) progress.set(s.id, (p = { needs: new Set(), sides: new Set(), pairs: new Set(), prev: null }));
-    const hits = s.need.flatMap((m, i) => (fit(m, a) === 'full' ? [i] : []));
-    const matched = hits.length > 0;
-    let fresh = false;
-    // a bed position already reached counts, so parts can be done in any order
-    if (matched) s.need.forEach((m, i) => { if (m.becomes === a.ctx.pose && !hits.includes(i)) hits.push(i); });
-    for (const i of hits) if (!p.needs.has(i)) { p.needs.add(i); fresh = true; }
-    // any other body action breaks a side-to-side comparison; talking does not
-    if (s.pairs && a.kind === 'body') {
-      if (matched) {
-        const here = a.target;
-        s.pairs.forEach(([l, r], i) => {
-          if (here !== l && here !== r) return;
-          if (!p.sides.has(here)) { p.sides.add(here); fresh = true; }
-          const partner = here === l ? r : l;
-          if (p.prev === partner && !p.pairs.has(i)) { p.pairs.add(i); fresh = true; }
-        });
-        p.prev = here;
-      } else p.prev = null;
-    }
-    const complete = matched && p.needs.size === s.need.length && p.pairs.size === (s.pairs?.length ?? 0);
+    let matched = false, fresh = false, complete = false;
+    waysOf(s).forEach((way, w) => {
+      const p = progressOf(s)[w];
+      const hits = way.flatMap((m, i) => (fit(m, a) === 'full' ? [i] : []));
+      const hit = hits.length > 0;
+      const active = pairsOf(s, way);
+      // a bed position already reached counts, so parts can be done in any order
+      if (hit) way.forEach((m, i) => { if (m.becomes === a.ctx.pose && !hits.includes(i)) hits.push(i); });
+      for (const i of hits) if (!p.needs.has(i)) { p.needs.add(i); fresh = true; }
+      // any other body action breaks a side-to-side comparison; talking does not
+      if (active.length && a.kind === 'body') {
+        if (hit) {
+          const side = a.target;
+          for (const i of active) {
+            const [l, r] = s.pairs![i];
+            if (side !== l && side !== r) continue;
+            if (!p.sides.has(side)) { p.sides.add(side); fresh = true; }
+            if (p.prev === (side === l ? r : l) && !p.pairs.has(i)) { p.pairs.add(i); fresh = true; }
+          }
+          p.prev = side;
+        } else p.prev = null;
+      }
+      if (hit) {
+        matched = true;
+        if (p.needs.size === way.length && active.every((i) => p.pairs.has(i))) complete = true;
+      }
+    });
     return { matched, fresh, complete };
   }
 
@@ -202,7 +244,7 @@ export function createEngine(o: EngineOptions): Engine {
     const offer = a.kind === 'speech' && a.phrase.startsWith('offer');
     // in the swipe round only offers count, and neither hearts nor the clock matter
     if (endedAt !== null || (offeringAt !== null ? !offer : dead() || over())) return result('neutral');
-    here = { pose: a.kind === 'pose' ? a.pose : a.ctx.pose, breath: a.ctx.breath, armsOut: a.ctx.armsOut };
+    here = { pose: a.kind === 'pose' ? a.pose : a.ctx.pose, breath: a.ctx.breath, armsOut: a.ctx.armsOut, act: a.ctx.act };
     // the gown only moves when dragged
     if (a.kind === 'body' && a.target === 'gown' && a.gesture !== 'drag') return result('neutral');
 
@@ -211,10 +253,11 @@ export function createEngine(o: EngineOptions): Engine {
     if (a.kind === 'body' && a.target === 'handrub') washed = true;
     if (a.kind === 'speech' && a.phrase === 'introduce') introduced = true;
     if (a.kind === 'speech' && a.phrase === 'askPain') askedPain = true;
+    if (a.kind === 'speech' && a.phrase === 'explainPin') explainedPin = true;
 
     if (code) {
       // an unsafe act earns no credit and breaks any comparison in progress
-      for (const p of progress.values()) p.prev = null;
+      for (const ways of progress.values()) for (const p of ways) p.prev = null;
       combo = 1;
       if (mode !== 'practice') hearts = Math.max(0, hearts - 1);
       unsafe.push({ code, message: UNSAFE_MESSAGE[code] });
@@ -225,10 +268,9 @@ export function createEngine(o: EngineOptions): Engine {
     let fresh = false, repeat = false, wrongCtx: Step | undefined, short: Step | undefined, locked: Step | undefined;
     // `done` is only updated after the loop, so one action cannot unlock and finish a later step
     for (const s of station.steps) {
-      const fits_ = s.need.map((m) => fit(m, a));
+      const fits_ = waysOf(s).flat().map((m) => fit(m, a));
       if (done.has(s.id)) {
         if (fits_.includes('full')) repeat = true;
-        if (s.pairs && a.kind === 'body') progress.delete(s.id);
         continue;
       }
       if (blocked(s)) {
@@ -249,7 +291,8 @@ export function createEngine(o: EngineOptions): Engine {
       for (const s of completed) {
         done.add(s.id);
         order.push(s.id);
-        if (s.section < reached && !isOffer(s)) {
+        const outside = isOffer(s) || s.optional;
+        if (s.section < reached && !outside) {
           late.push(s.id);
           points += 50;
           combo = 1;
@@ -259,8 +302,8 @@ export function createEngine(o: EngineOptions): Engine {
           bestCombo = Math.max(bestCombo, combo);
           combo = Math.min(5, combo + 1);
         }
-        // asking after comfort or pain, or washing again, never means he has moved on
-        if (!isOffer(s) && !['comfort', 'askPain', 'wash2'].includes(s.id)) maxSection = Math.max(maxSection, s.section);
+        const aside = s.need.every((m) => ASIDES.includes(m.phrase ?? '') || !!list(m.target)?.includes('handrub'));
+        if (!outside && !aside) maxSection = Math.max(maxSection, s.section);
       }
       score += points;
       return result(inFlow ? 'step' : 'outOfFlow', { stepId: completed[0].id, points, ...sign(a) });
@@ -273,7 +316,12 @@ export function createEngine(o: EngineOptions): Engine {
       return result('notYet', { stepId: s.id, message });
     };
     if (repeat) return result('repeat', sign(a));
-    if (short) return notYet(short, 'Hold it for longer.');
+    if (short) {
+      const parts = waysOf(short).flat();
+      const unfinished = parts.some((m) => m.through) ? 'Take it through every point.'
+        : parts.some((m) => list(m.gesture)?.includes('wiggle')) ? 'Move it back and forth.' : 'Hold it for longer.';
+      return notYet(short, unfinished);
+    }
     if (locked && a.kind !== 'pose') return notYet(locked, 'Something else comes first.');
     if (wrongCtx) return notYet(wrongCtx, 'Right idea. Check the position and instructions.');
 
@@ -288,9 +336,7 @@ export function createEngine(o: EngineOptions): Engine {
 
   function hint(): Hint | null {
     if (mode === 'exam' || endedAt !== null || offeringAt !== null || dead()) return null;
-    const open = examSteps
-      .filter((s) => !done.has(s.id) && !blocked(s))
-      .sort((x, y) => x.section - y.section);
+    const open = openSteps().sort((x, y) => x.section - y.section);
     const s = open.find((x) => x.section >= maxSection) ?? open[0];
     if (!s) return null;
     const used = hinted.get(s.id) ?? 0;
@@ -303,53 +349,78 @@ export function createEngine(o: EngineOptions): Engine {
     return { stepId: s.id, level, text: level === 1 ? s.nudge : s.tip, score };
   }
 
+  /** Unfinished steps that can be done now: required ones, or the optional ones once those run out. */
+  function openSteps(): Step[] {
+    const open = examSteps.filter((s) => !done.has(s.id) && !blocked(s));
+    const must = open.filter((s) => !s.optional);
+    return must.length ? must : open;
+  }
+
   /** How many things have to change before this part can be done. */
   const changes = (m: Match) =>
-    Number(!fits(m.pose, here.pose)) + Number(!fits(m.breath, here.breath)) + Number(m.armsOut !== undefined && m.armsOut !== here.armsOut);
+    Number(!fits(m.pose, here.pose)) + Number(!fits(m.breath, here.breath)) + Number(!fits(m.act, here.act)) +
+    Number(m.armsOut !== undefined && m.armsOut !== here.armsOut) + Number(m.becomes !== undefined && m.becomes !== here.pose);
 
-  function remainingParts(s: Step): Match[] {
-    const p = progress.get(s.id);
-    const paired = new Set((s.pairs ?? []).flat());
-    const sidesOf = (m: Match) => (list(m.target) ?? []).filter((t) => paired.has(t));
-    let parts = s.need.filter((m, i) => !p?.needs.has(i) && !sidesOf(m).length);
-    // a bed position already reached is credited with the next part, so do not ask for it
-    if (parts.length > 1 || paired.size) parts = parts.filter((m) => m.becomes !== here.pose);
-    parts = parts.map((m) => (list(m.target)?.includes('gown') ? { ...m, gesture: 'drag' as const } : m));
-
-    let partner: Match | undefined;
+  function remainingParts(s: Step, w: number): Match[] {
+    const way = waysOf(s)[w];
+    const p = progressOf(s)[w];
+    const active = pairsOf(s, way);
+    const paired = new Set(active.flatMap((i) => s.pairs![i]));
+    const sidesOf = (m: Match) => targetsOf(m).filter((t) => paired.has(t));
+    const unmet = way.filter((_, i) => !p.needs.has(i));
+    let parts = unmet.filter((m) => !sidesOf(m).length);
     // a need may name both sides of a pair, or there may be one need per side
     const sideMatch = (t: Target): Match | undefined => {
-      const m = s.need.find((n) => sidesOf(n).includes(t));
+      const m = way.find((n) => sidesOf(n).includes(t));
       return m && { ...m, target: t };
     };
-    (s.pairs ?? []).forEach(([l, r], i) => {
-      if (p?.pairs.has(i)) return;
-      const next = p?.prev === l ? r : p?.prev === r ? l : undefined;
+    let partner: Match | undefined;
+    for (const i of active) {
+      if (p.pairs.has(i)) continue;
+      const [l, r] = s.pairs![i];
+      const next = p.prev === l ? r : p.prev === r ? l : undefined;
       if (next) partner = sideMatch(next);
       else parts.push(...[sideMatch(l), sideMatch(r)].filter((m): m is Match => !!m));
-    });
+    }
+    if (!parts.length && !partner) parts = unmet;
+    // a bed position already reached is credited with the next part, so do not ask for it
+    if (parts.length > 1 || partner) parts = parts.filter((m) => m.becomes !== here.pose);
+    parts = parts.map((m) => (list(m.target)?.includes('gown') ? { ...m, gesture: 'drag' as const } : m));
     parts.sort((x, y) => changes(x) - changes(y));
     return partner ? [partner, ...parts] : parts;
   }
 
+  /** The way already under way, otherwise the one needing the least change. */
+  function bestWay(s: Step): Match[] {
+    const p = progressOf(s);
+    const started = p.flatMap((x, w) => (x.needs.size || x.sides.size ? [w] : []));
+    const ways = (started.length ? started : p.map((_, w) => w)).map((w) => remainingParts(s, w));
+    const cost = (parts: Match[]) => parts.reduce((n, m) => n + changes(m), 0) * 100 + parts.length;
+    return ways.reduce((best, x) => (cost(x) < cost(best) ? x : best));
+  }
+
+  /** A pin is only safe once explained, so say that first. */
+  const withExplanation = (parts: Match[]): Match[] =>
+    !explainedPin && parts[0] && list(parts[0].tool)?.includes('pin') ? [{ phrase: 'explainPin' }, ...parts] : parts;
+
   function guide(): Guide | null {
     if (endedAt !== null) return null;
-    const step = examSteps.find((s) => !done.has(s.id) && !blocked(s));
+    const step = openSteps()[0];
     if (!step) return null;
-    const inSection = examSteps.filter((s) => s.section === step.section);
+    const inSection = examSteps.filter((s) => s.section === step.section && (step.optional || !s.optional));
     return {
-      step, remaining: remainingParts(step), section: step.section,
+      step, remaining: withExplanation(bestWay(step)), section: step.section,
       sectionDone: inSection.filter((s) => done.has(s.id)).length, sectionTotal: inSection.length,
     };
   }
 
   function finish(findings?: string[], diagnosis?: string): Report {
     endedAt ??= now();
-    const graded = station.steps.filter((s) => !seeded.has(s.id));
+    const graded = station.steps.filter((s) => !seeded.has(s.id) && !s.optional);
     const missed = graded.filter((s) => !done.has(s.id));
     const n = order.length;
     const ratio = (x: number, y: number) => (y === 0 ? 0 : x / y);
-    const completion = ratio(n, graded.length);
+    const completion = ratio(graded.length - missed.length, graded.length);
     const technique = ratio(n, n + fumbles + unsafe.length);
     const flow = ratio(n - late.length, n);
     const comfort = Math.max(0, 1 - 0.2 * unsafe.length - 0.02 * strays);
@@ -419,7 +490,7 @@ export function createEngine(o: EngineOptions): Engine {
         score, combo, hearts, done: [...order], seeded: [...seeded],
         ms: ms(), msLeft: mode === 'exam' ? Math.max(0, EXAM_MS - ms()) : null,
         dead: dead(), timeUp: timeUp(), over: over(), washed, introduced,
-        stepsLeft: examSteps.filter((s) => !done.has(s.id)).length,
+        stepsLeft: required.filter((s) => !done.has(s.id)).length,
         offering: offeringAt !== null,
         offersMade: offerSteps.filter((s) => done.has(s.id) && !seeded.has(s.id)).map(offerId),
         offersWanted: offerSteps.filter((s) => !seeded.has(s.id)).map(offerId),
