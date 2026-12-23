@@ -85,6 +85,7 @@ export function createScene(canvas: HTMLCanvasElement): SceneAPI {
       ((handlers[k] ??= []) as (typeof fn)[]).push(fn);
       return () => {};
     },
+    cheer() {}, profPos: () => ({ x: 0, y: 0, visible: false }),
     load(_c: PatientCase) { Object.assign(ctx, { view: 'side', pose: 'supine', breath: 'normal', exposed: false, armsOut: false }); draw(); },
     setTool(t) { tool = t; },
     setView(v) { ctx.view = v; emit('view', v); },

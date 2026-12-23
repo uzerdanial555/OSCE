@@ -54,7 +54,7 @@ export function march(f: Sdf, x: number, y: number, z: number, dx: number, dy: n
 type V3 = [number, number, number];
 
 /** Global coarseness: normals come from the field itself, so shading stays smooth on a light mesh. */
-const COARSE = 1.38;
+const COARSE = 1.44;
 
 export function mesh(f: Sdf, min: V3, max: V3, size: number, paint?: Paint): BufferGeometry {
   const cell = size * COARSE;

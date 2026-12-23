@@ -1,8 +1,9 @@
 /** The 3D bedside: implements SceneAPI. Owns rendering, posing and turning touches into BodyActions. */
 import { Fog, Mesh, MeshBasicMaterial, NeutralToneMapping, Object3D, PCFShadowMap, PerspectiveCamera, PMREMGenerator, Raycaster, Scene, SphereGeometry, Color, BackSide, Vector2, Vector3, WebGLRenderer } from 'three';
-import type { BodyAction, Context, PatientCase, Pose, Reaction, SceneAPI, SceneEvents, Target, Tool } from '../types';
+import type { BodyAction, CharacterId, Context, PatientCase, Pose, Reaction, SceneAPI, SceneEvents, Target, Tool } from '../types';
 import { clamp } from './sdf';
 import { Patient, type Part } from './patient';
+import { Professors, type ProfId } from './profs';
 import { GuideRings, MoveGuide, Props, Soul } from './props';
 import { framing, Rig } from './views';
 import { Ward } from './ward';
@@ -19,21 +20,21 @@ for (const t of ['face', 'eyes', 'mouth', 'parotidR', 'parotidL', 'neck', 'trach
 for (const t of ['shinR', 'shinL']) FAMILY[t] = 'legs';
 const family = (t: Target) => FAMILY[t] ?? (t === 'gown' || t === 'handrub' ? t : 'trunk');
 
-export function createScene(canvas: HTMLCanvasElement): SceneAPI & { /** test helpers: advance the simulation without drawing; what a press at this client point would report */ settle(seconds: number): void; probe(x: number, y: number, tool: PressTool): Target | null; stats(): { calls: number; triangles: number; ratio: number } } {
+export function createScene(canvas: HTMLCanvasElement): SceneAPI & { /** test helpers: advance the simulation without drawing; what a press at this client point would report */ settle(seconds: number): void; probe(x: number, y: number, tool: PressTool): Target | null; cheer(level: 1 | 2 | 3, who?: ProfId): void; profPos(who: ProfId): { x: number; y: number; visible: boolean }; stats(): { calls: number; triangles: number; ratio: number } } {
   const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = PCFShadowMap; renderer.toneMapping = NeutralToneMapping; renderer.toneMappingExposure = 1.05;
   let ratio = Math.min(window.devicePixelRatio || 1, 2); renderer.setPixelRatio(ratio);
   canvas.style.touchAction = 'none'; canvas.style.userSelect = 'none';
-  const scene = new Scene(); scene.background = new Color('#0B1F24'); scene.fog = new Fog('#0B1F24', 4.2, 9);
+  const scene = new Scene(); scene.background = new Color('#33231F'); scene.fog = new Fog('#4A3026', 4.6, 10);
   const camera = new PerspectiveCamera(32, 1, 0.05, 20); scene.add(camera);
-  const rig = new Rig(camera), ward = new Ward(), props = new Props(), arrows = new MoveGuide(), rings = new GuideRings(), soul = new Soul();
-  scene.add(ward.group, props.group, rings.group, soul.group); camera.add(arrows.group);
+  const rig = new Rig(camera), ward = new Ward(), props = new Props(), arrows = new MoveGuide(), rings = new GuideRings(), soul = new Soul(), profs = new Professors();
+  scene.add(ward.group, props.group, rings.group, soul.group, profs.group); camera.add(arrows.group);
 
   // A tiny softbox room gives the vinyl its highlights.
   {
-    const env = new Scene(), pm = new PMREMGenerator(renderer), room = new Mesh(new SphereGeometry(8, 16, 12), new MeshBasicMaterial({ color: '#2C4348', side: BackSide })); env.add(room);
+    const env = new Scene(), pm = new PMREMGenerator(renderer), room = new Mesh(new SphereGeometry(8, 16, 12), new MeshBasicMaterial({ color: '#5A4638', side: BackSide })); env.add(room);
     const lamp = (c: string, k: number, x: number, y: number, z: number, r: number) => { const m = new Mesh(new SphereGeometry(r, 16, 12), new MeshBasicMaterial({ color: new Color(c).multiplyScalar(k) })); m.position.set(x, y, z); env.add(m); };
-    lamp('#FFE9C8', 7, -1.5, 5, 1.5, 1.5); lamp('#9FD0EE', 3.5, 5, 1.6, -2, 1.1); lamp('#FFD2B0', 2, -4, 1, 4, 1.1);
+    lamp('#FFE9C8', 7, -1.5, 5, 1.5, 1.5); lamp('#FFC48A', 3.5, 5, 1.6, -2, 1.1); lamp('#FFD2B0', 2, -4, 1, 4, 1.1);
     const rt = pm.fromScene(env, 0.05); scene.environment = rt.texture; scene.environmentIntensity = 0.55; pm.dispose();
     env.traverse((o) => { const m = o as Mesh; if (m.isMesh) { m.geometry.dispose(); (m.material as MeshBasicMaterial).dispose(); } });
   }
@@ -219,6 +220,8 @@ export function createScene(canvas: HTMLCanvasElement): SceneAPI & { /** test he
     const blocked = (p: Vector3, r: number) => { rel.copy(p).sub(rig.goalPos); const t = rel.dot(seg); return t < len * 0.96 && rel.addScaledVector(seg, -t).length() < r + Math.max(0, -t) * 2; };
     for (const c of ward.clutter) c.o.visible = !blocked(c.p, c.r) && !(c.p.x > 0.5 && rig.goalPos.x > 0.7);
     ward.window.visible = rig.goalPos.x < 1.2; ward.near[0].visible = camera.position.x > -2.2; ward.near[1].visible = camera.position.z < 2.5;
+    profs.group.visible = ['side', 'foot', 'footLow'].includes(ctx.view) && rig.goalPos.z > -0.4 && rig.goalPos.x < 0.7;
+    profs.gather(ctx.view, W < H);
     const away = rig.goalPos.z < -0.6 || rig.goalPos.x > 0.6; ward.fill.intensity += ((away ? 2.8 : 1) - ward.fill.intensity) * 0.15;
     ward.fill.position.copy(camera.position); ward.fill.position.y += 1.2; ward.fill.target = ward.spot.target;
     const d = new Vector3(-0.72, 0.95, 0.98); ward.dispenser.visible = ctx.view === 'side' || ctx.view === 'foot' || !blocked(d, 0.4);
@@ -261,8 +264,8 @@ export function createScene(canvas: HTMLCanvasElement): SceneAPI & { /** test he
     if (ctx.exposed && p.gownOff > 0.93 && !ward.folded.visible) ward.popFolded(true);
     const shot = framing(ctx.view, ctx.pose, p, W < H, ctx.exposed); if (dead) shot.pts.push(p.headWorld.add(new Vector3(0, 0.62, 0)));
     rig.aim(shot, dt, cut || still); cut = false; hideClutter();
-    flash = Math.max(0, flash - dt * 2.2); const gloom = dead ? 0.5 : 1; ward.spot.intensity += (44 * gloom - ward.spot.intensity) * (1 - Math.exp(-dt * 4)); ward.hemi.intensity = 0.95 * (dead ? 0.8 : 1) + (still ? 0 : flash * 2.5);
-    props.update(dt); rings.update(dt, still);
+    flash = Math.max(0, flash - dt * 2.2); const gloom = dead ? 0.5 : 1; ward.spot.intensity += (42 * gloom - ward.spot.intensity) * (1 - Math.exp(-dt * 4)); ward.hemi.intensity = 1.0 * (dead ? 0.8 : 1) + (still ? 0 : flash * 2.5);
+    profs.update(dt, camera.position, still); props.update(dt); rings.update(dt, still);
     if (--guideTick <= 0) { guideTick = 4; placeRings(); }
     const hh = 2 * Math.tan((camera.fov * Math.PI) / 360), q = press;
     let dir: { x: number; y: number } | null = null; if (q?.axis === 'x') dir = { x: Math.sign(q.cx - q.x), y: 0 }; else if (q?.axis === 'y') dir = { x: 0, y: -Math.sign(q.cy - q.y) };
@@ -280,20 +283,20 @@ export function createScene(canvas: HTMLCanvasElement): SceneAPI & { /** test he
   const api: ReturnType<typeof createScene> = {
     ctx,
     on(k, fn) { listeners[k].add(fn); return () => { listeners[k].delete(fn); }; },
-    load(c) {
+    load(c, who: CharacterId = 'regular') {
       abort(); for (const t of timers) clearTimeout(t); timers.clear();
       if (patient) { scene.remove(patient.group); patient.dispose(); }
-      theCase = c; patient = new Patient(c); patient.reduced = still; scene.add(patient.group);
+      theCase = c; patient = new Patient(c, who); patient.reduced = still; scene.add(patient.group);
       Object.assign(ctx, { view: 'side', pose: 'supine', breath: 'normal', exposed: false, armsOut: false } satisfies Context);
       dead = false; breathLeft = armsLeft = talkLeft = idle = 0; guide = null; guideMove = null; soul.hide(); ward.popFolded(false); ward.hr = c.heartRate; ward.irregular = !!c.irregular; ward.flat = false;
       applyPose('supine', true); step(0.016); emit('view', 'side');
     },
-    setTool(t) { if (t === tool) return; abort(); tool = t; props.set(t); palms = t === 'look' ? 0 : 4; props.hide(); if (mouse.over) hoverMouse(); },
-    setView(v) { abort(); ctx.view = v; refreshArms(); props.hide(); emit('view', v); },
-    setPose(p) { abort(); applyPose(p); },
+    setTool(t) { if (t === tool) return; abort(); idle = 0; tool = t; props.set(t); palms = t === 'look' ? 0 : 4; props.hide(); if (mouse.over) hoverMouse(); },
+    setView(v) { abort(); idle = Math.min(idle, 2); ctx.view = v; refreshArms(); props.hide(); emit('view', v); },
+    setPose(p) { abort(); idle = 0; applyPose(p); },
     setExposed,
     applyEffect(e) { if (e === 'armsOut') { ctx.armsOut = true; armsLeft = 20; refreshArms(); } else { ctx.breath = e; breathLeft = e === 'normal' ? 0 : 12; } idle = 0; },
-    react(r: Reaction) { idle = 0; if (r === 'talk') talkLeft = 1.5; else patient?.setReaction(r, r === 'sigh' ? 1.8 : 1.4); },
+    react(r: Reaction) { idle = 0; if (r === 'talk') { talkLeft = 1.5; if (Math.random() < 0.3) later(() => patient?.wink(), 700); } else patient?.setReaction(r, r === 'sigh' ? 1.8 : 1.4); },
     setGuide(t, m) { guide = t && t.length ? [...t] : null; guideMove = m ?? null; guideTick = 0; },
     setEnabled(b) { enabled = b; if (!b) abort(); },
     die() { abort(); dead = true; ward.flat = true; if (patient) soul.rise(patient.headWorld); return new Promise((res) => later(res, 2600)); },
@@ -302,6 +305,8 @@ export function createScene(canvas: HTMLCanvasElement): SceneAPI & { /** test he
       return new Promise((res) => { later(() => { dead = false; ward.flat = false; flash = 0.6; patient?.setReaction('shock', 0.9); patient?.jolt(); }, 420); later(() => patient?.setReaction('relief', 1.4), 1350); later(res, 1700); });
     },
     screenPos,
+    cheer(level, who) { profs.cheer(level, who); },
+    profPos(who) { const p = profs.all.find((q) => q.id === who)!, r = canvas.getBoundingClientRect(), s = project(p.mouthWorld); return { x: r.left + (s.x / W) * r.width, y: r.top + (s.y / H) * r.height, visible: s.ok && profs.group.visible }; },
     start() { if (raf) return; last = performance.now(); raf = requestAnimationFrame(frame); },
     stop() { cancelAnimationFrame(raf); raf = 0; },
     stats: () => ({ calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, ratio }),

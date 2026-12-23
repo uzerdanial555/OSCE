@@ -1,4 +1,6 @@
 /** Tiny DOM helpers. */
+import { voice } from './cast';
+
 export type Kid = Node | string | number | false | null | undefined;
 
 export function h<K extends keyof HTMLElementTagNameMap>(
@@ -13,7 +15,7 @@ export function h<K extends keyof HTMLElementTagNameMap>(
     else if (k === 'class') el.className = String(v);
     else el.setAttribute(k, v === true ? '' : String(v));
   }
-  for (const kid of kids.flat()) if (kid !== false && kid !== null && kid !== undefined) el.append(kid instanceof Node ? kid : String(kid));
+  for (const kid of kids.flat()) if (kid !== false && kid !== null && kid !== undefined) el.append(kid instanceof Node ? kid : voice(String(kid)));
   return el;
 }
 

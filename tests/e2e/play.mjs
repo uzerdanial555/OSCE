@@ -1,7 +1,7 @@
 // Plays full stations on Easy with real pointer input, doing only what the on-screen guide says.
 // Usage: npm run dev -- --port 5199, then: node tests/e2e/play.mjs [station] [width] [height]
 import { chromium } from 'playwright-core';
-const [station = 'cvs', W = '390', H = '844'] = process.argv.slice(2);
+const [station = 'cvs', W = '390', H = '844', who = 'regular'] = process.argv.slice(2);
 const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const page = await browser.newPage({ viewport: { width: +W, height: +H } });
 const errors = [];
@@ -13,7 +13,7 @@ const pos = (t) => page.evaluate((t) => window.__scene.screenPos(t), t);
 const KEY = { look: 1, hand: 2, percuss: 3, diaphragm: 4, bell: 5, move: 6 };
 const shot = (n) => page.screenshot({ path: `shots/${station}-${W}-${n}.png` });
 await page.goto('http://localhost:5199/');
-await page.click(`[data-station=${station}]`); await page.click('[data-level=practice]'); await page.click('[data-begin]');
+await page.click(`[data-station=${station}]`); await page.click('[data-level=practice]'); await page.click(`[data-who=${who}]`); await shot(`card-${who}`); await page.click('[data-begin]');
 if (await page.$('.coach')) await page.click('text=Skip');
 await wait(2500);
 const T0 = Date.now();
@@ -25,6 +25,7 @@ for (;;) {
   if (tries > 3) { stuck = g; await shot('stuck'); break; }
   if (tries) console.log('  retry', g.id, g.todo.text);
   const { todo, match } = g; n++;
+  if (n % 6 === 0) await shot(`${who}-${n}`);
   console.log(((Date.now()-T0)/1000).toFixed(0)+'s', g.id, todo.text.slice(0,80));
   if (todo.speak) { await page.click('[data-act=speak]').catch(() => page.keyboard.press('s')); await page.click(`[data-phrase=${todo.speak}]`); await wait(300); continue; }
   if (todo.move) {

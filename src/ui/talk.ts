@@ -107,6 +107,8 @@ export function talkRound(o: TalkRoundOptions): { el: HTMLElement; stop(): void 
   // ---------- dragging: any paper, any set of landing places ----------
   function grab(paper: HTMLElement, zones: () => Zone[], up?: () => void) {
     let from: { x: number; y: number; at: number } | null = null;
+    // an answer is wide: shrink it so the trays stay readable underneath
+    const [small, big] = paper.classList.contains('t-bubble') ? [0.5, 0.7] : [0.82, 1.04];
     let moved = false, lastX = 0, tilt = 0, over: Zone | undefined;
     const find = (x: number, y: number, dy: number) => zones().find((z) => {
       const r = z.el.getBoundingClientRect();
@@ -128,7 +130,7 @@ export function talkRound(o: TalkRoundOptions): { el: HTMLElement; stop(): void 
       tilt = tilt * 0.8 + Math.max(-16, Math.min(16, (e.clientX - lastX) * 1.2)) * 0.2;
       lastX = e.clientX;
       const z = find(e.clientX, e.clientY, dy);
-      paper.style.transform = `translate(${dx}px, ${dy - 14}px) rotate(${tilt}deg) scale(${z ? 0.82 : 1.04})`;
+      paper.style.transform = `translate(${dx}px, ${dy - 14}px) rotate(${tilt}deg) scale(${z ? small : big})`;
       mark(z);
     });
     const letGo = (e: PointerEvent, cancel: boolean) => {

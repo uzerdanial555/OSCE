@@ -1,4 +1,5 @@
 /** The examiner's mark sheet: ticks, red-pen misses, a stamped grade. */
+import { prof, PROF_NAME } from './profs';
 import type { PatientCase, Report, Station } from '../types';
 import { h, icon } from './dom';
 
@@ -28,6 +29,7 @@ export function debrief(
     })));
   });
 
+  const note = prof(r.grade, performance.now());
   const f = r.findings;
   const lines = (title: string, items: string[], cls: string) =>
     items.length ? [h('h4', {}, title), h('ul', { class: `found ${cls}` }, ...items.map((x) => h('li', {}, x)))] : [];
@@ -40,6 +42,7 @@ export function debrief(
         h('p', { class: 'total' }, h('b', { 'data-total': true }, String(r.score)), ' points')),
       h('span', { class: `stamp g-${r.grade}`, role: 'img', 'aria-label': `Grade ${r.grade}` }, r.grade)),
     h('p', { class: 'verdict' }, verdict),
+    note ? h('p', { class: 'prof-note' }, h('img', { src: `/patients/prof-${note.who}.png`, alt: '', width: '52', height: '52' }), h('span', {}, h('b', {}, `${PROF_NAME[note.who]}: `), note.line)) : null,
     h('dl', { class: 'stats' },
       ...([['Completion', pct(r.completion)], ['Technique', pct(r.technique)], ['Flow', pct(r.flow)], ['Comfort', pct(r.comfort)],
         ['Best combo', `×${r.bestCombo}`], ['Time', `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`]] as const)

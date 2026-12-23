@@ -68,3 +68,7 @@ Contract: src/types.ts. Groups on the ward board: Medical (cvs, resp, abdo, thyr
 - Breast and hernia use a plain grey-green skills-lab manikin with moulded, featureless training surfaces and shorts. No character, no flirting, clinical tone. The character picker is hidden there.
 - Talking stations: topic cards fan out face up, mixed with decoys. Drag a card onto the patient to ask it; he answers aloud in a speech bubble; then drop his answer in the right tray (Independent / Assistance / Dependent and so on). Order is soft. Same hearts, hints and grades. Rude or irrelevant cards cost combo.
 - The first screen stays "Which system today?", grouped, short and scannable on a phone.
+
+## Ward and professors (added on request)
+Warm golden-evening ward. Three cartoon professors at the back (checks, stripes, redtie) encourage the student through scene.cheer and slips in src/ui/profs.ts. They never flirt, hint or scold. They stay in every station, manikin ones included.
+Phrases may carry `pose` (he moves there) and `plain` (manikin wording); cases may carry `replies`.

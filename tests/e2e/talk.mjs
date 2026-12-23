@@ -12,6 +12,8 @@ const page = await browser.newPage({ viewport: { width: +W, height: +H } });
 page.on('pageerror', (e) => fail(e.message));
 page.on('console', (m) => m.type() === 'error' && fail(m.text()));
 const wait = (ms) => page.waitForTimeout(ms);
+// software rendering is slow, so the 3D scene only runs while something is worth looking at
+const live = async (on) => { await page.evaluate((on) => (on ? window.__scene.start() : window.__scene.stop()), on); if (on) await wait(500); };
 const shot = (n) => page.screenshot({ path: `${out}/${W}-${n}.png` });
 const start = async (query) => { await page.goto(`http://localhost:${port}/tests/e2e/talk.html?${query}`); await page.waitForSelector('.t-card'); await wait(1800); };
 const mid = async (sel) => { const b = await page.locator(sel).first().boundingBox(); if (!b) throw new Error(`no ${sel}`); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; };
@@ -34,7 +36,7 @@ const audit = async (where) => {
     const bad = [], win = document.querySelector('.t-window').getBoundingClientRect(), can = document.querySelector('canvas').getBoundingClientRect();
     if (Math.abs(win.top - can.top) > 2 || Math.abs(win.height - can.height) > 2) bad.push('canvas and window differ');
     if (win.height < innerHeight * 0.3) bad.push(`patient only gets ${Math.round(win.height)} px`);
-    for (const e of document.querySelectorAll('.t-card, .t-tray, .t-bubble, .act, .t-note')) {
+    for (const e of document.querySelectorAll('.t-card:not(.held), .t-tray, .t-bubble, .act, .t-note')) {
       const r = e.getBoundingClientRect(); if (!r.height) continue;
       const name = `${e.className} "${e.textContent.slice(0, 24)}"`;
       if (r.top < win.bottom - 14 && r.bottom > win.top) bad.push(`${name} covers the patient`);
@@ -64,9 +66,10 @@ async function walk(id, mode, extra = '') {
     if (!g.id) { fail(`${id}: nothing useful in hand`); break; }
     await drag(`[data-card="${g.id}"]`, '.t-window', n === 1 ? `${id}-${mode}-drag` : null);
     await audit(`${id} ${g.id}`);
-    if (n === 2) await shot(`${id}-${mode}-mid`);
+    if (n === 2) { await shot(`${id}-${mode}-mid`); await live(false); }
   }
-  await page.click('[data-act=finish]'); await wait(150); await shot(`${id}-${mode}-confirm`);
+  await live(true);
+  await page.click('[data-act=finish]'); await wait(300); await shot(`${id}-${mode}-confirm`);
   await page.click('[data-done]'); await wait(500); await shot(`${id}-${mode}-sum`);
   const i = await page.evaluate(() => [...document.querySelectorAll('[data-option]')].findIndex((e) => e.dataset.option === window.__case.summary.right));
   await page.locator('[data-option]').nth(i).click(); await wait(200); await shot(`${id}-${mode}-sum2`);

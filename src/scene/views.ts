@@ -26,10 +26,10 @@ export function framing(view: View, pose: Pose, p: Patient, tall: boolean, expos
   const face = () => { const h = p.headWorld; return [h.clone().add(v(0.12, 0.14, 0)), h.clone().add(v(-0.12, -0.12, 0)), h.clone().add(v(0, 0.1, -0.1))]; };
   const big = p.look.distended; // see over a swollen belly, not into it
   switch (view) {
-    case 'side': return { dir: tall ? v(-0.5, 0.84, 0.95) : v(-1, 0.62, 0.36), pts: [...face(), bed(-0.1, 0.86), bed(tall ? 0.18 : 0.38, 0.7), v(-0.74, 1.14, 0.98), v(-0.74, 0.9, 0.98), ...(exposed ? [bed(0.36, 0.95)] : [])] };
-    case 'foot': return { dir: v(-0.14, 0.66, 1), pts: [...face(), T(-0.2, 0.45, 0), T(0.2, 0.45, 0), bed(-0.3, 0.5), bed(0.3, 0.5), v(-0.74, 1.12, 0.98)] };
+    case 'side': return { dir: tall ? v(-0.5, 0.58, 0.95) : v(-1, 0.42, 0.4), pts: [...face(), bed(-0.1, 0.86), bed(tall ? 0.18 : 0.38, 0.7), v(-0.74, 1.14, 0.98), v(-0.74, 0.9, 0.98), ...(exposed ? [bed(0.36, 0.95)] : []), v(tall ? 0.8 : 0.35, 1.44, -1.55)] };
+    case 'foot': return { dir: v(-0.14, pose === 'supine' ? 0.5 + p.look.distended * 0.35 : 0.5, 1), pts: [...face(), T(-0.2, 0.45, 0), T(0.2, 0.45, 0), bed(-0.3, 0.5), bed(0.3, 0.5), v(-0.74, 1.12, 0.98), v(-0.6, 1.44, -1.9)] };
     case 'footLow': return { dir: v(-0.06, pose === 'supine' ? 0.42 + big * 0.4 : 0.3, 1), pts: [...face(), T(-0.26, 0.45, 0), T(0.26, 0.45, 0), T(-0.2, 0, 0.1), T(0.2, 0, 0.1)] };
-    case 'kneel': return { dir: tall ? v(-0.7, 0.78 + big * 0.5, 0.55).lerp(N, pose === 'leftLateral' ? 0.9 : 0) : v(-1, 0.92 + big * 0.75, 0.45).lerp(N, pose === 'leftLateral' ? 0.9 : 0), pts: [...face(), T(-0.16, 0.05, 0.05), T(0.14, 0.03, 0.08), T(0.16, 0.3, 0.05)] };
+    case 'kneel': return { dir: tall ? v(-0.7, 0.78 + big * 0.5, 0.55).lerp(N, pose === 'leftLateral' ? 0.9 : 0) : v(-1, 0.92 + big * 0.75 + p.look.curves * 0.3, 0.45).lerp(N, pose === 'leftLateral' ? 0.9 : 0), pts: [...face(), T(-0.16, 0.05, 0.05), T(0.14, 0.03, 0.08), T(0.16, 0.3, 0.05)] };
     case 'head': return { dir: N.clone().addScaledVector(U, -0.42).add(v(-0.08, lateral ? 0.4 : 0.06, 0)), pts: [T(-0.15, 0.74, 0.06), T(0.15, 0.74, 0.06), T(0, 0.93, 0.04), T(0, 0.52, 0.06)] };
     case 'hands': {
       const pts: Vector3[] = [];

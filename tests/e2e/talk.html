@@ -20,5 +20,5 @@ scene.load(asPatient(station, caseId), who);
 scene.start();
 const round = talkRound({ station, caseId, mode: q.get('mode') ?? 'ward', scene, audio, say: () => {}, leave: () => {}, done: (r) => { window.__report = r; round.el.remove(); } });
 app.append(round.el);
-Object.assign(window, { __station: station, __case: station.cases.find((c) => c.id === caseId), __round: round });
+Object.assign(window, { __scene: scene, __station: station, __case: station.cases.find((c) => c.id === caseId), __round: round });
 </script></body></html>

@@ -13,6 +13,9 @@
 .t-brief { display: flex; justify-content: space-between; gap: 12px; font-size: .9rem; }
 .t-amt { font-weight: 700; color: #14503A; white-space: nowrap; }
 
+/* named rows: hiding one must not shift the rest */
+.t-hud { grid-row: 1; } .t-guide { grid-row: 2; } .t-window { grid-row: 3; } .t-lane { grid-row: 4; } .t-dock { grid-row: 5; } .t-acts { grid-row: 6; }
+
 /* the gap the patient is seen through */
 .t-window { position: relative; overflow: hidden; }
 .t-catch { position: absolute; inset: 8px; display: grid; place-items: end center; padding-bottom: 10px; border: 3px dashed transparent; border-radius: 18px; }
@@ -48,12 +51,15 @@
 .t-go { min-height: 44px; padding: 0 22px; border: 0; border-radius: 10px; background: var(--rub); color: var(--ink); font: 800 1.05rem var(--display); }
 .t-lane.long { height: auto; min-height: 138px; }
 
+/* a held answer passes over the trays */
+.talk:has(.t-bubble.loose) .t-lane { z-index: 4; }
+
 /* cards and trays share one box, so the patient never jumps */
 .t-dock { position: relative; z-index: 3; height: 164px; padding: 6px 12px; display: grid; gap: 8px; justify-content: center; }
 .t-dock.hand { grid-template: repeat(2, 1fr) / repeat(3, minmax(0, 200px)); }
 .t-dock.dealt .t-card { animation: t-deal .22s ease-out backwards; }
 .t-dock.dealt .t-card:nth-child(n+3) { animation-delay: .04s; }
-.t-card { position: relative; display: grid; place-items: center; min-width: 0; padding: 6px 8px; border: 0; border-radius: 8px; background: var(--linen); color: var(--ink); font: 600 .98rem/1.15 var(--display); text-align: center; hyphens: auto; overflow-wrap: anywhere; box-shadow: 0 4px 10px #0007, inset 0 0 0 1.5px #fff; transform: rotate(var(--lean, 0deg)); transition: transform .16s ease-out; touch-action: none; cursor: grab; }
+.t-card { position: relative; display: grid; place-items: center; min-width: 0; padding: 6px 4px; border: 0; border-radius: 8px; background: var(--linen); color: var(--ink); font: 600 .94rem/1.15 var(--display); text-align: center; overflow-wrap: break-word; box-shadow: 0 4px 10px #0007, inset 0 0 0 1.5px #fff; transform: rotate(var(--lean, 0deg)); transition: transform .16s ease-out; touch-action: none; cursor: grab; }
 .t-card::before { content: ''; position: absolute; left: 10px; right: 10px; top: 5px; height: 2px; background: var(--red-pen); opacity: .55; }
 @media (hover: hover) { .t-card:hover { transform: rotate(0) translateY(-5px); } }
 .t-card[aria-pressed='true'] { transform: translateY(-7px); background: var(--gown); }
@@ -85,10 +91,14 @@
 .t-dock.panel:not(.confirm, .stopped) + .t-acts { display: none; }
 .talk .t-dock.sum { gap: 7px; }
 .talk:has(.t-dock.sum) .t-lane { height: auto; padding-bottom: 6px; }
-.t-card.wide { min-height: 52px; padding: 10px 14px 8px; place-items: center start; text-align: left; font: 400 .92rem/1.28 var(--text); hyphens: none; }
+.t-card.wide { min-height: 52px; padding: 10px 14px 8px; place-items: center start; text-align: left; font: 400 .92rem/1.28 var(--text); }
+.t-card.wide:not(.held) { transform: none; }
 .t-card.wide em { display: none; margin-top: 2px; font: 700 .85rem var(--text); }
-.t-card.wide[aria-pressed='true'] { transform: none; }
 .t-card.wide[aria-pressed='true'] em { display: block; }
+/* ink buttons vanish on the night background */
+.talk .btn { color: var(--ink); }
+.talk .btn.primary { background: var(--rub); border-color: var(--rub); }
+.talk .btn.alarm { color: #fff; }
 .t-paper { padding: 14px 16px; border-radius: 4px; background: var(--linen); display: grid; gap: 6px; }
 .t-paper ul { padding-left: 18px; }
 .t-paper .ok { color: var(--green-pen); }
@@ -97,7 +107,7 @@
 @media (min-width: 1000px) {
   .t-dock { height: 132px; }
   .t-dock.hand { grid-template: 1fr / repeat(6, 156px); gap: 10px; align-items: end; padding-top: 12px; }
-  .t-dock.hand .t-card { height: 100%; }
+  .t-dock.hand .t-card { height: 100%; font-size: 1.05rem; padding: 8px; }
   .t-dock.trays.n4 { grid-auto-flow: column; grid-template: none; padding-block: 14px 10px; }
   .t-lane { height: 118px; }
   .t-lane.long { min-height: 118px; }
