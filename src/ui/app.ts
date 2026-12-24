@@ -9,6 +9,7 @@ import type {
 import { board } from './board';
 import { CAST, cast, reply, setCast, voice } from './cast';
 import { bpFor, createCuff } from './cuff';
+import { hasVoices, hushVoice, loadVoices, sayAloud, unlockVoices } from './voices';
 import { flirt, resetFlirt } from './flirt';
 import { ACT_POSE, actOf, drawerFor, TOOL_NAME, weakSide } from './kit';
 import { prof, PROF_NAME, resetProfs, type Moment } from './profs';
@@ -30,8 +31,8 @@ const TENDON = /^(biceps|triceps|supinator|patella|achilles)/;
 const READING = /\d+\/\d+ mmHg/;
 const CRUMB = 'three-hearts-ui';
 
-interface Prefs { level: Level; muted: boolean; coached: boolean; who: CharacterId; flirty: boolean }
-const prefs: Prefs = { level: 'practice', muted: false, coached: false, who: 'regular', flirty: true };
+interface Prefs { level: Level; muted: boolean; coached: boolean; who: CharacterId; flirty: boolean; voices: boolean }
+const prefs: Prefs = { level: 'practice', muted: false, coached: false, who: 'regular', flirty: true, voices: true };
 try { Object.assign(prefs, JSON.parse(localStorage.getItem(CRUMB) ?? '{}')); } catch { /* optional */ }
 setCast(prefs.who);
 const keep = () => { try { localStorage.setItem(CRUMB, JSON.stringify(prefs)); } catch { /* optional */ } };
@@ -68,6 +69,8 @@ export async function startApp(root: HTMLElement): Promise<void> {
     return;
   }
   audio.setMuted(prefs.muted);
+  void loadVoices();
+  addEventListener('pointerdown', unlockVoices, { passive: true });
   scene.setStation({ exposure: STATIONS[0].exposure });
   scene.load(STATIONS[0].cases[0]);
   const cuff = createCuff(stage, audio);
@@ -125,6 +128,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
   };
   function toggleMute() {
     audio.setMuted(!audio.muted);
+    if (audio.muted) hushVoice();
     prefs.muted = audio.muted;
     keep();
     for (const b of root.querySelectorAll('[data-mute]')) {
@@ -215,7 +219,10 @@ export async function startApp(root: HTMLElement): Promise<void> {
           h('p', { class: 'blurb' }, cast().blurb),
           h('label', { class: 'flirty' },
             h('input', { type: 'checkbox', checked: prefs.flirty, onchange: (e: Event) => { prefs.flirty = (e.target as HTMLInputElement).checked; keep(); } }),
-            h('span', {}, 'Patient flirts back'))),
+            h('span', {}, 'Patient flirts back')),
+          hasVoices() ? h('label', { class: 'flirty' },
+            h('input', { type: 'checkbox', checked: prefs.voices, onchange: (e: Event) => { prefs.voices = (e.target as HTMLInputElement).checked; if (!prefs.voices) hushVoice(); keep(); } }),
+            h('span', {}, 'Voices')) : null),
         h('p', { class: 'rules' }, rules),
         h('div', { class: 'row' },
           h('button', { type: 'button', class: 'btn', onclick: () => (drill ? home() : level(station)) }, 'Back'),
@@ -493,6 +500,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
       const sound = resolveSound(run.patient, p);
       cuff.cancel(); hush();
       audio.stopMonitor();
+      hushVoice(); // nobody talks over a stethoscope
       audio.auscultate(sound ?? 'silence', { bpm: run.patient.heartRate, irregular: run.patient.irregular, rr: run.patient.respRate, bell: p.tool === 'bell' });
     }
     if (p.tool === 'percuss') return;
@@ -562,6 +570,11 @@ export async function startApp(root: HTMLElement): Promise<void> {
     setTimeout(() => el.remove(), ms);
     say(text);
   }
+  /** The patient says it: bubble, and voice when there is a recording. The manikin has none. */
+  function utter(text: string, ms: number) {
+    slip('bubble', text, ms);
+    if (prefs.voices && !audio.muted && !run?.station.manikin && !press) void sayAloud(prefs.who, voice(text));
+  }
   /** One of the professors at the back says something kind. */
   function pep(m: Moment, delay = 500) {
     if (quiet()) return;
@@ -576,6 +589,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
       while (slips.children.length > 2) slips.firstElementChild!.remove();
       setTimeout(() => el.remove(), 4200);
       say(`${PROF_NAME[p.who]}: ${p.line}`);
+      if (prefs.voices && !audio.muted && !press) void sayAloud(p.who, p.line);
     }, delay);
   }
   /** The patient tries their luck. Waits a beat so it never covers a clinical sign for long. */
@@ -587,7 +601,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
     setTimeout(() => {
       if (run !== who || !run?.engine || run.engine.state.dead || press) return;
       scene.react('talk'); purr();
-      slip('bubble', line, Math.max(3800, line.length * 75));
+      utter(line, Math.max(3800, line.length * 75));
     }, delay);
   }
   function pop(kind: string, text: string) {
@@ -698,7 +712,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
     if (!run) return;
     refreshGuide();
     scene.react('talk');
-    slip('bubble', reply(p, run.patient, run.station.manikin), 3800);
+    utter(reply(p, run.patient, run.station.manikin), 3800);
     if (p.id === 'introduce') chat('greet', 4000); else if (p.id === 'thank' || (p.id === 'comfortable' && run.engine!.state.stepsLeft < 3)) chat('bye', 4000);
     if (p.id === 'comfortable') purr();
   }
@@ -909,7 +923,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
         const line = prefs.flirty ? flirt(prefs.who, `${station.id}.talk`, performance.now()) : null;
         if (!line) return;
         scene.react('talk'); purr();
-        slip('bubble', line, Math.max(3800, line.length * 75));
+        utter(line, Math.max(3800, line.length * 75));
       }, 2600);
     }
   }

@@ -29,3 +29,4 @@ export function prof(m: Moment, now: number, rng: () => number = Math.random): {
   used.add(line); last = now;
   return { who, line };
 }
+export const allProfLines = (): [ProfId, string][] => Object.values(LINES).flat();

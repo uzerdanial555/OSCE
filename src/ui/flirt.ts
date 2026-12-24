@@ -194,3 +194,4 @@ export function flirt(who: CharacterId, key: string, now: number, rng: () => num
   return line;
 }
 export const ALL_LINES = [SHARED, ...Object.values(OWN)].flatMap((b) => Object.values(b!).flat());
+export const linesFor = (who: CharacterId) => ({ own: Object.values(OWN[who] ?? {}).flat(), shared: Object.values(SHARED).flat() });

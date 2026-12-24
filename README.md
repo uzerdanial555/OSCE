@@ -27,6 +27,14 @@ npm run build
 ## Deploy
 Import this repo in Vercel. `vercel.json` already sets the framework, build command and output folder. No environment variables, no backend; progress is kept in the browser.
 
+## Voices
+The patients and professors can speak. Recordings are made on a Mac with [Phosphene](https://github.com/mrbizarro/Phosphene) (Qwen3-TTS, free, offline) using its ready-made voices:
+```
+python3 tools/voices/make_voices.py --sample   # one line per voice
+python3 tools/voices/make_voices.py            # all of them; carries on where it left off
+```
+Clips land in `public/voices`. Commit and push them and the game speaks. Without clips it stays text only. After changing any line, run `node tools/voices/list.mjs`.
+
 ## Where things are
 - `src/content` the checklists, patients, phrases. Edit these to change steps or add a station.
 - `src/engine` the rules: what counts, hearts, score, drills. No 3D in here, fully tested.

@@ -1,0 +1,4462 @@
+[
+ {
+  "id": "checks-21056adb",
+  "who": "checks",
+  "text": "Good. Systematic. I like that."
+ },
+ {
+  "id": "stripes-c0953678",
+  "who": "stripes",
+  "text": "Yes! Keep that flow going!"
+ },
+ {
+  "id": "redtie-3c2899c3",
+  "who": "redtie",
+  "text": "Hmm. Acceptable. Very acceptable."
+ },
+ {
+  "id": "redtie-f9a24cc9",
+  "who": "redtie",
+  "text": "Now THAT is an examination!"
+ },
+ {
+  "id": "stripes-9ff35e35",
+  "who": "stripes",
+  "text": "You are on fire! Clinically well, but on fire!"
+ },
+ {
+  "id": "checks-41220c4c",
+  "who": "checks",
+  "text": "Beautiful. The patient is in good hands."
+ },
+ {
+  "id": "checks-3a0ed529",
+  "who": "checks",
+  "text": "Breathe. Go back to your routine."
+ },
+ {
+  "id": "stripes-e168c22a",
+  "who": "stripes",
+  "text": "No stress! Everyone blanks. Carry on!"
+ },
+ {
+  "id": "redtie-b3332f0a",
+  "who": "redtie",
+  "text": "I failed my first one too. Do not tell anybody."
+ },
+ {
+  "id": "stripes-d557dc71",
+  "who": "stripes",
+  "text": "Better here than in the real exam. You have got this!"
+ },
+ {
+  "id": "checks-9d01636a",
+  "who": "checks",
+  "text": "Now you will never forget that one."
+ },
+ {
+  "id": "redtie-a44fdd65",
+  "who": "redtie",
+  "text": "Again. Slowly. You know this."
+ },
+ {
+  "id": "stripes-65ff1885",
+  "who": "stripes",
+  "text": "We are SO back!"
+ },
+ {
+  "id": "redtie-b73aeca6",
+  "who": "redtie",
+  "text": "Let us not put that in the notes."
+ },
+ {
+  "id": "checks-dcd6a3d4",
+  "who": "checks",
+  "text": "A second chance. Use it well."
+ },
+ {
+  "id": "checks-4e6ec4c1",
+  "who": "checks",
+  "text": "Halfway. Steady hands."
+ },
+ {
+  "id": "stripes-7eca345d",
+  "who": "stripes",
+  "text": "Halfway there! Looking good!"
+ },
+ {
+  "id": "redtie-1ac53dd0",
+  "who": "redtie",
+  "text": "Half done. Do not get comfortable."
+ },
+ {
+  "id": "redtie-ddf27269",
+  "who": "redtie",
+  "text": "I have no comments. I never have no comments."
+ },
+ {
+  "id": "checks-bbf7eca5",
+  "who": "checks",
+  "text": "I would let you examine my own mother."
+ },
+ {
+  "id": "stripes-a27336e1",
+  "who": "stripes",
+  "text": "So close to perfect! One more run?"
+ },
+ {
+  "id": "checks-569f80dd",
+  "who": "checks",
+  "text": "Very good work. Truly."
+ },
+ {
+  "id": "checks-b54cdee7",
+  "who": "checks",
+  "text": "Solid. Polish the red bits and come back."
+ },
+ {
+  "id": "stripes-e5a5186a",
+  "who": "stripes",
+  "text": "That is a pass! Now let us make it pretty!"
+ },
+ {
+  "id": "stripes-a8de8ae7",
+  "who": "stripes",
+  "text": "You survived! So did he! We build from here!"
+ },
+ {
+  "id": "redtie-2e1d31fd",
+  "who": "redtie",
+  "text": "I have seen worse. From consultants."
+ },
+ {
+  "id": "checks-139e0b2a",
+  "who": "checks",
+  "text": "Every good doctor has had a day like this. Again tomorrow."
+ },
+ {
+  "id": "stripes-1d6cd23c",
+  "who": "stripes",
+  "text": "Shake it off. One more go, just the red ones!"
+ },
+ {
+  "id": "redtie-8d5781ef",
+  "who": "redtie",
+  "text": "Failing here is free. Use it."
+ },
+ {
+  "id": "vivian-568133d1",
+  "who": "vivian",
+  "text": "Hold on as long as you like, darling. I cleared my afternoon."
+ },
+ {
+  "id": "vivian-2059df9d",
+  "who": "vivian",
+  "text": "It is the liner. It has ended marriages."
+ },
+ {
+  "id": "vivian-eafb774e",
+  "who": "vivian",
+  "text": "This face has closed deals, darling. Take notes."
+ },
+ {
+  "id": "vivian-1419ae9a",
+  "who": "vivian",
+  "text": "I dressed for this, darling. Down to the bracelet I was told to take off."
+ },
+ {
+  "id": "vivian-e53c4052",
+  "who": "vivian",
+  "text": "That was my boardroom walk, darling. You should see the ballroom one."
+ },
+ {
+  "id": "vivian-74de190f",
+  "who": "vivian",
+  "text": "You are allowed to stare, darling. You have a clipboard."
+ },
+ {
+  "id": "vivian-bd0bebaf",
+  "who": "vivian",
+  "text": "I do love a person who asks before they assume, darling."
+ },
+ {
+  "id": "vivian-cec52819",
+  "who": "vivian",
+  "text": "Admiring from a distance? I do look good from the foot of the bed."
+ },
+ {
+  "id": "vivian-b6f16a56",
+  "who": "vivian",
+  "text": "I like a doctor who washes their hands. The bar is low and you are still clearing it."
+ },
+ {
+  "id": "vivian-09e05f76",
+  "who": "vivian",
+  "text": "At my age, darling, I know exactly what I want. Currently it is a second opinion. From you."
+ },
+ {
+  "id": "vivian-1e7eaec8",
+  "who": "vivian",
+  "text": "I am a fine vintage. Handle with care, serve at body temperature."
+ },
+ {
+  "id": "vivian-0023ad10",
+  "who": "vivian",
+  "text": "You were very thorough. I may have to complain of something else tomorrow."
+ },
+ {
+  "id": "marcus-deffec8f",
+  "who": "marcus",
+  "text": "The left one is called Bench. The right one is called Press."
+ },
+ {
+  "id": "marcus-ed69ce36",
+  "who": "marcus",
+  "text": "Good angle, right? They are all good angles."
+ },
+ {
+  "id": "marcus-d08333b9",
+  "who": "marcus",
+  "text": "You walked to the foot of the bed for the view? Same."
+ },
+ {
+  "id": "marcus-e1ee164d",
+  "who": "marcus",
+  "text": "Calf raises? You and I should train together."
+ },
+ {
+  "id": "marcus-16c16508",
+  "who": "marcus",
+  "text": "You could spot me any day. In the gym, or across a room."
+ },
+ {
+  "id": "marcus-42db97cb",
+  "who": "marcus",
+  "text": "Yes, they are real. You may count them."
+ },
+ {
+  "id": "marcus-c5361aad",
+  "who": "marcus",
+  "text": "Solid, right? That one is bench press."
+ },
+ {
+  "id": "marcus-a5831b36",
+  "who": "marcus",
+  "text": "Nine regions, six-pack. The maths is your problem."
+ },
+ {
+  "id": "marcus-b55016a8",
+  "who": "marcus",
+  "text": "I do cardio so I can survive you taking my pulse."
+ },
+ {
+  "id": "marcus-c4dad96d",
+  "who": "marcus",
+  "text": "My resting heart rate is 52. Was 52. Hi."
+ },
+ {
+  "id": "marcus-fe92b90d",
+  "who": "marcus",
+  "text": "I lift heavy things, and also your mood, hopefully."
+ },
+ {
+  "id": "marcus-795ff0ce",
+  "who": "marcus",
+  "text": "You had me at \"any pain when I press\"."
+ },
+ {
+  "id": "marcus-80db78da",
+  "who": "marcus",
+  "text": "Spot me sometime? Or just look at me. That also works."
+ },
+ {
+  "id": "mochi-79cb9fff",
+  "who": "mochi",
+  "text": "I will chase that finger until I catch it. Then I will keep it."
+ },
+ {
+  "id": "mochi-cd03ccda",
+  "who": "mochi",
+  "text": "You touched the sacred beans. By cat law we are now a couple."
+ },
+ {
+  "id": "mochi-b78a05f4",
+  "who": "mochi",
+  "text": "Behold, the beans. Very few people get the palm-side view."
+ },
+ {
+  "id": "mochi-fe7159f2",
+  "who": "mochi",
+  "text": "A little higher. Behind the ear. Yes. You are hired."
+ },
+ {
+  "id": "mochi-f9315113",
+  "who": "mochi",
+  "text": "If you go any lower my tail will give me away."
+ },
+ {
+  "id": "mochi-268ae865",
+  "who": "mochi",
+  "text": "Ask me who is a good cat. I know that one."
+ },
+ {
+  "id": "mochi-883165d5",
+  "who": "mochi",
+  "text": "Boop. You touched the beans. We are engaged now."
+ },
+ {
+  "id": "mochi-5b1e5fa4",
+  "who": "mochi",
+  "text": "Pspsps yourself, doctor."
+ },
+ {
+  "id": "mochi-6208e847",
+  "who": "mochi",
+  "text": "That is the purr. It only does that for you."
+ },
+ {
+  "id": "mochi-9ee249e9",
+  "who": "mochi",
+  "text": "You are the cat's pyjamas. I should know."
+ },
+ {
+  "id": "mochi-12628ca6",
+  "who": "mochi",
+  "text": "I would knock a cup off a table for you."
+ },
+ {
+  "id": "mochi-f8b0ea44",
+  "who": "mochi",
+  "text": "I have nine lives and I would spend them all in this clinic."
+ },
+ {
+  "id": "mochi-163f4c86",
+  "who": "mochi",
+  "text": "Scratch behind the ear and I will confess any symptom."
+ },
+ {
+  "id": "mochi-7d262d06",
+  "who": "mochi",
+  "text": "That means something, you know."
+ },
+ {
+  "id": "mochi-3b66cc94",
+  "who": "mochi",
+  "text": "One down, eight to go. Worth it."
+ },
+ {
+  "id": "mochi-162b4e6a",
+  "who": "mochi",
+  "text": "If I fits, I sits. I choose your clinic."
+ },
+ {
+  "id": "vivian-9659de85",
+  "who": "vivian",
+  "text": "Lovely to meet you, doctor. Mind the hair."
+ },
+ {
+  "id": "vivian-459d18aa",
+  "who": "vivian",
+  "text": "I am, darling. Could be a nicer pillow."
+ },
+ {
+  "id": "vivian-183cfc46",
+  "who": "vivian",
+  "text": "You were very thorough. Good luck for your exam."
+ },
+ {
+  "id": "vivian-c55b1789",
+  "who": "vivian",
+  "text": "In… and out…"
+ },
+ {
+  "id": "vivian-d427e061",
+  "who": "vivian",
+  "text": "Phew."
+ },
+ {
+  "id": "vivian-cda354cb",
+  "who": "vivian",
+  "text": "Ninety-nine. Ninety-nine."
+ },
+ {
+  "id": "vivian-ff3bcd34",
+  "who": "vivian",
+  "text": "Like I am drying my nails?"
+ },
+ {
+  "id": "vivian-a5d59e54",
+  "who": "vivian",
+  "text": "Ahem."
+ },
+ {
+  "id": "vivian-e26855e0",
+  "who": "vivian",
+  "text": "Which finger?"
+ },
+ {
+  "id": "vivian-4411b8e9",
+  "who": "vivian",
+  "text": "Gulp."
+ },
+ {
+  "id": "vivian-bbd20978",
+  "who": "vivian",
+  "text": "I will tell you if it hurts."
+ },
+ {
+  "id": "vivian-efc90cf8",
+  "who": "vivian",
+  "text": "No, feeling fine."
+ },
+ {
+  "id": "vivian-de329656",
+  "who": "vivian",
+  "text": "Only one of you, doctor."
+ },
+ {
+  "id": "vivian-64e11be1",
+  "who": "vivian",
+  "text": "Like a noodle. Got it."
+ },
+ {
+  "id": "vivian-ad54460e",
+  "who": "vivian",
+  "text": "Tell me when."
+ },
+ {
+  "id": "vivian-63a26f6c",
+  "who": "vivian",
+  "text": "Grr."
+ },
+ {
+  "id": "vivian-e08fe49d",
+  "who": "vivian",
+  "text": "Eyes closed."
+ },
+ {
+  "id": "vivian-b50b2b95",
+  "who": "vivian",
+  "text": "Looking at your nose."
+ },
+ {
+  "id": "vivian-fb499625",
+  "who": "vivian",
+  "text": "Three. Now two."
+ },
+ {
+  "id": "vivian-ea8345e1",
+  "who": "vivian",
+  "text": "Far… and near."
+ },
+ {
+  "id": "vivian-c11a431f",
+  "who": "vivian",
+  "text": "Mmf."
+ },
+ {
+  "id": "vivian-d380aed0",
+  "who": "vivian",
+  "text": "Aaah."
+ },
+ {
+  "id": "vivian-97b1d818",
+  "who": "vivian",
+  "text": "Bleh."
+ },
+ {
+  "id": "vivian-f6ac86a9",
+  "who": "vivian",
+  "text": "Like I do not care?"
+ },
+ {
+  "id": "vivian-71bb62a8",
+  "who": "vivian",
+  "text": "British Constitution. Baby hippopotamus."
+ },
+ {
+  "id": "vivian-8e2c8573",
+  "who": "vivian",
+  "text": "Sleepwalking, but fancy."
+ },
+ {
+  "id": "vivian-f68d9f23",
+  "who": "vivian",
+  "text": "Boop. Boop."
+ },
+ {
+  "id": "vivian-3311ab2a",
+  "who": "vivian",
+  "text": "Down it goes."
+ },
+ {
+  "id": "vivian-4bec8de0",
+  "who": "vivian",
+  "text": "You will catch me?"
+ },
+ {
+  "id": "vivian-d8c3757c",
+  "who": "vivian",
+  "text": "Runway time."
+ },
+ {
+  "id": "vivian-65d0ceb1",
+  "who": "vivian",
+  "text": "Like a tightrope."
+ },
+ {
+  "id": "vivian-50e6fe9f",
+  "who": "vivian",
+  "text": "Legs dangling. Very casual."
+ },
+ {
+  "id": "vivian-a922df5c",
+  "who": "vivian",
+  "text": "If I must."
+ },
+ {
+  "id": "vivian-7acbba40",
+  "who": "vivian",
+  "text": "Up we go."
+ },
+ {
+  "id": "vivian-1d00e0fb",
+  "who": "vivian",
+  "text": "Sharp. Dull. Got it."
+ },
+ {
+  "id": "vivian-f2c1c9be",
+  "who": "vivian",
+  "text": "Amen."
+ },
+ {
+  "id": "vivian-c7eb7641",
+  "who": "vivian",
+  "text": "That is less holy."
+ },
+ {
+  "id": "vivian-b9f1b0e9",
+  "who": "vivian",
+  "text": "Bicep curls, no weights."
+ },
+ {
+  "id": "vivian-bb0166d7",
+  "who": "vivian",
+  "text": "Like this?"
+ },
+ {
+  "id": "vivian-49008f92",
+  "who": "vivian",
+  "text": "Finders keepers?"
+ },
+ {
+  "id": "vivian-00120a2d",
+  "who": "vivian",
+  "text": "I can see my toes. Far away."
+ },
+ {
+  "id": "vivian-de3e7059",
+  "who": "vivian",
+  "text": "Teapot. Got it."
+ },
+ {
+  "id": "vivian-9c7a8d80",
+  "who": "vivian",
+  "text": "Like a mugshot."
+ },
+ {
+  "id": "vivian-9b5020b3",
+  "who": "vivian",
+  "text": "Crick. Crack."
+ },
+ {
+  "id": "vivian-b566728a",
+  "who": "vivian",
+  "text": "Twist."
+ },
+ {
+  "id": "vivian-7e972150",
+  "who": "vivian",
+  "text": "Hands up."
+ },
+ {
+  "id": "vivian-44d891e5",
+  "who": "vivian",
+  "text": "Superhero pose."
+ },
+ {
+  "id": "vivian-a037b667",
+  "who": "vivian",
+  "text": "Weee."
+ },
+ {
+  "id": "vivian-afba79e1",
+  "who": "vivian",
+  "text": "Dangling."
+ },
+ {
+  "id": "vivian-e5cc6af5",
+  "who": "vivian",
+  "text": "Calf day."
+ },
+ {
+  "id": "vivian-b7278009",
+  "who": "vivian",
+  "text": "There. It is in."
+ },
+ {
+  "id": "vivian-2f2382e7",
+  "who": "vivian",
+  "text": "No, nothing like that."
+ },
+ {
+  "id": "vivian-0a616b74",
+  "who": "vivian",
+  "text": "Ready for a manicure."
+ },
+ {
+  "id": "vivian-094365b3",
+  "who": "vivian",
+  "text": "Lie down, stand up. I can do that."
+ },
+ {
+  "id": "vivian-bddeaac7",
+  "who": "vivian",
+  "text": "Switching eyes."
+ },
+ {
+  "id": "vivian-bd709566",
+  "who": "vivian",
+  "text": "Jazz hands. Strong ones."
+ },
+ {
+  "id": "vivian-ae615126",
+  "who": "vivian",
+  "text": "Thank you. I am comfortable with that."
+ },
+ {
+  "id": "vivian-8369f4ae",
+  "who": "vivian",
+  "text": "Flexing. Purely for science."
+ },
+ {
+  "id": "vivian-5fa9e170",
+  "who": "vivian",
+  "text": "Whoa. Yes. The room is swimming a bit."
+ },
+ {
+  "id": "vivian-c170b5d5",
+  "who": "vivian",
+  "text": "A little light in the head, yes."
+ },
+ {
+  "id": "vivian-1e6f7a67",
+  "who": "vivian",
+  "text": "Yes, same as in the mornings. Can I hold on to you?"
+ },
+ {
+  "id": "vivian-03a1e7ed",
+  "who": "vivian",
+  "text": "Not with the lid shut. When you lift it, I see two of you."
+ },
+ {
+  "id": "vivian-ff82c34f",
+  "who": "vivian",
+  "text": "The right arm feels a bit dull, yes."
+ },
+ {
+  "id": "vivian-6f6bd1d2",
+  "who": "vivian",
+  "text": "Pins and needles in the right middle finger."
+ },
+ {
+  "id": "vivian-abcbd579",
+  "who": "vivian",
+  "text": "Both feet are numb, and they tingle at night."
+ },
+ {
+  "id": "vivian-f4404218",
+  "who": "vivian",
+  "text": "The top of my right foot is numb."
+ },
+ {
+  "id": "vivian-0a9deb9d",
+  "who": "vivian",
+  "text": "Both legs feel numb, all the way up."
+ },
+ {
+  "id": "vivian-d5130459",
+  "who": "vivian",
+  "text": "It tingles down the right leg. Toilet is normal."
+ },
+ {
+  "id": "vivian-fb8c469d",
+  "who": "vivian",
+  "text": "Both feet have been numb for years."
+ },
+ {
+  "id": "marcus-2b147d76",
+  "who": "marcus",
+  "text": "Sure, doc. I skipped the gym for this."
+ },
+ {
+  "id": "marcus-2da59130",
+  "who": "marcus",
+  "text": "All good. Is this bed rated for deadlifts?"
+ },
+ {
+  "id": "marcus-379e3fe0",
+  "who": "marcus",
+  "text": "Thanks, doc. Go smash that exam."
+ },
+ {
+  "id": "marcus-c55b1789",
+  "who": "marcus",
+  "text": "In… and out…"
+ },
+ {
+  "id": "marcus-d427e061",
+  "who": "marcus",
+  "text": "Phew."
+ },
+ {
+  "id": "marcus-cda354cb",
+  "who": "marcus",
+  "text": "Ninety-nine. Ninety-nine."
+ },
+ {
+  "id": "marcus-0089123c",
+  "who": "marcus",
+  "text": "Like this? I practise in the mirror."
+ },
+ {
+  "id": "marcus-a5d59e54",
+  "who": "marcus",
+  "text": "Ahem."
+ },
+ {
+  "id": "marcus-e26855e0",
+  "who": "marcus",
+  "text": "Which finger?"
+ },
+ {
+  "id": "marcus-4411b8e9",
+  "who": "marcus",
+  "text": "Gulp."
+ },
+ {
+  "id": "marcus-bbd20978",
+  "who": "marcus",
+  "text": "I will tell you if it hurts."
+ },
+ {
+  "id": "marcus-efc90cf8",
+  "who": "marcus",
+  "text": "No, feeling fine."
+ },
+ {
+  "id": "marcus-de329656",
+  "who": "marcus",
+  "text": "Only one of you, doctor."
+ },
+ {
+  "id": "marcus-64e11be1",
+  "who": "marcus",
+  "text": "Like a noodle. Got it."
+ },
+ {
+  "id": "marcus-ad54460e",
+  "who": "marcus",
+  "text": "Tell me when."
+ },
+ {
+  "id": "marcus-63a26f6c",
+  "who": "marcus",
+  "text": "Grr."
+ },
+ {
+  "id": "marcus-e08fe49d",
+  "who": "marcus",
+  "text": "Eyes closed."
+ },
+ {
+  "id": "marcus-b50b2b95",
+  "who": "marcus",
+  "text": "Looking at your nose."
+ },
+ {
+  "id": "marcus-fb499625",
+  "who": "marcus",
+  "text": "Three. Now two."
+ },
+ {
+  "id": "marcus-ea8345e1",
+  "who": "marcus",
+  "text": "Far… and near."
+ },
+ {
+  "id": "marcus-c11a431f",
+  "who": "marcus",
+  "text": "Mmf."
+ },
+ {
+  "id": "marcus-d380aed0",
+  "who": "marcus",
+  "text": "Aaah."
+ },
+ {
+  "id": "marcus-97b1d818",
+  "who": "marcus",
+  "text": "Bleh."
+ },
+ {
+  "id": "marcus-f6ac86a9",
+  "who": "marcus",
+  "text": "Like I do not care?"
+ },
+ {
+  "id": "marcus-71bb62a8",
+  "who": "marcus",
+  "text": "British Constitution. Baby hippopotamus."
+ },
+ {
+  "id": "marcus-8e2c8573",
+  "who": "marcus",
+  "text": "Sleepwalking, but fancy."
+ },
+ {
+  "id": "marcus-f68d9f23",
+  "who": "marcus",
+  "text": "Boop. Boop."
+ },
+ {
+  "id": "marcus-3311ab2a",
+  "who": "marcus",
+  "text": "Down it goes."
+ },
+ {
+  "id": "marcus-4bec8de0",
+  "who": "marcus",
+  "text": "You will catch me?"
+ },
+ {
+  "id": "marcus-d8c3757c",
+  "who": "marcus",
+  "text": "Runway time."
+ },
+ {
+  "id": "marcus-65d0ceb1",
+  "who": "marcus",
+  "text": "Like a tightrope."
+ },
+ {
+  "id": "marcus-50e6fe9f",
+  "who": "marcus",
+  "text": "Legs dangling. Very casual."
+ },
+ {
+  "id": "marcus-a922df5c",
+  "who": "marcus",
+  "text": "If I must."
+ },
+ {
+  "id": "marcus-7acbba40",
+  "who": "marcus",
+  "text": "Up we go."
+ },
+ {
+  "id": "marcus-1d00e0fb",
+  "who": "marcus",
+  "text": "Sharp. Dull. Got it."
+ },
+ {
+  "id": "marcus-f2c1c9be",
+  "who": "marcus",
+  "text": "Amen."
+ },
+ {
+  "id": "marcus-c7eb7641",
+  "who": "marcus",
+  "text": "That is less holy."
+ },
+ {
+  "id": "marcus-b9f1b0e9",
+  "who": "marcus",
+  "text": "Bicep curls, no weights."
+ },
+ {
+  "id": "marcus-bb0166d7",
+  "who": "marcus",
+  "text": "Like this?"
+ },
+ {
+  "id": "marcus-49008f92",
+  "who": "marcus",
+  "text": "Finders keepers?"
+ },
+ {
+  "id": "marcus-00120a2d",
+  "who": "marcus",
+  "text": "I can see my toes. Far away."
+ },
+ {
+  "id": "marcus-de3e7059",
+  "who": "marcus",
+  "text": "Teapot. Got it."
+ },
+ {
+  "id": "marcus-9c7a8d80",
+  "who": "marcus",
+  "text": "Like a mugshot."
+ },
+ {
+  "id": "marcus-9b5020b3",
+  "who": "marcus",
+  "text": "Crick. Crack."
+ },
+ {
+  "id": "marcus-b566728a",
+  "who": "marcus",
+  "text": "Twist."
+ },
+ {
+  "id": "marcus-7e972150",
+  "who": "marcus",
+  "text": "Hands up."
+ },
+ {
+  "id": "marcus-44d891e5",
+  "who": "marcus",
+  "text": "Superhero pose."
+ },
+ {
+  "id": "marcus-a037b667",
+  "who": "marcus",
+  "text": "Weee."
+ },
+ {
+  "id": "marcus-afba79e1",
+  "who": "marcus",
+  "text": "Dangling."
+ },
+ {
+  "id": "marcus-e5cc6af5",
+  "who": "marcus",
+  "text": "Calf day."
+ },
+ {
+  "id": "marcus-b7278009",
+  "who": "marcus",
+  "text": "There. It is in."
+ },
+ {
+  "id": "marcus-2f2382e7",
+  "who": "marcus",
+  "text": "No, nothing like that."
+ },
+ {
+  "id": "marcus-0a616b74",
+  "who": "marcus",
+  "text": "Ready for a manicure."
+ },
+ {
+  "id": "marcus-094365b3",
+  "who": "marcus",
+  "text": "Lie down, stand up. I can do that."
+ },
+ {
+  "id": "marcus-bddeaac7",
+  "who": "marcus",
+  "text": "Switching eyes."
+ },
+ {
+  "id": "marcus-bd709566",
+  "who": "marcus",
+  "text": "Jazz hands. Strong ones."
+ },
+ {
+  "id": "marcus-ae615126",
+  "who": "marcus",
+  "text": "Thank you. I am comfortable with that."
+ },
+ {
+  "id": "marcus-8369f4ae",
+  "who": "marcus",
+  "text": "Flexing. Purely for science."
+ },
+ {
+  "id": "marcus-5fa9e170",
+  "who": "marcus",
+  "text": "Whoa. Yes. The room is swimming a bit."
+ },
+ {
+  "id": "marcus-c170b5d5",
+  "who": "marcus",
+  "text": "A little light in the head, yes."
+ },
+ {
+  "id": "marcus-1e6f7a67",
+  "who": "marcus",
+  "text": "Yes, same as in the mornings. Can I hold on to you?"
+ },
+ {
+  "id": "marcus-03a1e7ed",
+  "who": "marcus",
+  "text": "Not with the lid shut. When you lift it, I see two of you."
+ },
+ {
+  "id": "marcus-ff82c34f",
+  "who": "marcus",
+  "text": "The right arm feels a bit dull, yes."
+ },
+ {
+  "id": "marcus-6f6bd1d2",
+  "who": "marcus",
+  "text": "Pins and needles in the right middle finger."
+ },
+ {
+  "id": "marcus-abcbd579",
+  "who": "marcus",
+  "text": "Both feet are numb, and they tingle at night."
+ },
+ {
+  "id": "marcus-f4404218",
+  "who": "marcus",
+  "text": "The top of my right foot is numb."
+ },
+ {
+  "id": "marcus-0a9deb9d",
+  "who": "marcus",
+  "text": "Both legs feel numb, all the way up."
+ },
+ {
+  "id": "marcus-d5130459",
+  "who": "marcus",
+  "text": "It tingles down the right leg. Toilet is normal."
+ },
+ {
+  "id": "marcus-fb8c469d",
+  "who": "marcus",
+  "text": "Both feet have been numb for years."
+ },
+ {
+  "id": "mochi-58900922",
+  "who": "mochi",
+  "text": "Mrrp? Okay. Warm hands, please."
+ },
+ {
+  "id": "mochi-00722c8b",
+  "who": "mochi",
+  "text": "Prrrrr."
+ },
+ {
+  "id": "mochi-2bc72bc4",
+  "who": "mochi",
+  "text": "Mrow. You may go."
+ },
+ {
+  "id": "mochi-c55b1789",
+  "who": "mochi",
+  "text": "In… and out…"
+ },
+ {
+  "id": "mochi-d427e061",
+  "who": "mochi",
+  "text": "Phew."
+ },
+ {
+  "id": "mochi-94326f67",
+  "who": "mochi",
+  "text": "Ninety-nyan. Ninety-nyan."
+ },
+ {
+  "id": "mochi-29890fe0",
+  "who": "mochi",
+  "text": "Behold: toe beans."
+ },
+ {
+  "id": "mochi-2e5db793",
+  "who": "mochi",
+  "text": "Hairball. Sorry."
+ },
+ {
+  "id": "mochi-fca9ea23",
+  "who": "mochi",
+  "text": "Is it a laser? Please say it is a laser."
+ },
+ {
+  "id": "mochi-eee19f94",
+  "who": "mochi",
+  "text": "Lap lap lap."
+ },
+ {
+  "id": "mochi-bbd20978",
+  "who": "mochi",
+  "text": "I will tell you if it hurts."
+ },
+ {
+  "id": "mochi-efc90cf8",
+  "who": "mochi",
+  "text": "No, feeling fine."
+ },
+ {
+  "id": "mochi-de329656",
+  "who": "mochi",
+  "text": "Only one of you, doctor."
+ },
+ {
+  "id": "mochi-64e11be1",
+  "who": "mochi",
+  "text": "Like a noodle. Got it."
+ },
+ {
+  "id": "mochi-ad54460e",
+  "who": "mochi",
+  "text": "Tell me when."
+ },
+ {
+  "id": "mochi-63a26f6c",
+  "who": "mochi",
+  "text": "Grr."
+ },
+ {
+  "id": "mochi-e08fe49d",
+  "who": "mochi",
+  "text": "Eyes closed."
+ },
+ {
+  "id": "mochi-b50b2b95",
+  "who": "mochi",
+  "text": "Looking at your nose."
+ },
+ {
+  "id": "mochi-fb499625",
+  "who": "mochi",
+  "text": "Three. Now two."
+ },
+ {
+  "id": "mochi-ea8345e1",
+  "who": "mochi",
+  "text": "Far… and near."
+ },
+ {
+  "id": "mochi-c11a431f",
+  "who": "mochi",
+  "text": "Mmf."
+ },
+ {
+  "id": "mochi-d380aed0",
+  "who": "mochi",
+  "text": "Aaah."
+ },
+ {
+  "id": "mochi-97b1d818",
+  "who": "mochi",
+  "text": "Bleh."
+ },
+ {
+  "id": "mochi-f6ac86a9",
+  "who": "mochi",
+  "text": "Like I do not care?"
+ },
+ {
+  "id": "mochi-71bb62a8",
+  "who": "mochi",
+  "text": "British Constitution. Baby hippopotamus."
+ },
+ {
+  "id": "mochi-8e2c8573",
+  "who": "mochi",
+  "text": "Sleepwalking, but fancy."
+ },
+ {
+  "id": "mochi-f68d9f23",
+  "who": "mochi",
+  "text": "Boop. Boop."
+ },
+ {
+  "id": "mochi-3311ab2a",
+  "who": "mochi",
+  "text": "Down it goes."
+ },
+ {
+  "id": "mochi-4bec8de0",
+  "who": "mochi",
+  "text": "You will catch me?"
+ },
+ {
+  "id": "mochi-d8c3757c",
+  "who": "mochi",
+  "text": "Runway time."
+ },
+ {
+  "id": "mochi-65d0ceb1",
+  "who": "mochi",
+  "text": "Like a tightrope."
+ },
+ {
+  "id": "mochi-50e6fe9f",
+  "who": "mochi",
+  "text": "Legs dangling. Very casual."
+ },
+ {
+  "id": "mochi-a922df5c",
+  "who": "mochi",
+  "text": "If I must."
+ },
+ {
+  "id": "mochi-7acbba40",
+  "who": "mochi",
+  "text": "Up we go."
+ },
+ {
+  "id": "mochi-1d00e0fb",
+  "who": "mochi",
+  "text": "Sharp. Dull. Got it."
+ },
+ {
+  "id": "mochi-f2c1c9be",
+  "who": "mochi",
+  "text": "Amen."
+ },
+ {
+  "id": "mochi-c7eb7641",
+  "who": "mochi",
+  "text": "That is less holy."
+ },
+ {
+  "id": "mochi-b9f1b0e9",
+  "who": "mochi",
+  "text": "Bicep curls, no weights."
+ },
+ {
+  "id": "mochi-bb0166d7",
+  "who": "mochi",
+  "text": "Like this?"
+ },
+ {
+  "id": "mochi-49008f92",
+  "who": "mochi",
+  "text": "Finders keepers?"
+ },
+ {
+  "id": "mochi-00120a2d",
+  "who": "mochi",
+  "text": "I can see my toes. Far away."
+ },
+ {
+  "id": "mochi-de3e7059",
+  "who": "mochi",
+  "text": "Teapot. Got it."
+ },
+ {
+  "id": "mochi-9c7a8d80",
+  "who": "mochi",
+  "text": "Like a mugshot."
+ },
+ {
+  "id": "mochi-9b5020b3",
+  "who": "mochi",
+  "text": "Crick. Crack."
+ },
+ {
+  "id": "mochi-b566728a",
+  "who": "mochi",
+  "text": "Twist."
+ },
+ {
+  "id": "mochi-7e972150",
+  "who": "mochi",
+  "text": "Hands up."
+ },
+ {
+  "id": "mochi-44d891e5",
+  "who": "mochi",
+  "text": "Superhero pose."
+ },
+ {
+  "id": "mochi-4411b8e9",
+  "who": "mochi",
+  "text": "Gulp."
+ },
+ {
+  "id": "mochi-a5d59e54",
+  "who": "mochi",
+  "text": "Ahem."
+ },
+ {
+  "id": "mochi-a037b667",
+  "who": "mochi",
+  "text": "Weee."
+ },
+ {
+  "id": "mochi-afba79e1",
+  "who": "mochi",
+  "text": "Dangling."
+ },
+ {
+  "id": "mochi-e5cc6af5",
+  "who": "mochi",
+  "text": "Calf day."
+ },
+ {
+  "id": "mochi-b7278009",
+  "who": "mochi",
+  "text": "There. It is in."
+ },
+ {
+  "id": "mochi-2f2382e7",
+  "who": "mochi",
+  "text": "No, nothing like that."
+ },
+ {
+  "id": "mochi-0a616b74",
+  "who": "mochi",
+  "text": "Ready for a manicure."
+ },
+ {
+  "id": "mochi-094365b3",
+  "who": "mochi",
+  "text": "Lie down, stand up. I can do that."
+ },
+ {
+  "id": "mochi-bddeaac7",
+  "who": "mochi",
+  "text": "Switching eyes."
+ },
+ {
+  "id": "mochi-bd709566",
+  "who": "mochi",
+  "text": "Jazz hands. Strong ones."
+ },
+ {
+  "id": "mochi-ae615126",
+  "who": "mochi",
+  "text": "Thank you. I am comfortable with that."
+ },
+ {
+  "id": "mochi-8369f4ae",
+  "who": "mochi",
+  "text": "Flexing. Purely for science."
+ },
+ {
+  "id": "mochi-5fa9e170",
+  "who": "mochi",
+  "text": "Whoa. Yes. The room is swimming a bit."
+ },
+ {
+  "id": "mochi-c170b5d5",
+  "who": "mochi",
+  "text": "A little light in the head, yes."
+ },
+ {
+  "id": "mochi-1e6f7a67",
+  "who": "mochi",
+  "text": "Yes, same as in the mornings. Can I hold on to you?"
+ },
+ {
+  "id": "mochi-03a1e7ed",
+  "who": "mochi",
+  "text": "Not with the lid shut. When you lift it, I see two of you."
+ },
+ {
+  "id": "mochi-ff82c34f",
+  "who": "mochi",
+  "text": "The right arm feels a bit dull, yes."
+ },
+ {
+  "id": "mochi-6f6bd1d2",
+  "who": "mochi",
+  "text": "Pins and needles in the right middle finger."
+ },
+ {
+  "id": "mochi-abcbd579",
+  "who": "mochi",
+  "text": "Both feet are numb, and they tingle at night."
+ },
+ {
+  "id": "mochi-f4404218",
+  "who": "mochi",
+  "text": "The top of my right foot is numb."
+ },
+ {
+  "id": "mochi-0a9deb9d",
+  "who": "mochi",
+  "text": "Both legs feel numb, all the way up."
+ },
+ {
+  "id": "mochi-d5130459",
+  "who": "mochi",
+  "text": "It tingles down the right leg. Toilet is normal."
+ },
+ {
+  "id": "mochi-fb8c469d",
+  "who": "mochi",
+  "text": "Both feet have been numb for years."
+ },
+ {
+  "id": "regular-0d8da777",
+  "who": "regular",
+  "text": "Okay doctor, go ahead."
+ },
+ {
+  "id": "regular-15750ffd",
+  "who": "regular",
+  "text": "Yes, quite comfortable. Thanks for asking."
+ },
+ {
+  "id": "regular-d2429be4",
+  "who": "regular",
+  "text": "Thank you, doctor. All the best for your exam."
+ },
+ {
+  "id": "regular-c55b1789",
+  "who": "regular",
+  "text": "In… and out…"
+ },
+ {
+  "id": "regular-d427e061",
+  "who": "regular",
+  "text": "Phew."
+ },
+ {
+  "id": "regular-cda354cb",
+  "who": "regular",
+  "text": "Ninety-nine. Ninety-nine."
+ },
+ {
+  "id": "regular-56c57f74",
+  "who": "regular",
+  "text": "Like stopping traffic?"
+ },
+ {
+  "id": "regular-a5d59e54",
+  "who": "regular",
+  "text": "Ahem."
+ },
+ {
+  "id": "regular-e26855e0",
+  "who": "regular",
+  "text": "Which finger?"
+ },
+ {
+  "id": "regular-4411b8e9",
+  "who": "regular",
+  "text": "Gulp."
+ },
+ {
+  "id": "regular-bbd20978",
+  "who": "regular",
+  "text": "I will tell you if it hurts."
+ },
+ {
+  "id": "regular-efc90cf8",
+  "who": "regular",
+  "text": "No, feeling fine."
+ },
+ {
+  "id": "regular-de329656",
+  "who": "regular",
+  "text": "Only one of you, doctor."
+ },
+ {
+  "id": "regular-64e11be1",
+  "who": "regular",
+  "text": "Like a noodle. Got it."
+ },
+ {
+  "id": "regular-ad54460e",
+  "who": "regular",
+  "text": "Tell me when."
+ },
+ {
+  "id": "regular-63a26f6c",
+  "who": "regular",
+  "text": "Grr."
+ },
+ {
+  "id": "regular-e08fe49d",
+  "who": "regular",
+  "text": "Eyes closed."
+ },
+ {
+  "id": "regular-b50b2b95",
+  "who": "regular",
+  "text": "Looking at your nose."
+ },
+ {
+  "id": "regular-fb499625",
+  "who": "regular",
+  "text": "Three. Now two."
+ },
+ {
+  "id": "regular-ea8345e1",
+  "who": "regular",
+  "text": "Far… and near."
+ },
+ {
+  "id": "regular-c11a431f",
+  "who": "regular",
+  "text": "Mmf."
+ },
+ {
+  "id": "regular-d380aed0",
+  "who": "regular",
+  "text": "Aaah."
+ },
+ {
+  "id": "regular-97b1d818",
+  "who": "regular",
+  "text": "Bleh."
+ },
+ {
+  "id": "regular-f6ac86a9",
+  "who": "regular",
+  "text": "Like I do not care?"
+ },
+ {
+  "id": "regular-71bb62a8",
+  "who": "regular",
+  "text": "British Constitution. Baby hippopotamus."
+ },
+ {
+  "id": "regular-8e2c8573",
+  "who": "regular",
+  "text": "Sleepwalking, but fancy."
+ },
+ {
+  "id": "regular-f68d9f23",
+  "who": "regular",
+  "text": "Boop. Boop."
+ },
+ {
+  "id": "regular-3311ab2a",
+  "who": "regular",
+  "text": "Down it goes."
+ },
+ {
+  "id": "regular-4bec8de0",
+  "who": "regular",
+  "text": "You will catch me?"
+ },
+ {
+  "id": "regular-d8c3757c",
+  "who": "regular",
+  "text": "Runway time."
+ },
+ {
+  "id": "regular-65d0ceb1",
+  "who": "regular",
+  "text": "Like a tightrope."
+ },
+ {
+  "id": "regular-50e6fe9f",
+  "who": "regular",
+  "text": "Legs dangling. Very casual."
+ },
+ {
+  "id": "regular-a922df5c",
+  "who": "regular",
+  "text": "If I must."
+ },
+ {
+  "id": "regular-7acbba40",
+  "who": "regular",
+  "text": "Up we go."
+ },
+ {
+  "id": "regular-1d00e0fb",
+  "who": "regular",
+  "text": "Sharp. Dull. Got it."
+ },
+ {
+  "id": "regular-f2c1c9be",
+  "who": "regular",
+  "text": "Amen."
+ },
+ {
+  "id": "regular-c7eb7641",
+  "who": "regular",
+  "text": "That is less holy."
+ },
+ {
+  "id": "regular-b9f1b0e9",
+  "who": "regular",
+  "text": "Bicep curls, no weights."
+ },
+ {
+  "id": "regular-bb0166d7",
+  "who": "regular",
+  "text": "Like this?"
+ },
+ {
+  "id": "regular-49008f92",
+  "who": "regular",
+  "text": "Finders keepers?"
+ },
+ {
+  "id": "regular-00120a2d",
+  "who": "regular",
+  "text": "I can see my toes. Far away."
+ },
+ {
+  "id": "regular-de3e7059",
+  "who": "regular",
+  "text": "Teapot. Got it."
+ },
+ {
+  "id": "regular-9c7a8d80",
+  "who": "regular",
+  "text": "Like a mugshot."
+ },
+ {
+  "id": "regular-9b5020b3",
+  "who": "regular",
+  "text": "Crick. Crack."
+ },
+ {
+  "id": "regular-b566728a",
+  "who": "regular",
+  "text": "Twist."
+ },
+ {
+  "id": "regular-7e972150",
+  "who": "regular",
+  "text": "Hands up."
+ },
+ {
+  "id": "regular-44d891e5",
+  "who": "regular",
+  "text": "Superhero pose."
+ },
+ {
+  "id": "regular-a037b667",
+  "who": "regular",
+  "text": "Weee."
+ },
+ {
+  "id": "regular-afba79e1",
+  "who": "regular",
+  "text": "Dangling."
+ },
+ {
+  "id": "regular-e5cc6af5",
+  "who": "regular",
+  "text": "Calf day."
+ },
+ {
+  "id": "regular-b7278009",
+  "who": "regular",
+  "text": "There. It is in."
+ },
+ {
+  "id": "regular-2f2382e7",
+  "who": "regular",
+  "text": "No, nothing like that."
+ },
+ {
+  "id": "regular-0a616b74",
+  "who": "regular",
+  "text": "Ready for a manicure."
+ },
+ {
+  "id": "regular-094365b3",
+  "who": "regular",
+  "text": "Lie down, stand up. I can do that."
+ },
+ {
+  "id": "regular-bddeaac7",
+  "who": "regular",
+  "text": "Switching eyes."
+ },
+ {
+  "id": "regular-bd709566",
+  "who": "regular",
+  "text": "Jazz hands. Strong ones."
+ },
+ {
+  "id": "regular-ae615126",
+  "who": "regular",
+  "text": "Thank you. I am comfortable with that."
+ },
+ {
+  "id": "regular-8369f4ae",
+  "who": "regular",
+  "text": "Flexing. Purely for science."
+ },
+ {
+  "id": "regular-5fa9e170",
+  "who": "regular",
+  "text": "Whoa. Yes. The room is swimming a bit."
+ },
+ {
+  "id": "regular-c170b5d5",
+  "who": "regular",
+  "text": "A little light in the head, yes."
+ },
+ {
+  "id": "regular-1e6f7a67",
+  "who": "regular",
+  "text": "Yes, same as in the mornings. Can I hold on to you?"
+ },
+ {
+  "id": "regular-03a1e7ed",
+  "who": "regular",
+  "text": "Not with the lid shut. When you lift it, I see two of you."
+ },
+ {
+  "id": "regular-ff82c34f",
+  "who": "regular",
+  "text": "The right arm feels a bit dull, yes."
+ },
+ {
+  "id": "regular-6f6bd1d2",
+  "who": "regular",
+  "text": "Pins and needles in the right middle finger."
+ },
+ {
+  "id": "regular-abcbd579",
+  "who": "regular",
+  "text": "Both feet are numb, and they tingle at night."
+ },
+ {
+  "id": "regular-f4404218",
+  "who": "regular",
+  "text": "The top of my right foot is numb."
+ },
+ {
+  "id": "regular-0a9deb9d",
+  "who": "regular",
+  "text": "Both legs feel numb, all the way up."
+ },
+ {
+  "id": "regular-d5130459",
+  "who": "regular",
+  "text": "It tingles down the right leg. Toilet is normal."
+ },
+ {
+  "id": "regular-fb8c469d",
+  "who": "regular",
+  "text": "Both feet have been numb for years."
+ },
+ {
+  "id": "vivian-6f106390",
+  "who": "vivian",
+  "text": "You can just say you want to hold hands."
+ },
+ {
+  "id": "vivian-79f3b13c",
+  "who": "vivian",
+  "text": "Checking for a ring? Good news."
+ },
+ {
+  "id": "vivian-aa82b550",
+  "who": "vivian",
+  "text": "If it is fast, that is on you."
+ },
+ {
+  "id": "vivian-2e2f1250",
+  "who": "vivian",
+  "text": "Thirty seconds of holding hands. I have had shorter relationships."
+ },
+ {
+  "id": "vivian-5cbc56fb",
+  "who": "vivian",
+  "text": "Count slowly. No rush."
+ },
+ {
+  "id": "vivian-9aec17d3",
+  "who": "vivian",
+  "text": "Hands up already? We only just met."
+ },
+ {
+  "id": "vivian-1fcf1022",
+  "who": "vivian",
+  "text": "Both hands? Now it is serious."
+ },
+ {
+  "id": "vivian-4a204cfd",
+  "who": "vivian",
+  "text": "Careful. People get lost in there."
+ },
+ {
+  "id": "vivian-f859967d",
+  "who": "vivian",
+  "text": "Is that the light, or are you just dazzling?"
+ },
+ {
+  "id": "vivian-1c2b7d51",
+  "who": "vivian",
+  "text": "Say \"ah\"? You took the word out of my mouth."
+ },
+ {
+  "id": "vivian-8b231987",
+  "who": "vivian",
+  "text": "Staring at my neck. Are you a doctor or a vampire?"
+ },
+ {
+  "id": "vivian-15c38c80",
+  "who": "vivian",
+  "text": "You take my breath away. Literally, a little."
+ },
+ {
+  "id": "vivian-a5e7d4e6",
+  "who": "vivian",
+  "text": "Found my heart already? Most people take three dates."
+ },
+ {
+  "id": "vivian-574fd4da",
+  "who": "vivian",
+  "text": "That beat has your name on it."
+ },
+ {
+  "id": "vivian-8bed55a3",
+  "who": "vivian",
+  "text": "You really know how to get the blood to my head."
+ },
+ {
+  "id": "vivian-3a962b1f",
+  "who": "vivian",
+  "text": "Hear that? It is saying your name."
+ },
+ {
+  "id": "vivian-015079fe",
+  "who": "vivian",
+  "text": "Cold stethoscope, warm hands. I like the contrast."
+ },
+ {
+  "id": "vivian-54c09b8e",
+  "who": "vivian",
+  "text": "Rolling over for you on day one. My friends will talk."
+ },
+ {
+  "id": "vivian-5303fb9f",
+  "who": "vivian",
+  "text": "All these valves and you still opened my heart."
+ },
+ {
+  "id": "vivian-1271e13e",
+  "who": "vivian",
+  "text": "Hold my breath? I have been doing that since you walked in."
+ },
+ {
+  "id": "vivian-88853115",
+  "who": "vivian",
+  "text": "Watching my chest that closely? Buy me kopi first."
+ },
+ {
+  "id": "vivian-42624c05",
+  "who": "vivian",
+  "text": "Is this an examination or a hug? Either is fine."
+ },
+ {
+  "id": "vivian-bc183c80",
+  "who": "vivian",
+  "text": "Knock knock. Yes, I am home."
+ },
+ {
+  "id": "vivian-0645572b",
+  "who": "vivian",
+  "text": "Nice rhythm. Do you do weddings?"
+ },
+ {
+  "id": "vivian-6e543f7f",
+  "who": "vivian",
+  "text": "Take a deep breath, you said. I tried. You were in the way."
+ },
+ {
+  "id": "vivian-0095f527",
+  "who": "vivian",
+  "text": "Hugging a pillow. It is not my first choice of company."
+ },
+ {
+  "id": "vivian-5f1b6a32",
+  "who": "vivian",
+  "text": "Little to the left. Oh, this is medical. Carry on."
+ },
+ {
+  "id": "vivian-d42ea5fd",
+  "who": "vivian",
+  "text": "See anything you like? Clinically, I mean."
+ },
+ {
+  "id": "vivian-58e5202c",
+  "who": "vivian",
+  "text": "Stop? But we just started."
+ },
+ {
+  "id": "vivian-a85a64ce",
+  "who": "vivian",
+  "text": "Gentle hands. You are a keeper."
+ },
+ {
+  "id": "vivian-e1ab9f3f",
+  "who": "vivian",
+  "text": "I would share my liver with you. It is basically a proposal."
+ },
+ {
+  "id": "vivian-90bf5c04",
+  "who": "vivian",
+  "text": "Nobody has ever gone looking for my spleen before. I am touched."
+ },
+ {
+  "id": "vivian-3260c9b0",
+  "who": "vivian",
+  "text": "I have two kidneys. One is yours if you ask nicely."
+ },
+ {
+  "id": "vivian-3879ca49",
+  "who": "vivian",
+  "text": "You make me go all over the place."
+ },
+ {
+  "id": "vivian-9cc22d29",
+  "who": "vivian",
+  "text": "That rumble? Just butterflies. You brought them."
+ },
+ {
+  "id": "vivian-8d1ac288",
+  "who": "vivian",
+  "text": "Leaving a lasting impression, are we?"
+ },
+ {
+  "id": "vivian-b15c0b26",
+  "who": "vivian",
+  "text": "Face to face already. I like how you work."
+ },
+ {
+  "id": "vivian-b7413e71",
+  "who": "vivian",
+  "text": "Take your time with this face. It took me years."
+ },
+ {
+  "id": "vivian-cea1d1f1",
+  "who": "vivian",
+  "text": "A spotlight, just for me? You should not have."
+ },
+ {
+  "id": "vivian-4009f3fd",
+  "who": "vivian",
+  "text": "Left, right, left. Is this a disco? Shall we dance?"
+ },
+ {
+  "id": "vivian-a5190a9f",
+  "who": "vivian",
+  "text": "You wiggle a finger and I look at your nose. Our own secret language."
+ },
+ {
+  "id": "vivian-4efc9aea",
+  "who": "vivian",
+  "text": "Staring at your nose is part of the test. Enjoying it is my own idea."
+ },
+ {
+  "id": "vivian-27898109",
+  "who": "vivian",
+  "text": "I would follow that finger anywhere."
+ },
+ {
+  "id": "vivian-e1a50fd2",
+  "who": "vivian",
+  "text": "Hand on my jaw? This is the part where the music starts."
+ },
+ {
+  "id": "vivian-930541f4",
+  "who": "vivian",
+  "text": "Cotton wool? You do know how to treat a person."
+ },
+ {
+  "id": "vivian-7f5197ba",
+  "who": "vivian",
+  "text": "That was my flirting face. The other two were for the examiner."
+ },
+ {
+  "id": "vivian-a71665e1",
+  "who": "vivian",
+  "text": "That hum is nice. Your voice is nicer."
+ },
+ {
+  "id": "vivian-ff5d368c",
+  "who": "vivian",
+  "text": "If you wanted your hands on my shoulders, you could have offered a massage."
+ },
+ {
+  "id": "vivian-1a45ec92",
+  "who": "vivian",
+  "text": "Your finger, my nose, your finger. At what point do we exchange numbers?"
+ },
+ {
+  "id": "vivian-7124ca92",
+  "who": "vivian",
+  "text": "Admiring the arms? They are available for hugs after four."
+ },
+ {
+  "id": "vivian-13179a6c",
+  "who": "vivian",
+  "text": "Arms out, eyes closed. Is this where you give me a present?"
+ },
+ {
+  "id": "vivian-1a6f80f0",
+  "who": "vivian",
+  "text": "You have a lovely way of holding hands, for a professional."
+ },
+ {
+  "id": "vivian-e62dc891",
+  "who": "vivian",
+  "text": "Most people just say hello. You brought a hammer. I respect it."
+ },
+ {
+  "id": "vivian-5b43f6f2",
+  "who": "vivian",
+  "text": "Careful with that hammer. You are already making an impression."
+ },
+ {
+  "id": "vivian-70b6d599",
+  "who": "vivian",
+  "text": "We could skip the pushing and just slow dance."
+ },
+ {
+  "id": "vivian-62de557f",
+  "who": "vivian",
+  "text": "This is a very complicated way to hold my hand."
+ },
+ {
+  "id": "vivian-d21ab72b",
+  "who": "vivian",
+  "text": "Good vibrations. The fork is not bad either."
+ },
+ {
+  "id": "vivian-21231cbc",
+  "who": "vivian",
+  "text": "A round of applause for you. Literally."
+ },
+ {
+  "id": "vivian-956c4d45",
+  "who": "vivian",
+  "text": "Yes, they go all the way down."
+ },
+ {
+  "id": "vivian-6732f7ca",
+  "who": "vivian",
+  "text": "Rolling me like dough? You must be a keen baker. Marry me."
+ },
+ {
+  "id": "vivian-0a805c53",
+  "who": "vivian",
+  "text": "I would kick myself if I did not ask for your number."
+ },
+ {
+  "id": "vivian-92ca7a3b",
+  "who": "vivian",
+  "text": "Footwork like that, and you are still single?"
+ },
+ {
+  "id": "vivian-76aa2957",
+  "who": "vivian",
+  "text": "You push, I push back. Every good romance starts this way."
+ },
+ {
+  "id": "vivian-a6f1e2b4",
+  "who": "vivian",
+  "text": "You make my toes hum. Clinically. With a fork."
+ },
+ {
+  "id": "vivian-12084808",
+  "who": "vivian",
+  "text": "Did you enjoy the runway show? There is an encore if you clap."
+ },
+ {
+  "id": "vivian-5bb7ae8a",
+  "who": "vivian",
+  "text": "Eyes closed, and you right beside me. I have had worse evenings."
+ },
+ {
+  "id": "vivian-a00dd726",
+  "who": "vivian",
+  "text": "No ring. You may write that down in capitals."
+ },
+ {
+  "id": "vivian-30f0856d",
+  "who": "vivian",
+  "text": "Reading my palm? Does it say anything about a cute medical student?"
+ },
+ {
+  "id": "vivian-0665c252",
+  "who": "vivian",
+  "text": "I was praying for someone like you, and look, the form even asks me to."
+ },
+ {
+  "id": "vivian-c0c1ad77",
+  "who": "vivian",
+  "text": "We are holding hands and the examiner is just letting it happen."
+ },
+ {
+  "id": "vivian-72ff1e4b",
+  "who": "vivian",
+  "text": "One squeeze for hello, two for dinner."
+ },
+ {
+  "id": "vivian-f2f80a42",
+  "who": "vivian",
+  "text": "You know my knuckles better than my last three dates did."
+ },
+ {
+  "id": "vivian-2f10bec3",
+  "who": "vivian",
+  "text": "Found your coin. The reward is one coffee, with me."
+ },
+ {
+  "id": "vivian-bca0233e",
+  "who": "vivian",
+  "text": "From the front, the side and behind. You are nothing if not thorough."
+ },
+ {
+  "id": "vivian-777359e1",
+  "who": "vivian",
+  "text": "You asked me to walk away. I only did it so I could walk back."
+ },
+ {
+  "id": "vivian-66be5ad3",
+  "who": "vivian",
+  "text": "Counting my vertebrae? I am told the full set is very fetching."
+ },
+ {
+  "id": "vivian-79a907f2",
+  "who": "vivian",
+  "text": "Keep going. Purely for science."
+ },
+ {
+  "id": "vivian-6eef4dc0",
+  "who": "vivian",
+  "text": "A tape measure? If this is for a suit, I will take one for our wedding."
+ },
+ {
+  "id": "vivian-f0a5c63c",
+  "who": "vivian",
+  "text": "Up against the wall, and you brought a tape measure. Romance is not dead."
+ },
+ {
+  "id": "vivian-0402d817",
+  "who": "vivian",
+  "text": "Do the twist? Only if you promise me the next dance."
+ },
+ {
+  "id": "vivian-5fd29fea",
+  "who": "vivian",
+  "text": "You do lift a person up. By the heel, but still."
+ },
+ {
+  "id": "vivian-2ed08653",
+  "who": "vivian",
+  "text": "My legs have never had this much attention. They are flattered."
+ },
+ {
+  "id": "vivian-4b8ee50a",
+  "who": "vivian",
+  "text": "You are holding my toe. We are well past small talk."
+ },
+ {
+  "id": "vivian-d15d326e",
+  "who": "vivian",
+  "text": "Looking for my heart? You are starting from the far end, but I admire the plan."
+ },
+ {
+  "id": "vivian-9921cf21",
+  "who": "vivian",
+  "text": "Eight pulses. You could have stopped at my number."
+ },
+ {
+  "id": "vivian-6f0841f0",
+  "who": "vivian",
+  "text": "Legs up, legs down. Usually someone buys me brunch after a class like this."
+ },
+ {
+  "id": "vivian-c9c97ca4",
+  "who": "vivian",
+  "text": "You walked all the way around me. Do I pass?"
+ },
+ {
+  "id": "vivian-635704cd",
+  "who": "vivian",
+  "text": "You are tracing a map. I hope it leads to dinner."
+ },
+ {
+  "id": "vivian-78553ea9",
+  "who": "vivian",
+  "text": "Tap tap. Yes, I am in. For you, always."
+ },
+ {
+  "id": "vivian-9b54310c",
+  "who": "vivian",
+  "text": "A ribbon round my leg. Am I the present or the wrapping?"
+ },
+ {
+  "id": "vivian-ad15dbf9",
+  "who": "vivian",
+  "text": "Tiptoes. Now I am the right height to ask you out."
+ },
+ {
+  "id": "vivian-3b443a2d",
+  "who": "vivian",
+  "text": "Everyone compliments the eyes. You went straight for the neck. Bold."
+ },
+ {
+  "id": "vivian-6f084cb3",
+  "who": "vivian",
+  "text": "I have never sipped water with such an audience. Shall we try wine next time?"
+ },
+ {
+  "id": "vivian-81ef3a90",
+  "who": "vivian",
+  "text": "Standing behind me, hands on my neck. You could at least hum something romantic."
+ },
+ {
+  "id": "vivian-e17c1ea3",
+  "who": "vivian",
+  "text": "Is this still the examination, or do I get the full spa package?"
+ },
+ {
+  "id": "vivian-ed71e6d5",
+  "who": "vivian",
+  "text": "You hold hands like someone who means it."
+ },
+ {
+  "id": "vivian-47f266fa",
+  "who": "vivian",
+  "text": "Thirty whole seconds of hand-holding. People will talk."
+ },
+ {
+  "id": "vivian-42a23aea",
+  "who": "vivian",
+  "text": "Push harder. I like someone who can hold their own."
+ },
+ {
+  "id": "vivian-c2ea839a",
+  "who": "vivian",
+  "text": "Look as long as you need. There is no co-payment for gazing."
+ },
+ {
+  "id": "vivian-dfab3d5f",
+  "who": "vivian",
+  "text": "My eyes follow you round the ward anyway. This is just the paperwork."
+ },
+ {
+  "id": "vivian-15be793d",
+  "who": "vivian",
+  "text": "If you wanted me to whisper something, you only had to ask."
+ },
+ {
+  "id": "vivian-8d24ad5c",
+  "who": "vivian",
+  "text": "A tight hug for my arm. The rest of me is filing a complaint."
+ },
+ {
+  "id": "vivian-231219ea",
+  "who": "vivian",
+  "text": "Back to the same arm. I knew you had a favourite."
+ },
+ {
+  "id": "vivian-f5ec1ede",
+  "who": "vivian",
+  "text": "Three minutes alone with you, and all we did was watch the clock."
+ },
+ {
+  "id": "vivian-2581bb10",
+  "who": "vivian",
+  "text": "Best three minutes of standing around I have ever had."
+ },
+ {
+  "id": "vivian-032d16e4",
+  "who": "vivian",
+  "text": "You put me under pressure and I still like you."
+ },
+ {
+  "id": "vivian-a22e9642",
+  "who": "vivian",
+  "text": "You listen with your whole face. It is a good face."
+ },
+ {
+  "id": "vivian-e0793998",
+  "who": "vivian",
+  "text": "You can ask me the next one slower. I like your voice."
+ },
+ {
+  "id": "vivian-889ea360",
+  "who": "vivian",
+  "text": "So many questions. On a normal date I would get to ask one too."
+ },
+ {
+  "id": "vivian-b1e56ed6",
+  "who": "vivian",
+  "text": "You ask such personal things, and you have not even bought me kopi."
+ },
+ {
+  "id": "vivian-bef262f0",
+  "who": "vivian",
+  "text": "Is there a tray in there for \"charming\"? Asking for myself."
+ },
+ {
+  "id": "vivian-ac242180",
+  "who": "vivian",
+  "text": "You sort those trays beautifully. Very attractive quality."
+ },
+ {
+  "id": "vivian-1fecf772",
+  "who": "vivian",
+  "text": "Next you will ask for my phone number. The answer is yes."
+ },
+ {
+  "id": "vivian-2e0ffef2",
+  "who": "vivian",
+  "text": "Is this a survey or an interview for the position of your plus-one?"
+ },
+ {
+  "id": "vivian-aae19dfd",
+  "who": "vivian",
+  "text": "You hold those cards like a professional. Poker, some time?"
+ },
+ {
+  "id": "vivian-6fea2de9",
+  "who": "vivian",
+  "text": "Do I get a gold star, or do I just get you?"
+ },
+ {
+  "id": "vivian-1016d334",
+  "who": "vivian",
+  "text": "I would sit any exam if you were the invigilator."
+ },
+ {
+  "id": "vivian-081cb329",
+  "who": "vivian",
+  "text": "Ten questions, and not one of them is \"are you free on Friday\"."
+ },
+ {
+  "id": "vivian-2583fc77",
+  "who": "vivian",
+  "text": "Are you a cannula? Because you got under my skin on the first try."
+ },
+ {
+  "id": "vivian-06f63d0d",
+  "who": "vivian",
+  "text": "Are you an ECG? You keep tracing my heart."
+ },
+ {
+  "id": "vivian-bea491df",
+  "who": "vivian",
+  "text": "You must be a beta agonist. My heart just sped up."
+ },
+ {
+  "id": "vivian-fd4e7342",
+  "who": "vivian",
+  "text": "Is this a mini-CEX or a first date? I dressed for both."
+ },
+ {
+  "id": "vivian-b6a04a80",
+  "who": "vivian",
+  "text": "My chief complaint is that you have to leave eventually."
+ },
+ {
+  "id": "vivian-ce13fefe",
+  "who": "vivian",
+  "text": "I would let you take my history any time. There are some good stories in there."
+ },
+ {
+  "id": "vivian-ff6173a9",
+  "who": "vivian",
+  "text": "Do you have a referral for this chemistry?"
+ },
+ {
+  "id": "vivian-00ceac3d",
+  "who": "vivian",
+  "text": "You are like a good NSAID. You take the edge off."
+ },
+ {
+  "id": "vivian-5324006e",
+  "who": "vivian",
+  "text": "Prescribe me your number. Once daily, with food."
+ },
+ {
+  "id": "vivian-a7bbd64f",
+  "who": "vivian",
+  "text": "They said the doctor would be with me shortly. They did not say the doctor would be cute."
+ },
+ {
+  "id": "vivian-24b23bcc",
+  "who": "vivian",
+  "text": "Lost in thought, or lost in my eyes?"
+ },
+ {
+  "id": "vivian-fc8d982c",
+  "who": "vivian",
+  "text": "Take your time. I like the view."
+ },
+ {
+  "id": "vivian-f9e423d4",
+  "who": "vivian",
+  "text": "You can stare. It is teaching hours."
+ },
+ {
+  "id": "vivian-86a651b3",
+  "who": "vivian",
+  "text": "Well, hello. The bedside manner has already started working."
+ },
+ {
+  "id": "vivian-fe46d282",
+  "who": "vivian",
+  "text": "Same time next week? I can find a symptom."
+ },
+ {
+  "id": "vivian-4e9bcc9c",
+  "who": "vivian",
+  "text": "I give you ten out of ten. That is not a pain score."
+ },
+ {
+  "id": "vivian-ed8d1d81",
+  "who": "vivian",
+  "text": "I saw a bright light. Then I saw you. Same thing, really."
+ },
+ {
+  "id": "vivian-4d96af58",
+  "who": "vivian",
+  "text": "You restarted my heart. You have to take me to dinner now."
+ },
+ {
+  "id": "marcus-6f106390",
+  "who": "marcus",
+  "text": "You can just say you want to hold hands."
+ },
+ {
+  "id": "marcus-79f3b13c",
+  "who": "marcus",
+  "text": "Checking for a ring? Good news."
+ },
+ {
+  "id": "marcus-aa82b550",
+  "who": "marcus",
+  "text": "If it is fast, that is on you."
+ },
+ {
+  "id": "marcus-2e2f1250",
+  "who": "marcus",
+  "text": "Thirty seconds of holding hands. I have had shorter relationships."
+ },
+ {
+  "id": "marcus-5cbc56fb",
+  "who": "marcus",
+  "text": "Count slowly. No rush."
+ },
+ {
+  "id": "marcus-9aec17d3",
+  "who": "marcus",
+  "text": "Hands up already? We only just met."
+ },
+ {
+  "id": "marcus-1fcf1022",
+  "who": "marcus",
+  "text": "Both hands? Now it is serious."
+ },
+ {
+  "id": "marcus-4a204cfd",
+  "who": "marcus",
+  "text": "Careful. People get lost in there."
+ },
+ {
+  "id": "marcus-f859967d",
+  "who": "marcus",
+  "text": "Is that the light, or are you just dazzling?"
+ },
+ {
+  "id": "marcus-1c2b7d51",
+  "who": "marcus",
+  "text": "Say \"ah\"? You took the word out of my mouth."
+ },
+ {
+  "id": "marcus-8b231987",
+  "who": "marcus",
+  "text": "Staring at my neck. Are you a doctor or a vampire?"
+ },
+ {
+  "id": "marcus-15c38c80",
+  "who": "marcus",
+  "text": "You take my breath away. Literally, a little."
+ },
+ {
+  "id": "marcus-a5e7d4e6",
+  "who": "marcus",
+  "text": "Found my heart already? Most people take three dates."
+ },
+ {
+  "id": "marcus-574fd4da",
+  "who": "marcus",
+  "text": "That beat has your name on it."
+ },
+ {
+  "id": "marcus-8bed55a3",
+  "who": "marcus",
+  "text": "You really know how to get the blood to my head."
+ },
+ {
+  "id": "marcus-3a962b1f",
+  "who": "marcus",
+  "text": "Hear that? It is saying your name."
+ },
+ {
+  "id": "marcus-015079fe",
+  "who": "marcus",
+  "text": "Cold stethoscope, warm hands. I like the contrast."
+ },
+ {
+  "id": "marcus-54c09b8e",
+  "who": "marcus",
+  "text": "Rolling over for you on day one. My friends will talk."
+ },
+ {
+  "id": "marcus-5303fb9f",
+  "who": "marcus",
+  "text": "All these valves and you still opened my heart."
+ },
+ {
+  "id": "marcus-1271e13e",
+  "who": "marcus",
+  "text": "Hold my breath? I have been doing that since you walked in."
+ },
+ {
+  "id": "marcus-88853115",
+  "who": "marcus",
+  "text": "Watching my chest that closely? Buy me kopi first."
+ },
+ {
+  "id": "marcus-42624c05",
+  "who": "marcus",
+  "text": "Is this an examination or a hug? Either is fine."
+ },
+ {
+  "id": "marcus-bc183c80",
+  "who": "marcus",
+  "text": "Knock knock. Yes, I am home."
+ },
+ {
+  "id": "marcus-0645572b",
+  "who": "marcus",
+  "text": "Nice rhythm. Do you do weddings?"
+ },
+ {
+  "id": "marcus-6e543f7f",
+  "who": "marcus",
+  "text": "Take a deep breath, you said. I tried. You were in the way."
+ },
+ {
+  "id": "marcus-0095f527",
+  "who": "marcus",
+  "text": "Hugging a pillow. It is not my first choice of company."
+ },
+ {
+  "id": "marcus-5f1b6a32",
+  "who": "marcus",
+  "text": "Little to the left. Oh, this is medical. Carry on."
+ },
+ {
+  "id": "marcus-d42ea5fd",
+  "who": "marcus",
+  "text": "See anything you like? Clinically, I mean."
+ },
+ {
+  "id": "marcus-58e5202c",
+  "who": "marcus",
+  "text": "Stop? But we just started."
+ },
+ {
+  "id": "marcus-a85a64ce",
+  "who": "marcus",
+  "text": "Gentle hands. You are a keeper."
+ },
+ {
+  "id": "marcus-e1ab9f3f",
+  "who": "marcus",
+  "text": "I would share my liver with you. It is basically a proposal."
+ },
+ {
+  "id": "marcus-90bf5c04",
+  "who": "marcus",
+  "text": "Nobody has ever gone looking for my spleen before. I am touched."
+ },
+ {
+  "id": "marcus-3260c9b0",
+  "who": "marcus",
+  "text": "I have two kidneys. One is yours if you ask nicely."
+ },
+ {
+  "id": "marcus-3879ca49",
+  "who": "marcus",
+  "text": "You make me go all over the place."
+ },
+ {
+  "id": "marcus-9cc22d29",
+  "who": "marcus",
+  "text": "That rumble? Just butterflies. You brought them."
+ },
+ {
+  "id": "marcus-8d1ac288",
+  "who": "marcus",
+  "text": "Leaving a lasting impression, are we?"
+ },
+ {
+  "id": "marcus-b15c0b26",
+  "who": "marcus",
+  "text": "Face to face already. I like how you work."
+ },
+ {
+  "id": "marcus-b7413e71",
+  "who": "marcus",
+  "text": "Take your time with this face. It took me years."
+ },
+ {
+  "id": "marcus-cea1d1f1",
+  "who": "marcus",
+  "text": "A spotlight, just for me? You should not have."
+ },
+ {
+  "id": "marcus-4009f3fd",
+  "who": "marcus",
+  "text": "Left, right, left. Is this a disco? Shall we dance?"
+ },
+ {
+  "id": "marcus-a5190a9f",
+  "who": "marcus",
+  "text": "You wiggle a finger and I look at your nose. Our own secret language."
+ },
+ {
+  "id": "marcus-4efc9aea",
+  "who": "marcus",
+  "text": "Staring at your nose is part of the test. Enjoying it is my own idea."
+ },
+ {
+  "id": "marcus-27898109",
+  "who": "marcus",
+  "text": "I would follow that finger anywhere."
+ },
+ {
+  "id": "marcus-e1a50fd2",
+  "who": "marcus",
+  "text": "Hand on my jaw? This is the part where the music starts."
+ },
+ {
+  "id": "marcus-930541f4",
+  "who": "marcus",
+  "text": "Cotton wool? You do know how to treat a person."
+ },
+ {
+  "id": "marcus-7f5197ba",
+  "who": "marcus",
+  "text": "That was my flirting face. The other two were for the examiner."
+ },
+ {
+  "id": "marcus-a71665e1",
+  "who": "marcus",
+  "text": "That hum is nice. Your voice is nicer."
+ },
+ {
+  "id": "marcus-ff5d368c",
+  "who": "marcus",
+  "text": "If you wanted your hands on my shoulders, you could have offered a massage."
+ },
+ {
+  "id": "marcus-1a45ec92",
+  "who": "marcus",
+  "text": "Your finger, my nose, your finger. At what point do we exchange numbers?"
+ },
+ {
+  "id": "marcus-7124ca92",
+  "who": "marcus",
+  "text": "Admiring the arms? They are available for hugs after four."
+ },
+ {
+  "id": "marcus-13179a6c",
+  "who": "marcus",
+  "text": "Arms out, eyes closed. Is this where you give me a present?"
+ },
+ {
+  "id": "marcus-1a6f80f0",
+  "who": "marcus",
+  "text": "You have a lovely way of holding hands, for a professional."
+ },
+ {
+  "id": "marcus-e62dc891",
+  "who": "marcus",
+  "text": "Most people just say hello. You brought a hammer. I respect it."
+ },
+ {
+  "id": "marcus-5b43f6f2",
+  "who": "marcus",
+  "text": "Careful with that hammer. You are already making an impression."
+ },
+ {
+  "id": "marcus-70b6d599",
+  "who": "marcus",
+  "text": "We could skip the pushing and just slow dance."
+ },
+ {
+  "id": "marcus-62de557f",
+  "who": "marcus",
+  "text": "This is a very complicated way to hold my hand."
+ },
+ {
+  "id": "marcus-d21ab72b",
+  "who": "marcus",
+  "text": "Good vibrations. The fork is not bad either."
+ },
+ {
+  "id": "marcus-21231cbc",
+  "who": "marcus",
+  "text": "A round of applause for you. Literally."
+ },
+ {
+  "id": "marcus-956c4d45",
+  "who": "marcus",
+  "text": "Yes, they go all the way down."
+ },
+ {
+  "id": "marcus-6732f7ca",
+  "who": "marcus",
+  "text": "Rolling me like dough? You must be a keen baker. Marry me."
+ },
+ {
+  "id": "marcus-0a805c53",
+  "who": "marcus",
+  "text": "I would kick myself if I did not ask for your number."
+ },
+ {
+  "id": "marcus-92ca7a3b",
+  "who": "marcus",
+  "text": "Footwork like that, and you are still single?"
+ },
+ {
+  "id": "marcus-76aa2957",
+  "who": "marcus",
+  "text": "You push, I push back. Every good romance starts this way."
+ },
+ {
+  "id": "marcus-a6f1e2b4",
+  "who": "marcus",
+  "text": "You make my toes hum. Clinically. With a fork."
+ },
+ {
+  "id": "marcus-12084808",
+  "who": "marcus",
+  "text": "Did you enjoy the runway show? There is an encore if you clap."
+ },
+ {
+  "id": "marcus-5bb7ae8a",
+  "who": "marcus",
+  "text": "Eyes closed, and you right beside me. I have had worse evenings."
+ },
+ {
+  "id": "marcus-a00dd726",
+  "who": "marcus",
+  "text": "No ring. You may write that down in capitals."
+ },
+ {
+  "id": "marcus-30f0856d",
+  "who": "marcus",
+  "text": "Reading my palm? Does it say anything about a cute medical student?"
+ },
+ {
+  "id": "marcus-0665c252",
+  "who": "marcus",
+  "text": "I was praying for someone like you, and look, the form even asks me to."
+ },
+ {
+  "id": "marcus-c0c1ad77",
+  "who": "marcus",
+  "text": "We are holding hands and the examiner is just letting it happen."
+ },
+ {
+  "id": "marcus-72ff1e4b",
+  "who": "marcus",
+  "text": "One squeeze for hello, two for dinner."
+ },
+ {
+  "id": "marcus-f2f80a42",
+  "who": "marcus",
+  "text": "You know my knuckles better than my last three dates did."
+ },
+ {
+  "id": "marcus-2f10bec3",
+  "who": "marcus",
+  "text": "Found your coin. The reward is one coffee, with me."
+ },
+ {
+  "id": "marcus-bca0233e",
+  "who": "marcus",
+  "text": "From the front, the side and behind. You are nothing if not thorough."
+ },
+ {
+  "id": "marcus-777359e1",
+  "who": "marcus",
+  "text": "You asked me to walk away. I only did it so I could walk back."
+ },
+ {
+  "id": "marcus-66be5ad3",
+  "who": "marcus",
+  "text": "Counting my vertebrae? I am told the full set is very fetching."
+ },
+ {
+  "id": "marcus-79a907f2",
+  "who": "marcus",
+  "text": "Keep going. Purely for science."
+ },
+ {
+  "id": "marcus-6eef4dc0",
+  "who": "marcus",
+  "text": "A tape measure? If this is for a suit, I will take one for our wedding."
+ },
+ {
+  "id": "marcus-f0a5c63c",
+  "who": "marcus",
+  "text": "Up against the wall, and you brought a tape measure. Romance is not dead."
+ },
+ {
+  "id": "marcus-0402d817",
+  "who": "marcus",
+  "text": "Do the twist? Only if you promise me the next dance."
+ },
+ {
+  "id": "marcus-5fd29fea",
+  "who": "marcus",
+  "text": "You do lift a person up. By the heel, but still."
+ },
+ {
+  "id": "marcus-2ed08653",
+  "who": "marcus",
+  "text": "My legs have never had this much attention. They are flattered."
+ },
+ {
+  "id": "marcus-4b8ee50a",
+  "who": "marcus",
+  "text": "You are holding my toe. We are well past small talk."
+ },
+ {
+  "id": "marcus-d15d326e",
+  "who": "marcus",
+  "text": "Looking for my heart? You are starting from the far end, but I admire the plan."
+ },
+ {
+  "id": "marcus-9921cf21",
+  "who": "marcus",
+  "text": "Eight pulses. You could have stopped at my number."
+ },
+ {
+  "id": "marcus-6f0841f0",
+  "who": "marcus",
+  "text": "Legs up, legs down. Usually someone buys me brunch after a class like this."
+ },
+ {
+  "id": "marcus-c9c97ca4",
+  "who": "marcus",
+  "text": "You walked all the way around me. Do I pass?"
+ },
+ {
+  "id": "marcus-635704cd",
+  "who": "marcus",
+  "text": "You are tracing a map. I hope it leads to dinner."
+ },
+ {
+  "id": "marcus-78553ea9",
+  "who": "marcus",
+  "text": "Tap tap. Yes, I am in. For you, always."
+ },
+ {
+  "id": "marcus-9b54310c",
+  "who": "marcus",
+  "text": "A ribbon round my leg. Am I the present or the wrapping?"
+ },
+ {
+  "id": "marcus-ad15dbf9",
+  "who": "marcus",
+  "text": "Tiptoes. Now I am the right height to ask you out."
+ },
+ {
+  "id": "marcus-3b443a2d",
+  "who": "marcus",
+  "text": "Everyone compliments the eyes. You went straight for the neck. Bold."
+ },
+ {
+  "id": "marcus-6f084cb3",
+  "who": "marcus",
+  "text": "I have never sipped water with such an audience. Shall we try wine next time?"
+ },
+ {
+  "id": "marcus-81ef3a90",
+  "who": "marcus",
+  "text": "Standing behind me, hands on my neck. You could at least hum something romantic."
+ },
+ {
+  "id": "marcus-e17c1ea3",
+  "who": "marcus",
+  "text": "Is this still the examination, or do I get the full spa package?"
+ },
+ {
+  "id": "marcus-ed71e6d5",
+  "who": "marcus",
+  "text": "You hold hands like someone who means it."
+ },
+ {
+  "id": "marcus-47f266fa",
+  "who": "marcus",
+  "text": "Thirty whole seconds of hand-holding. People will talk."
+ },
+ {
+  "id": "marcus-42a23aea",
+  "who": "marcus",
+  "text": "Push harder. I like someone who can hold their own."
+ },
+ {
+  "id": "marcus-c2ea839a",
+  "who": "marcus",
+  "text": "Look as long as you need. There is no co-payment for gazing."
+ },
+ {
+  "id": "marcus-dfab3d5f",
+  "who": "marcus",
+  "text": "My eyes follow you round the ward anyway. This is just the paperwork."
+ },
+ {
+  "id": "marcus-15be793d",
+  "who": "marcus",
+  "text": "If you wanted me to whisper something, you only had to ask."
+ },
+ {
+  "id": "marcus-8d24ad5c",
+  "who": "marcus",
+  "text": "A tight hug for my arm. The rest of me is filing a complaint."
+ },
+ {
+  "id": "marcus-231219ea",
+  "who": "marcus",
+  "text": "Back to the same arm. I knew you had a favourite."
+ },
+ {
+  "id": "marcus-f5ec1ede",
+  "who": "marcus",
+  "text": "Three minutes alone with you, and all we did was watch the clock."
+ },
+ {
+  "id": "marcus-2581bb10",
+  "who": "marcus",
+  "text": "Best three minutes of standing around I have ever had."
+ },
+ {
+  "id": "marcus-032d16e4",
+  "who": "marcus",
+  "text": "You put me under pressure and I still like you."
+ },
+ {
+  "id": "marcus-a22e9642",
+  "who": "marcus",
+  "text": "You listen with your whole face. It is a good face."
+ },
+ {
+  "id": "marcus-e0793998",
+  "who": "marcus",
+  "text": "You can ask me the next one slower. I like your voice."
+ },
+ {
+  "id": "marcus-889ea360",
+  "who": "marcus",
+  "text": "So many questions. On a normal date I would get to ask one too."
+ },
+ {
+  "id": "marcus-b1e56ed6",
+  "who": "marcus",
+  "text": "You ask such personal things, and you have not even bought me kopi."
+ },
+ {
+  "id": "marcus-bef262f0",
+  "who": "marcus",
+  "text": "Is there a tray in there for \"charming\"? Asking for myself."
+ },
+ {
+  "id": "marcus-ac242180",
+  "who": "marcus",
+  "text": "You sort those trays beautifully. Very attractive quality."
+ },
+ {
+  "id": "marcus-1fecf772",
+  "who": "marcus",
+  "text": "Next you will ask for my phone number. The answer is yes."
+ },
+ {
+  "id": "marcus-2e0ffef2",
+  "who": "marcus",
+  "text": "Is this a survey or an interview for the position of your plus-one?"
+ },
+ {
+  "id": "marcus-aae19dfd",
+  "who": "marcus",
+  "text": "You hold those cards like a professional. Poker, some time?"
+ },
+ {
+  "id": "marcus-6fea2de9",
+  "who": "marcus",
+  "text": "Do I get a gold star, or do I just get you?"
+ },
+ {
+  "id": "marcus-1016d334",
+  "who": "marcus",
+  "text": "I would sit any exam if you were the invigilator."
+ },
+ {
+  "id": "marcus-081cb329",
+  "who": "marcus",
+  "text": "Ten questions, and not one of them is \"are you free on Friday\"."
+ },
+ {
+  "id": "marcus-2583fc77",
+  "who": "marcus",
+  "text": "Are you a cannula? Because you got under my skin on the first try."
+ },
+ {
+  "id": "marcus-06f63d0d",
+  "who": "marcus",
+  "text": "Are you an ECG? You keep tracing my heart."
+ },
+ {
+  "id": "marcus-bea491df",
+  "who": "marcus",
+  "text": "You must be a beta agonist. My heart just sped up."
+ },
+ {
+  "id": "marcus-fd4e7342",
+  "who": "marcus",
+  "text": "Is this a mini-CEX or a first date? I dressed for both."
+ },
+ {
+  "id": "marcus-b6a04a80",
+  "who": "marcus",
+  "text": "My chief complaint is that you have to leave eventually."
+ },
+ {
+  "id": "marcus-ce13fefe",
+  "who": "marcus",
+  "text": "I would let you take my history any time. There are some good stories in there."
+ },
+ {
+  "id": "marcus-ff6173a9",
+  "who": "marcus",
+  "text": "Do you have a referral for this chemistry?"
+ },
+ {
+  "id": "marcus-00ceac3d",
+  "who": "marcus",
+  "text": "You are like a good NSAID. You take the edge off."
+ },
+ {
+  "id": "marcus-5324006e",
+  "who": "marcus",
+  "text": "Prescribe me your number. Once daily, with food."
+ },
+ {
+  "id": "marcus-a7bbd64f",
+  "who": "marcus",
+  "text": "They said the doctor would be with me shortly. They did not say the doctor would be cute."
+ },
+ {
+  "id": "marcus-24b23bcc",
+  "who": "marcus",
+  "text": "Lost in thought, or lost in my eyes?"
+ },
+ {
+  "id": "marcus-fc8d982c",
+  "who": "marcus",
+  "text": "Take your time. I like the view."
+ },
+ {
+  "id": "marcus-f9e423d4",
+  "who": "marcus",
+  "text": "You can stare. It is teaching hours."
+ },
+ {
+  "id": "marcus-86a651b3",
+  "who": "marcus",
+  "text": "Well, hello. The bedside manner has already started working."
+ },
+ {
+  "id": "marcus-fe46d282",
+  "who": "marcus",
+  "text": "Same time next week? I can find a symptom."
+ },
+ {
+  "id": "marcus-4e9bcc9c",
+  "who": "marcus",
+  "text": "I give you ten out of ten. That is not a pain score."
+ },
+ {
+  "id": "marcus-ed8d1d81",
+  "who": "marcus",
+  "text": "I saw a bright light. Then I saw you. Same thing, really."
+ },
+ {
+  "id": "marcus-4d96af58",
+  "who": "marcus",
+  "text": "You restarted my heart. You have to take me to dinner now."
+ },
+ {
+  "id": "mochi-6f106390",
+  "who": "mochi",
+  "text": "You can just say you want to hold hands."
+ },
+ {
+  "id": "mochi-79f3b13c",
+  "who": "mochi",
+  "text": "Checking for a ring? Good news."
+ },
+ {
+  "id": "mochi-aa82b550",
+  "who": "mochi",
+  "text": "If it is fast, that is on you."
+ },
+ {
+  "id": "mochi-2e2f1250",
+  "who": "mochi",
+  "text": "Thirty seconds of holding hands. I have had shorter relationships."
+ },
+ {
+  "id": "mochi-5cbc56fb",
+  "who": "mochi",
+  "text": "Count slowly. No rush."
+ },
+ {
+  "id": "mochi-9aec17d3",
+  "who": "mochi",
+  "text": "Hands up already? We only just met."
+ },
+ {
+  "id": "mochi-1fcf1022",
+  "who": "mochi",
+  "text": "Both hands? Now it is serious."
+ },
+ {
+  "id": "mochi-4a204cfd",
+  "who": "mochi",
+  "text": "Careful. People get lost in there."
+ },
+ {
+  "id": "mochi-f859967d",
+  "who": "mochi",
+  "text": "Is that the light, or are you just dazzling?"
+ },
+ {
+  "id": "mochi-1c2b7d51",
+  "who": "mochi",
+  "text": "Say \"ah\"? You took the word out of my mouth."
+ },
+ {
+  "id": "mochi-8b231987",
+  "who": "mochi",
+  "text": "Staring at my neck. Are you a doctor or a vampire?"
+ },
+ {
+  "id": "mochi-15c38c80",
+  "who": "mochi",
+  "text": "You take my breath away. Literally, a little."
+ },
+ {
+  "id": "mochi-a5e7d4e6",
+  "who": "mochi",
+  "text": "Found my heart already? Most people take three dates."
+ },
+ {
+  "id": "mochi-574fd4da",
+  "who": "mochi",
+  "text": "That beat has your name on it."
+ },
+ {
+  "id": "mochi-8bed55a3",
+  "who": "mochi",
+  "text": "You really know how to get the blood to my head."
+ },
+ {
+  "id": "mochi-3a962b1f",
+  "who": "mochi",
+  "text": "Hear that? It is saying your name."
+ },
+ {
+  "id": "mochi-015079fe",
+  "who": "mochi",
+  "text": "Cold stethoscope, warm hands. I like the contrast."
+ },
+ {
+  "id": "mochi-54c09b8e",
+  "who": "mochi",
+  "text": "Rolling over for you on day one. My friends will talk."
+ },
+ {
+  "id": "mochi-5303fb9f",
+  "who": "mochi",
+  "text": "All these valves and you still opened my heart."
+ },
+ {
+  "id": "mochi-1271e13e",
+  "who": "mochi",
+  "text": "Hold my breath? I have been doing that since you walked in."
+ },
+ {
+  "id": "mochi-88853115",
+  "who": "mochi",
+  "text": "Watching my chest that closely? Buy me kopi first."
+ },
+ {
+  "id": "mochi-42624c05",
+  "who": "mochi",
+  "text": "Is this an examination or a hug? Either is fine."
+ },
+ {
+  "id": "mochi-bc183c80",
+  "who": "mochi",
+  "text": "Knock knock. Yes, I am home."
+ },
+ {
+  "id": "mochi-0645572b",
+  "who": "mochi",
+  "text": "Nice rhythm. Do you do weddings?"
+ },
+ {
+  "id": "mochi-6e543f7f",
+  "who": "mochi",
+  "text": "Take a deep breath, you said. I tried. You were in the way."
+ },
+ {
+  "id": "mochi-0095f527",
+  "who": "mochi",
+  "text": "Hugging a pillow. It is not my first choice of company."
+ },
+ {
+  "id": "mochi-5f1b6a32",
+  "who": "mochi",
+  "text": "Little to the left. Oh, this is medical. Carry on."
+ },
+ {
+  "id": "mochi-d42ea5fd",
+  "who": "mochi",
+  "text": "See anything you like? Clinically, I mean."
+ },
+ {
+  "id": "mochi-58e5202c",
+  "who": "mochi",
+  "text": "Stop? But we just started."
+ },
+ {
+  "id": "mochi-a85a64ce",
+  "who": "mochi",
+  "text": "Gentle hands. You are a keeper."
+ },
+ {
+  "id": "mochi-e1ab9f3f",
+  "who": "mochi",
+  "text": "I would share my liver with you. It is basically a proposal."
+ },
+ {
+  "id": "mochi-90bf5c04",
+  "who": "mochi",
+  "text": "Nobody has ever gone looking for my spleen before. I am touched."
+ },
+ {
+  "id": "mochi-3260c9b0",
+  "who": "mochi",
+  "text": "I have two kidneys. One is yours if you ask nicely."
+ },
+ {
+  "id": "mochi-3879ca49",
+  "who": "mochi",
+  "text": "You make me go all over the place."
+ },
+ {
+  "id": "mochi-9cc22d29",
+  "who": "mochi",
+  "text": "That rumble? Just butterflies. You brought them."
+ },
+ {
+  "id": "mochi-8d1ac288",
+  "who": "mochi",
+  "text": "Leaving a lasting impression, are we?"
+ },
+ {
+  "id": "mochi-b15c0b26",
+  "who": "mochi",
+  "text": "Face to face already. I like how you work."
+ },
+ {
+  "id": "mochi-b7413e71",
+  "who": "mochi",
+  "text": "Take your time with this face. It took me years."
+ },
+ {
+  "id": "mochi-cea1d1f1",
+  "who": "mochi",
+  "text": "A spotlight, just for me? You should not have."
+ },
+ {
+  "id": "mochi-4009f3fd",
+  "who": "mochi",
+  "text": "Left, right, left. Is this a disco? Shall we dance?"
+ },
+ {
+  "id": "mochi-a5190a9f",
+  "who": "mochi",
+  "text": "You wiggle a finger and I look at your nose. Our own secret language."
+ },
+ {
+  "id": "mochi-4efc9aea",
+  "who": "mochi",
+  "text": "Staring at your nose is part of the test. Enjoying it is my own idea."
+ },
+ {
+  "id": "mochi-27898109",
+  "who": "mochi",
+  "text": "I would follow that finger anywhere."
+ },
+ {
+  "id": "mochi-e1a50fd2",
+  "who": "mochi",
+  "text": "Hand on my jaw? This is the part where the music starts."
+ },
+ {
+  "id": "mochi-930541f4",
+  "who": "mochi",
+  "text": "Cotton wool? You do know how to treat a person."
+ },
+ {
+  "id": "mochi-7f5197ba",
+  "who": "mochi",
+  "text": "That was my flirting face. The other two were for the examiner."
+ },
+ {
+  "id": "mochi-a71665e1",
+  "who": "mochi",
+  "text": "That hum is nice. Your voice is nicer."
+ },
+ {
+  "id": "mochi-ff5d368c",
+  "who": "mochi",
+  "text": "If you wanted your hands on my shoulders, you could have offered a massage."
+ },
+ {
+  "id": "mochi-1a45ec92",
+  "who": "mochi",
+  "text": "Your finger, my nose, your finger. At what point do we exchange numbers?"
+ },
+ {
+  "id": "mochi-7124ca92",
+  "who": "mochi",
+  "text": "Admiring the arms? They are available for hugs after four."
+ },
+ {
+  "id": "mochi-13179a6c",
+  "who": "mochi",
+  "text": "Arms out, eyes closed. Is this where you give me a present?"
+ },
+ {
+  "id": "mochi-1a6f80f0",
+  "who": "mochi",
+  "text": "You have a lovely way of holding hands, for a professional."
+ },
+ {
+  "id": "mochi-e62dc891",
+  "who": "mochi",
+  "text": "Most people just say hello. You brought a hammer. I respect it."
+ },
+ {
+  "id": "mochi-5b43f6f2",
+  "who": "mochi",
+  "text": "Careful with that hammer. You are already making an impression."
+ },
+ {
+  "id": "mochi-70b6d599",
+  "who": "mochi",
+  "text": "We could skip the pushing and just slow dance."
+ },
+ {
+  "id": "mochi-62de557f",
+  "who": "mochi",
+  "text": "This is a very complicated way to hold my hand."
+ },
+ {
+  "id": "mochi-d21ab72b",
+  "who": "mochi",
+  "text": "Good vibrations. The fork is not bad either."
+ },
+ {
+  "id": "mochi-21231cbc",
+  "who": "mochi",
+  "text": "A round of applause for you. Literally."
+ },
+ {
+  "id": "mochi-956c4d45",
+  "who": "mochi",
+  "text": "Yes, they go all the way down."
+ },
+ {
+  "id": "mochi-6732f7ca",
+  "who": "mochi",
+  "text": "Rolling me like dough? You must be a keen baker. Marry me."
+ },
+ {
+  "id": "mochi-0a805c53",
+  "who": "mochi",
+  "text": "I would kick myself if I did not ask for your number."
+ },
+ {
+  "id": "mochi-92ca7a3b",
+  "who": "mochi",
+  "text": "Footwork like that, and you are still single?"
+ },
+ {
+  "id": "mochi-76aa2957",
+  "who": "mochi",
+  "text": "You push, I push back. Every good romance starts this way."
+ },
+ {
+  "id": "mochi-a6f1e2b4",
+  "who": "mochi",
+  "text": "You make my toes hum. Clinically. With a fork."
+ },
+ {
+  "id": "mochi-12084808",
+  "who": "mochi",
+  "text": "Did you enjoy the runway show? There is an encore if you clap."
+ },
+ {
+  "id": "mochi-5bb7ae8a",
+  "who": "mochi",
+  "text": "Eyes closed, and you right beside me. I have had worse evenings."
+ },
+ {
+  "id": "mochi-a00dd726",
+  "who": "mochi",
+  "text": "No ring. You may write that down in capitals."
+ },
+ {
+  "id": "mochi-30f0856d",
+  "who": "mochi",
+  "text": "Reading my palm? Does it say anything about a cute medical student?"
+ },
+ {
+  "id": "mochi-0665c252",
+  "who": "mochi",
+  "text": "I was praying for someone like you, and look, the form even asks me to."
+ },
+ {
+  "id": "mochi-c0c1ad77",
+  "who": "mochi",
+  "text": "We are holding hands and the examiner is just letting it happen."
+ },
+ {
+  "id": "mochi-72ff1e4b",
+  "who": "mochi",
+  "text": "One squeeze for hello, two for dinner."
+ },
+ {
+  "id": "mochi-f2f80a42",
+  "who": "mochi",
+  "text": "You know my knuckles better than my last three dates did."
+ },
+ {
+  "id": "mochi-2f10bec3",
+  "who": "mochi",
+  "text": "Found your coin. The reward is one coffee, with me."
+ },
+ {
+  "id": "mochi-bca0233e",
+  "who": "mochi",
+  "text": "From the front, the side and behind. You are nothing if not thorough."
+ },
+ {
+  "id": "mochi-777359e1",
+  "who": "mochi",
+  "text": "You asked me to walk away. I only did it so I could walk back."
+ },
+ {
+  "id": "mochi-66be5ad3",
+  "who": "mochi",
+  "text": "Counting my vertebrae? I am told the full set is very fetching."
+ },
+ {
+  "id": "mochi-79a907f2",
+  "who": "mochi",
+  "text": "Keep going. Purely for science."
+ },
+ {
+  "id": "mochi-6eef4dc0",
+  "who": "mochi",
+  "text": "A tape measure? If this is for a suit, I will take one for our wedding."
+ },
+ {
+  "id": "mochi-f0a5c63c",
+  "who": "mochi",
+  "text": "Up against the wall, and you brought a tape measure. Romance is not dead."
+ },
+ {
+  "id": "mochi-0402d817",
+  "who": "mochi",
+  "text": "Do the twist? Only if you promise me the next dance."
+ },
+ {
+  "id": "mochi-5fd29fea",
+  "who": "mochi",
+  "text": "You do lift a person up. By the heel, but still."
+ },
+ {
+  "id": "mochi-2ed08653",
+  "who": "mochi",
+  "text": "My legs have never had this much attention. They are flattered."
+ },
+ {
+  "id": "mochi-4b8ee50a",
+  "who": "mochi",
+  "text": "You are holding my toe. We are well past small talk."
+ },
+ {
+  "id": "mochi-d15d326e",
+  "who": "mochi",
+  "text": "Looking for my heart? You are starting from the far end, but I admire the plan."
+ },
+ {
+  "id": "mochi-9921cf21",
+  "who": "mochi",
+  "text": "Eight pulses. You could have stopped at my number."
+ },
+ {
+  "id": "mochi-6f0841f0",
+  "who": "mochi",
+  "text": "Legs up, legs down. Usually someone buys me brunch after a class like this."
+ },
+ {
+  "id": "mochi-c9c97ca4",
+  "who": "mochi",
+  "text": "You walked all the way around me. Do I pass?"
+ },
+ {
+  "id": "mochi-635704cd",
+  "who": "mochi",
+  "text": "You are tracing a map. I hope it leads to dinner."
+ },
+ {
+  "id": "mochi-78553ea9",
+  "who": "mochi",
+  "text": "Tap tap. Yes, I am in. For you, always."
+ },
+ {
+  "id": "mochi-9b54310c",
+  "who": "mochi",
+  "text": "A ribbon round my leg. Am I the present or the wrapping?"
+ },
+ {
+  "id": "mochi-ad15dbf9",
+  "who": "mochi",
+  "text": "Tiptoes. Now I am the right height to ask you out."
+ },
+ {
+  "id": "mochi-3b443a2d",
+  "who": "mochi",
+  "text": "Everyone compliments the eyes. You went straight for the neck. Bold."
+ },
+ {
+  "id": "mochi-6f084cb3",
+  "who": "mochi",
+  "text": "I have never sipped water with such an audience. Shall we try wine next time?"
+ },
+ {
+  "id": "mochi-81ef3a90",
+  "who": "mochi",
+  "text": "Standing behind me, hands on my neck. You could at least hum something romantic."
+ },
+ {
+  "id": "mochi-e17c1ea3",
+  "who": "mochi",
+  "text": "Is this still the examination, or do I get the full spa package?"
+ },
+ {
+  "id": "mochi-ed71e6d5",
+  "who": "mochi",
+  "text": "You hold hands like someone who means it."
+ },
+ {
+  "id": "mochi-47f266fa",
+  "who": "mochi",
+  "text": "Thirty whole seconds of hand-holding. People will talk."
+ },
+ {
+  "id": "mochi-42a23aea",
+  "who": "mochi",
+  "text": "Push harder. I like someone who can hold their own."
+ },
+ {
+  "id": "mochi-c2ea839a",
+  "who": "mochi",
+  "text": "Look as long as you need. There is no co-payment for gazing."
+ },
+ {
+  "id": "mochi-dfab3d5f",
+  "who": "mochi",
+  "text": "My eyes follow you round the ward anyway. This is just the paperwork."
+ },
+ {
+  "id": "mochi-15be793d",
+  "who": "mochi",
+  "text": "If you wanted me to whisper something, you only had to ask."
+ },
+ {
+  "id": "mochi-8d24ad5c",
+  "who": "mochi",
+  "text": "A tight hug for my arm. The rest of me is filing a complaint."
+ },
+ {
+  "id": "mochi-231219ea",
+  "who": "mochi",
+  "text": "Back to the same arm. I knew you had a favourite."
+ },
+ {
+  "id": "mochi-f5ec1ede",
+  "who": "mochi",
+  "text": "Three minutes alone with you, and all we did was watch the clock."
+ },
+ {
+  "id": "mochi-2581bb10",
+  "who": "mochi",
+  "text": "Best three minutes of standing around I have ever had."
+ },
+ {
+  "id": "mochi-032d16e4",
+  "who": "mochi",
+  "text": "You put me under pressure and I still like you."
+ },
+ {
+  "id": "mochi-a22e9642",
+  "who": "mochi",
+  "text": "You listen with your whole face. It is a good face."
+ },
+ {
+  "id": "mochi-e0793998",
+  "who": "mochi",
+  "text": "You can ask me the next one slower. I like your voice."
+ },
+ {
+  "id": "mochi-889ea360",
+  "who": "mochi",
+  "text": "So many questions. On a normal date I would get to ask one too."
+ },
+ {
+  "id": "mochi-b1e56ed6",
+  "who": "mochi",
+  "text": "You ask such personal things, and you have not even bought me kopi."
+ },
+ {
+  "id": "mochi-bef262f0",
+  "who": "mochi",
+  "text": "Is there a tray in there for \"charming\"? Asking for myself."
+ },
+ {
+  "id": "mochi-ac242180",
+  "who": "mochi",
+  "text": "You sort those trays beautifully. Very attractive quality."
+ },
+ {
+  "id": "mochi-1fecf772",
+  "who": "mochi",
+  "text": "Next you will ask for my phone number. The answer is yes."
+ },
+ {
+  "id": "mochi-2e0ffef2",
+  "who": "mochi",
+  "text": "Is this a survey or an interview for the position of your plus-one?"
+ },
+ {
+  "id": "mochi-aae19dfd",
+  "who": "mochi",
+  "text": "You hold those cards like a professional. Poker, some time?"
+ },
+ {
+  "id": "mochi-6fea2de9",
+  "who": "mochi",
+  "text": "Do I get a gold star, or do I just get you?"
+ },
+ {
+  "id": "mochi-1016d334",
+  "who": "mochi",
+  "text": "I would sit any exam if you were the invigilator."
+ },
+ {
+  "id": "mochi-081cb329",
+  "who": "mochi",
+  "text": "Ten questions, and not one of them is \"are you free on Friday\"."
+ },
+ {
+  "id": "mochi-2583fc77",
+  "who": "mochi",
+  "text": "Are you a cannula? Because you got under my skin on the first try."
+ },
+ {
+  "id": "mochi-06f63d0d",
+  "who": "mochi",
+  "text": "Are you an ECG? You keep tracing my heart."
+ },
+ {
+  "id": "mochi-bea491df",
+  "who": "mochi",
+  "text": "You must be a beta agonist. My heart just sped up."
+ },
+ {
+  "id": "mochi-fd4e7342",
+  "who": "mochi",
+  "text": "Is this a mini-CEX or a first date? I dressed for both."
+ },
+ {
+  "id": "mochi-b6a04a80",
+  "who": "mochi",
+  "text": "My chief complaint is that you have to leave eventually."
+ },
+ {
+  "id": "mochi-ce13fefe",
+  "who": "mochi",
+  "text": "I would let you take my history any time. There are some good stories in there."
+ },
+ {
+  "id": "mochi-ff6173a9",
+  "who": "mochi",
+  "text": "Do you have a referral for this chemistry?"
+ },
+ {
+  "id": "mochi-00ceac3d",
+  "who": "mochi",
+  "text": "You are like a good NSAID. You take the edge off."
+ },
+ {
+  "id": "mochi-5324006e",
+  "who": "mochi",
+  "text": "Prescribe me your number. Once daily, with food."
+ },
+ {
+  "id": "mochi-a7bbd64f",
+  "who": "mochi",
+  "text": "They said the doctor would be with me shortly. They did not say the doctor would be cute."
+ },
+ {
+  "id": "mochi-24b23bcc",
+  "who": "mochi",
+  "text": "Lost in thought, or lost in my eyes?"
+ },
+ {
+  "id": "mochi-fc8d982c",
+  "who": "mochi",
+  "text": "Take your time. I like the view."
+ },
+ {
+  "id": "mochi-f9e423d4",
+  "who": "mochi",
+  "text": "You can stare. It is teaching hours."
+ },
+ {
+  "id": "mochi-86a651b3",
+  "who": "mochi",
+  "text": "Well, hello. The bedside manner has already started working."
+ },
+ {
+  "id": "mochi-fe46d282",
+  "who": "mochi",
+  "text": "Same time next week? I can find a symptom."
+ },
+ {
+  "id": "mochi-4e9bcc9c",
+  "who": "mochi",
+  "text": "I give you ten out of ten. That is not a pain score."
+ },
+ {
+  "id": "mochi-ed8d1d81",
+  "who": "mochi",
+  "text": "I saw a bright light. Then I saw you. Same thing, really."
+ },
+ {
+  "id": "mochi-4d96af58",
+  "who": "mochi",
+  "text": "You restarted my heart. You have to take me to dinner now."
+ },
+ {
+  "id": "regular-6f106390",
+  "who": "regular",
+  "text": "You can just say you want to hold hands."
+ },
+ {
+  "id": "regular-79f3b13c",
+  "who": "regular",
+  "text": "Checking for a ring? Good news."
+ },
+ {
+  "id": "regular-aa82b550",
+  "who": "regular",
+  "text": "If it is fast, that is on you."
+ },
+ {
+  "id": "regular-2e2f1250",
+  "who": "regular",
+  "text": "Thirty seconds of holding hands. I have had shorter relationships."
+ },
+ {
+  "id": "regular-5cbc56fb",
+  "who": "regular",
+  "text": "Count slowly. No rush."
+ },
+ {
+  "id": "regular-9aec17d3",
+  "who": "regular",
+  "text": "Hands up already? We only just met."
+ },
+ {
+  "id": "regular-1fcf1022",
+  "who": "regular",
+  "text": "Both hands? Now it is serious."
+ },
+ {
+  "id": "regular-4a204cfd",
+  "who": "regular",
+  "text": "Careful. People get lost in there."
+ },
+ {
+  "id": "regular-f859967d",
+  "who": "regular",
+  "text": "Is that the light, or are you just dazzling?"
+ },
+ {
+  "id": "regular-1c2b7d51",
+  "who": "regular",
+  "text": "Say \"ah\"? You took the word out of my mouth."
+ },
+ {
+  "id": "regular-8b231987",
+  "who": "regular",
+  "text": "Staring at my neck. Are you a doctor or a vampire?"
+ },
+ {
+  "id": "regular-15c38c80",
+  "who": "regular",
+  "text": "You take my breath away. Literally, a little."
+ },
+ {
+  "id": "regular-a5e7d4e6",
+  "who": "regular",
+  "text": "Found my heart already? Most people take three dates."
+ },
+ {
+  "id": "regular-574fd4da",
+  "who": "regular",
+  "text": "That beat has your name on it."
+ },
+ {
+  "id": "regular-8bed55a3",
+  "who": "regular",
+  "text": "You really know how to get the blood to my head."
+ },
+ {
+  "id": "regular-3a962b1f",
+  "who": "regular",
+  "text": "Hear that? It is saying your name."
+ },
+ {
+  "id": "regular-015079fe",
+  "who": "regular",
+  "text": "Cold stethoscope, warm hands. I like the contrast."
+ },
+ {
+  "id": "regular-54c09b8e",
+  "who": "regular",
+  "text": "Rolling over for you on day one. My friends will talk."
+ },
+ {
+  "id": "regular-5303fb9f",
+  "who": "regular",
+  "text": "All these valves and you still opened my heart."
+ },
+ {
+  "id": "regular-1271e13e",
+  "who": "regular",
+  "text": "Hold my breath? I have been doing that since you walked in."
+ },
+ {
+  "id": "regular-88853115",
+  "who": "regular",
+  "text": "Watching my chest that closely? Buy me kopi first."
+ },
+ {
+  "id": "regular-42624c05",
+  "who": "regular",
+  "text": "Is this an examination or a hug? Either is fine."
+ },
+ {
+  "id": "regular-bc183c80",
+  "who": "regular",
+  "text": "Knock knock. Yes, I am home."
+ },
+ {
+  "id": "regular-0645572b",
+  "who": "regular",
+  "text": "Nice rhythm. Do you do weddings?"
+ },
+ {
+  "id": "regular-6e543f7f",
+  "who": "regular",
+  "text": "Take a deep breath, you said. I tried. You were in the way."
+ },
+ {
+  "id": "regular-0095f527",
+  "who": "regular",
+  "text": "Hugging a pillow. It is not my first choice of company."
+ },
+ {
+  "id": "regular-5f1b6a32",
+  "who": "regular",
+  "text": "Little to the left. Oh, this is medical. Carry on."
+ },
+ {
+  "id": "regular-d42ea5fd",
+  "who": "regular",
+  "text": "See anything you like? Clinically, I mean."
+ },
+ {
+  "id": "regular-58e5202c",
+  "who": "regular",
+  "text": "Stop? But we just started."
+ },
+ {
+  "id": "regular-a85a64ce",
+  "who": "regular",
+  "text": "Gentle hands. You are a keeper."
+ },
+ {
+  "id": "regular-e1ab9f3f",
+  "who": "regular",
+  "text": "I would share my liver with you. It is basically a proposal."
+ },
+ {
+  "id": "regular-90bf5c04",
+  "who": "regular",
+  "text": "Nobody has ever gone looking for my spleen before. I am touched."
+ },
+ {
+  "id": "regular-3260c9b0",
+  "who": "regular",
+  "text": "I have two kidneys. One is yours if you ask nicely."
+ },
+ {
+  "id": "regular-3879ca49",
+  "who": "regular",
+  "text": "You make me go all over the place."
+ },
+ {
+  "id": "regular-9cc22d29",
+  "who": "regular",
+  "text": "That rumble? Just butterflies. You brought them."
+ },
+ {
+  "id": "regular-8d1ac288",
+  "who": "regular",
+  "text": "Leaving a lasting impression, are we?"
+ },
+ {
+  "id": "regular-b15c0b26",
+  "who": "regular",
+  "text": "Face to face already. I like how you work."
+ },
+ {
+  "id": "regular-b7413e71",
+  "who": "regular",
+  "text": "Take your time with this face. It took me years."
+ },
+ {
+  "id": "regular-cea1d1f1",
+  "who": "regular",
+  "text": "A spotlight, just for me? You should not have."
+ },
+ {
+  "id": "regular-4009f3fd",
+  "who": "regular",
+  "text": "Left, right, left. Is this a disco? Shall we dance?"
+ },
+ {
+  "id": "regular-a5190a9f",
+  "who": "regular",
+  "text": "You wiggle a finger and I look at your nose. Our own secret language."
+ },
+ {
+  "id": "regular-4efc9aea",
+  "who": "regular",
+  "text": "Staring at your nose is part of the test. Enjoying it is my own idea."
+ },
+ {
+  "id": "regular-27898109",
+  "who": "regular",
+  "text": "I would follow that finger anywhere."
+ },
+ {
+  "id": "regular-e1a50fd2",
+  "who": "regular",
+  "text": "Hand on my jaw? This is the part where the music starts."
+ },
+ {
+  "id": "regular-930541f4",
+  "who": "regular",
+  "text": "Cotton wool? You do know how to treat a person."
+ },
+ {
+  "id": "regular-7f5197ba",
+  "who": "regular",
+  "text": "That was my flirting face. The other two were for the examiner."
+ },
+ {
+  "id": "regular-a71665e1",
+  "who": "regular",
+  "text": "That hum is nice. Your voice is nicer."
+ },
+ {
+  "id": "regular-ff5d368c",
+  "who": "regular",
+  "text": "If you wanted your hands on my shoulders, you could have offered a massage."
+ },
+ {
+  "id": "regular-1a45ec92",
+  "who": "regular",
+  "text": "Your finger, my nose, your finger. At what point do we exchange numbers?"
+ },
+ {
+  "id": "regular-7124ca92",
+  "who": "regular",
+  "text": "Admiring the arms? They are available for hugs after four."
+ },
+ {
+  "id": "regular-13179a6c",
+  "who": "regular",
+  "text": "Arms out, eyes closed. Is this where you give me a present?"
+ },
+ {
+  "id": "regular-1a6f80f0",
+  "who": "regular",
+  "text": "You have a lovely way of holding hands, for a professional."
+ },
+ {
+  "id": "regular-e62dc891",
+  "who": "regular",
+  "text": "Most people just say hello. You brought a hammer. I respect it."
+ },
+ {
+  "id": "regular-5b43f6f2",
+  "who": "regular",
+  "text": "Careful with that hammer. You are already making an impression."
+ },
+ {
+  "id": "regular-70b6d599",
+  "who": "regular",
+  "text": "We could skip the pushing and just slow dance."
+ },
+ {
+  "id": "regular-62de557f",
+  "who": "regular",
+  "text": "This is a very complicated way to hold my hand."
+ },
+ {
+  "id": "regular-d21ab72b",
+  "who": "regular",
+  "text": "Good vibrations. The fork is not bad either."
+ },
+ {
+  "id": "regular-21231cbc",
+  "who": "regular",
+  "text": "A round of applause for you. Literally."
+ },
+ {
+  "id": "regular-956c4d45",
+  "who": "regular",
+  "text": "Yes, they go all the way down."
+ },
+ {
+  "id": "regular-6732f7ca",
+  "who": "regular",
+  "text": "Rolling me like dough? You must be a keen baker. Marry me."
+ },
+ {
+  "id": "regular-0a805c53",
+  "who": "regular",
+  "text": "I would kick myself if I did not ask for your number."
+ },
+ {
+  "id": "regular-92ca7a3b",
+  "who": "regular",
+  "text": "Footwork like that, and you are still single?"
+ },
+ {
+  "id": "regular-76aa2957",
+  "who": "regular",
+  "text": "You push, I push back. Every good romance starts this way."
+ },
+ {
+  "id": "regular-a6f1e2b4",
+  "who": "regular",
+  "text": "You make my toes hum. Clinically. With a fork."
+ },
+ {
+  "id": "regular-12084808",
+  "who": "regular",
+  "text": "Did you enjoy the runway show? There is an encore if you clap."
+ },
+ {
+  "id": "regular-5bb7ae8a",
+  "who": "regular",
+  "text": "Eyes closed, and you right beside me. I have had worse evenings."
+ },
+ {
+  "id": "regular-a00dd726",
+  "who": "regular",
+  "text": "No ring. You may write that down in capitals."
+ },
+ {
+  "id": "regular-30f0856d",
+  "who": "regular",
+  "text": "Reading my palm? Does it say anything about a cute medical student?"
+ },
+ {
+  "id": "regular-0665c252",
+  "who": "regular",
+  "text": "I was praying for someone like you, and look, the form even asks me to."
+ },
+ {
+  "id": "regular-c0c1ad77",
+  "who": "regular",
+  "text": "We are holding hands and the examiner is just letting it happen."
+ },
+ {
+  "id": "regular-72ff1e4b",
+  "who": "regular",
+  "text": "One squeeze for hello, two for dinner."
+ },
+ {
+  "id": "regular-f2f80a42",
+  "who": "regular",
+  "text": "You know my knuckles better than my last three dates did."
+ },
+ {
+  "id": "regular-2f10bec3",
+  "who": "regular",
+  "text": "Found your coin. The reward is one coffee, with me."
+ },
+ {
+  "id": "regular-bca0233e",
+  "who": "regular",
+  "text": "From the front, the side and behind. You are nothing if not thorough."
+ },
+ {
+  "id": "regular-777359e1",
+  "who": "regular",
+  "text": "You asked me to walk away. I only did it so I could walk back."
+ },
+ {
+  "id": "regular-66be5ad3",
+  "who": "regular",
+  "text": "Counting my vertebrae? I am told the full set is very fetching."
+ },
+ {
+  "id": "regular-79a907f2",
+  "who": "regular",
+  "text": "Keep going. Purely for science."
+ },
+ {
+  "id": "regular-6eef4dc0",
+  "who": "regular",
+  "text": "A tape measure? If this is for a suit, I will take one for our wedding."
+ },
+ {
+  "id": "regular-f0a5c63c",
+  "who": "regular",
+  "text": "Up against the wall, and you brought a tape measure. Romance is not dead."
+ },
+ {
+  "id": "regular-0402d817",
+  "who": "regular",
+  "text": "Do the twist? Only if you promise me the next dance."
+ },
+ {
+  "id": "regular-5fd29fea",
+  "who": "regular",
+  "text": "You do lift a person up. By the heel, but still."
+ },
+ {
+  "id": "regular-2ed08653",
+  "who": "regular",
+  "text": "My legs have never had this much attention. They are flattered."
+ },
+ {
+  "id": "regular-4b8ee50a",
+  "who": "regular",
+  "text": "You are holding my toe. We are well past small talk."
+ },
+ {
+  "id": "regular-d15d326e",
+  "who": "regular",
+  "text": "Looking for my heart? You are starting from the far end, but I admire the plan."
+ },
+ {
+  "id": "regular-9921cf21",
+  "who": "regular",
+  "text": "Eight pulses. You could have stopped at my number."
+ },
+ {
+  "id": "regular-6f0841f0",
+  "who": "regular",
+  "text": "Legs up, legs down. Usually someone buys me brunch after a class like this."
+ },
+ {
+  "id": "regular-c9c97ca4",
+  "who": "regular",
+  "text": "You walked all the way around me. Do I pass?"
+ },
+ {
+  "id": "regular-635704cd",
+  "who": "regular",
+  "text": "You are tracing a map. I hope it leads to dinner."
+ },
+ {
+  "id": "regular-78553ea9",
+  "who": "regular",
+  "text": "Tap tap. Yes, I am in. For you, always."
+ },
+ {
+  "id": "regular-9b54310c",
+  "who": "regular",
+  "text": "A ribbon round my leg. Am I the present or the wrapping?"
+ },
+ {
+  "id": "regular-ad15dbf9",
+  "who": "regular",
+  "text": "Tiptoes. Now I am the right height to ask you out."
+ },
+ {
+  "id": "regular-3b443a2d",
+  "who": "regular",
+  "text": "Everyone compliments the eyes. You went straight for the neck. Bold."
+ },
+ {
+  "id": "regular-6f084cb3",
+  "who": "regular",
+  "text": "I have never sipped water with such an audience. Shall we try wine next time?"
+ },
+ {
+  "id": "regular-81ef3a90",
+  "who": "regular",
+  "text": "Standing behind me, hands on my neck. You could at least hum something romantic."
+ },
+ {
+  "id": "regular-e17c1ea3",
+  "who": "regular",
+  "text": "Is this still the examination, or do I get the full spa package?"
+ },
+ {
+  "id": "regular-ed71e6d5",
+  "who": "regular",
+  "text": "You hold hands like someone who means it."
+ },
+ {
+  "id": "regular-47f266fa",
+  "who": "regular",
+  "text": "Thirty whole seconds of hand-holding. People will talk."
+ },
+ {
+  "id": "regular-42a23aea",
+  "who": "regular",
+  "text": "Push harder. I like someone who can hold their own."
+ },
+ {
+  "id": "regular-c2ea839a",
+  "who": "regular",
+  "text": "Look as long as you need. There is no co-payment for gazing."
+ },
+ {
+  "id": "regular-dfab3d5f",
+  "who": "regular",
+  "text": "My eyes follow you round the ward anyway. This is just the paperwork."
+ },
+ {
+  "id": "regular-15be793d",
+  "who": "regular",
+  "text": "If you wanted me to whisper something, you only had to ask."
+ },
+ {
+  "id": "regular-8d24ad5c",
+  "who": "regular",
+  "text": "A tight hug for my arm. The rest of me is filing a complaint."
+ },
+ {
+  "id": "regular-231219ea",
+  "who": "regular",
+  "text": "Back to the same arm. I knew you had a favourite."
+ },
+ {
+  "id": "regular-f5ec1ede",
+  "who": "regular",
+  "text": "Three minutes alone with you, and all we did was watch the clock."
+ },
+ {
+  "id": "regular-2581bb10",
+  "who": "regular",
+  "text": "Best three minutes of standing around I have ever had."
+ },
+ {
+  "id": "regular-032d16e4",
+  "who": "regular",
+  "text": "You put me under pressure and I still like you."
+ },
+ {
+  "id": "regular-a22e9642",
+  "who": "regular",
+  "text": "You listen with your whole face. It is a good face."
+ },
+ {
+  "id": "regular-e0793998",
+  "who": "regular",
+  "text": "You can ask me the next one slower. I like your voice."
+ },
+ {
+  "id": "regular-889ea360",
+  "who": "regular",
+  "text": "So many questions. On a normal date I would get to ask one too."
+ },
+ {
+  "id": "regular-b1e56ed6",
+  "who": "regular",
+  "text": "You ask such personal things, and you have not even bought me kopi."
+ },
+ {
+  "id": "regular-bef262f0",
+  "who": "regular",
+  "text": "Is there a tray in there for \"charming\"? Asking for myself."
+ },
+ {
+  "id": "regular-ac242180",
+  "who": "regular",
+  "text": "You sort those trays beautifully. Very attractive quality."
+ },
+ {
+  "id": "regular-1fecf772",
+  "who": "regular",
+  "text": "Next you will ask for my phone number. The answer is yes."
+ },
+ {
+  "id": "regular-2e0ffef2",
+  "who": "regular",
+  "text": "Is this a survey or an interview for the position of your plus-one?"
+ },
+ {
+  "id": "regular-aae19dfd",
+  "who": "regular",
+  "text": "You hold those cards like a professional. Poker, some time?"
+ },
+ {
+  "id": "regular-6fea2de9",
+  "who": "regular",
+  "text": "Do I get a gold star, or do I just get you?"
+ },
+ {
+  "id": "regular-1016d334",
+  "who": "regular",
+  "text": "I would sit any exam if you were the invigilator."
+ },
+ {
+  "id": "regular-081cb329",
+  "who": "regular",
+  "text": "Ten questions, and not one of them is \"are you free on Friday\"."
+ },
+ {
+  "id": "regular-2583fc77",
+  "who": "regular",
+  "text": "Are you a cannula? Because you got under my skin on the first try."
+ },
+ {
+  "id": "regular-06f63d0d",
+  "who": "regular",
+  "text": "Are you an ECG? You keep tracing my heart."
+ },
+ {
+  "id": "regular-bea491df",
+  "who": "regular",
+  "text": "You must be a beta agonist. My heart just sped up."
+ },
+ {
+  "id": "regular-fd4e7342",
+  "who": "regular",
+  "text": "Is this a mini-CEX or a first date? I dressed for both."
+ },
+ {
+  "id": "regular-b6a04a80",
+  "who": "regular",
+  "text": "My chief complaint is that you have to leave eventually."
+ },
+ {
+  "id": "regular-ce13fefe",
+  "who": "regular",
+  "text": "I would let you take my history any time. There are some good stories in there."
+ },
+ {
+  "id": "regular-ff6173a9",
+  "who": "regular",
+  "text": "Do you have a referral for this chemistry?"
+ },
+ {
+  "id": "regular-00ceac3d",
+  "who": "regular",
+  "text": "You are like a good NSAID. You take the edge off."
+ },
+ {
+  "id": "regular-5324006e",
+  "who": "regular",
+  "text": "Prescribe me your number. Once daily, with food."
+ },
+ {
+  "id": "regular-a7bbd64f",
+  "who": "regular",
+  "text": "They said the doctor would be with me shortly. They did not say the doctor would be cute."
+ },
+ {
+  "id": "regular-24b23bcc",
+  "who": "regular",
+  "text": "Lost in thought, or lost in my eyes?"
+ },
+ {
+  "id": "regular-fc8d982c",
+  "who": "regular",
+  "text": "Take your time. I like the view."
+ },
+ {
+  "id": "regular-f9e423d4",
+  "who": "regular",
+  "text": "You can stare. It is teaching hours."
+ },
+ {
+  "id": "regular-86a651b3",
+  "who": "regular",
+  "text": "Well, hello. The bedside manner has already started working."
+ },
+ {
+  "id": "regular-fe46d282",
+  "who": "regular",
+  "text": "Same time next week? I can find a symptom."
+ },
+ {
+  "id": "regular-4e9bcc9c",
+  "who": "regular",
+  "text": "I give you ten out of ten. That is not a pain score."
+ },
+ {
+  "id": "regular-ed8d1d81",
+  "who": "regular",
+  "text": "I saw a bright light. Then I saw you. Same thing, really."
+ },
+ {
+  "id": "regular-4d96af58",
+  "who": "regular",
+  "text": "You restarted my heart. You have to take me to dinner now."
+ }
+]
