@@ -10,6 +10,8 @@ export interface TalkRoundOptions {
   station: TalkStation; caseId: string; mode: Mode; scene: SceneAPI; audio: AudioAPI;
   /** announces to screen readers */
   say: (text: string) => void;
+  /** plays the recording of a line, if there is one */
+  aloud?: (who: 'student' | 'patient', text: string) => void;
   done: (report: Report) => void;
   /** adds a leave button when given */
   leave?: () => void;
@@ -222,6 +224,8 @@ export function talkRound(o: TalkRoundOptions): { el: HTMLElement; stop(): void 
     toggleNotes(false);
     const face = scene.screenPos('face'), r = spot.getBoundingClientRect();
     const seen = face.visible && face.y > r.top && face.y < r.bottom;
+    const asked = station.cards.find((c) => c.id === id) ?? station.decoys.find((d) => d.id === id);
+    if (asked) o.aloud?.('student', speak(asked.ask, she));
     throwAt(paper, seen ? face : middle(spot), () => {
       const before = engine.state.dead;
       const res = engine.ask(id);
@@ -229,6 +233,7 @@ export function talkRound(o: TalkRoundOptions): { el: HTMLElement; stop(): void 
       const text = speak(res.reply ?? '', she);
       patientSays(text);
       say(text);
+      o.aloud?.('patient', voice(text));
       react(res);
       busy = false;
       if (!before && engine.state.dead) { die(); return; }

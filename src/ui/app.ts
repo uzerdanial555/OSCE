@@ -9,7 +9,8 @@ import type {
 import { board } from './board';
 import { CAST, cast, reply, setCast, voice } from './cast';
 import { bpFor, createCuff } from './cuff';
-import { hasVoices, hushVoice, loadVoices, sayAloud, unlockVoices } from './voices';
+import { STUDENT_SAYS } from './student';
+import { hasVoices, hushVoice, loadVoices, sayAloud, unlockVoices, type Speaker } from './voices';
 import { flirt, resetFlirt } from './flirt';
 import { ACT_POSE, actOf, drawerFor, TOOL_NAME, weakSide } from './kit';
 import { prof, PROF_NAME, resetProfs, type Moment } from './profs';
@@ -295,7 +296,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
     clearInterval(ticking);
     run?.round?.stop();
     talking?.stop(); talking?.el.remove(); talking = null;
-    cuff.cancel(); audio.forkStop(); hush();
+    cuff.cancel(); audio.forkStop(); hush(); hushVoice();
     endPress();
     hideTag();
     closeDrawer();
@@ -573,7 +574,10 @@ export async function startApp(root: HTMLElement): Promise<void> {
   /** The patient says it: bubble, and voice when there is a recording. The manikin has none. */
   function utter(text: string, ms: number) {
     slip('bubble', text, ms);
-    if (prefs.voices && !audio.muted && !run?.station.manikin && !press) void sayAloud(prefs.who, voice(text));
+    if (!run?.station.manikin) aloud(prefs.who, voice(text));
+  }
+  function aloud(who: Speaker, text: string, fresh = false) {
+    if (prefs.voices && !audio.muted && !press) void sayAloud(who, text, fresh);
   }
   /** One of the professors at the back says something kind. */
   function pep(m: Moment, delay = 500) {
@@ -589,7 +593,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
       while (slips.children.length > 2) slips.firstElementChild!.remove();
       setTimeout(() => el.remove(), 4200);
       say(`${PROF_NAME[p.who]}: ${p.line}`);
-      if (prefs.voices && !audio.muted && !press) void sayAloud(p.who, p.line);
+      aloud(p.who, p.line);
     }, delay);
   }
   /** The patient tries their luck. Waits a beat so it never covers a clinical sign for long. */
@@ -712,6 +716,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
     if (!run) return;
     refreshGuide();
     scene.react('talk');
+    aloud('student', STUDENT_SAYS[p.id] ?? '', true);
     utter(reply(p, run.patient, run.station.manikin), 3800);
     if (p.id === 'introduce') chat('greet', 4000); else if (p.id === 'thank' || (p.id === 'comfortable' && run.engine!.state.stepsLeft < 3)) chat('bye', 4000);
     if (p.id === 'comfortable') purr();
@@ -903,6 +908,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
     if (import.meta.env.DEV) Object.assign(window, { __case: patient.id });
     const mine = talking = talkRound({
       station: talk, caseId: patient.id, mode, scene, audio,
+      aloud: (who, text) => (who === 'student' ? aloud('student', text, true) : aloud(prefs.who, text)),
       say: (text) => { say(text); aside(); },
       leave,
       done: (report) => {

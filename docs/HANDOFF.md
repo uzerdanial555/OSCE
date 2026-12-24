@@ -26,11 +26,10 @@ Built in a Claude chat, continued in Claude Code. `main` is complete and live. T
 - Heart, breath, bowel and Korotkoff sounds. They are synthesised and nobody has listened critically.
 
 ## Open work
-1. **Voices.** Playback works, but no clips are recorded (`public/voices/manifest.json` is empty). On the Mac with Phosphene open and Speech installed: `python3 tools/voices/make_voices.py --sample`, listen, adjust `VOICES` in that script, run it without `--sample`, commit `public/voices`. 892 lines, about 40 minutes of speech. Use ready-made voices only.
-2. Patients' answers in the talking stations have no voice yet (`src/ui/talk.ts` does not call `sayAloud`).
-3. Big toe, dorsalis pedis, S1 and T1 are 32-39 px on a phone.
-4. Talking stations have no drills: `createTalk` cannot start partway.
-5. Power testing gives one grade per joint, not one per direction.
-6. For a clinician: the femoral hernia is shown as reducible; the papilloma case does not mark a skipped discharge question.
+1. **Voices.** Recorded with `tools/voices/make_voices.py` (patients, professors, the student and the talking stations). Accents are asked for in words, so listen before trusting them; change `VOICES` and use `--only <who> --redo`.
+2. Big toe, dorsalis pedis, S1 and T1 are 32-39 px on a phone.
+3. Talking stations have no drills: `createTalk` cannot start partway.
+4. Power testing gives one grade per joint, not one per direction.
+5. For a clinician: the femoral hernia is shown as reducible; the papilloma case does not mark a skipped discharge question.
 
 The NUS checklist PDF is not in this repo because the repo is public. Ask for it before editing steps.

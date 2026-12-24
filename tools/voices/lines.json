@@ -145,6 +145,961 @@
   "text": "Failing here is free. Use it."
  },
  {
+  "id": "student-b81d9de0",
+  "who": "student",
+  "text": "Hello, I am a medical student. I would like to examine you today, and I will explain as I go. Is that okay?"
+ },
+ {
+  "id": "student-da16713f",
+  "who": "student",
+  "text": "Are you comfortable?"
+ },
+ {
+  "id": "student-56804384",
+  "who": "student",
+  "text": "Thank you very much. May I help you get dressed?"
+ },
+ {
+  "id": "student-236e3083",
+  "who": "student",
+  "text": "Take a few deep breaths for me."
+ },
+ {
+  "id": "student-219cd66b",
+  "who": "student",
+  "text": "Breathe all the way in, and hold it."
+ },
+ {
+  "id": "student-ec919a92",
+  "who": "student",
+  "text": "Breathe all the way out, and hold it."
+ },
+ {
+  "id": "student-9a48eec4",
+  "who": "student",
+  "text": "Okay, breathe normally."
+ },
+ {
+  "id": "student-c2eaf177",
+  "who": "student",
+  "text": "Say ninety-nine each time I touch you."
+ },
+ {
+  "id": "student-742b2619",
+  "who": "student",
+  "text": "Arms straight out, and cock your wrists back."
+ },
+ {
+  "id": "student-fdf82d65",
+  "who": "student",
+  "text": "Give me a cough, please."
+ },
+ {
+  "id": "student-b0627322",
+  "who": "student",
+  "text": "Keep your head still, and follow my finger."
+ },
+ {
+  "id": "student-a8080f55",
+  "who": "student",
+  "text": "Take a sip of water, and swallow."
+ },
+ {
+  "id": "student-4ae4a53f",
+  "who": "student",
+  "text": "Any pain here before I press?"
+ },
+ {
+  "id": "student-845886a6",
+  "who": "student",
+  "text": "Any giddiness?"
+ },
+ {
+  "id": "student-9a7c7b1e",
+  "who": "student",
+  "text": "Do you see double?"
+ },
+ {
+  "id": "student-6ba45d7c",
+  "who": "student",
+  "text": "I would like to review the vital signs: temperature, blood pressure, heart rate, respiratory rate and oxygen saturation."
+ },
+ {
+  "id": "student-1192f7d2",
+  "who": "student",
+  "text": "I would like to examine for radio-femoral delay."
+ },
+ {
+  "id": "student-667dc811",
+  "who": "student",
+  "text": "I would like to palpate the remaining peripheral pulses."
+ },
+ {
+  "id": "student-716739e3",
+  "who": "student",
+  "text": "I would like to examine for hepatomegaly."
+ },
+ {
+  "id": "student-bc23bc05",
+  "who": "student",
+  "text": "I would like to test the urine, with a dipstick or urinalysis."
+ },
+ {
+  "id": "student-7250db33",
+  "who": "student",
+  "text": "I would like to do a fundoscopy."
+ },
+ {
+  "id": "student-46291d75",
+  "who": "student",
+  "text": "I would like to examine the cervical lymph nodes."
+ },
+ {
+  "id": "student-4e96f81b",
+  "who": "student",
+  "text": "I would like to review the sputum mug."
+ },
+ {
+  "id": "student-435f5466",
+  "who": "student",
+  "text": "I would like to do a peak flow measurement."
+ },
+ {
+  "id": "student-6aa3c24a",
+  "who": "student",
+  "text": "I would like to examine the hernia orifices."
+ },
+ {
+  "id": "student-8a43111c",
+  "who": "student",
+  "text": "I would like to perform a per rectal examination."
+ },
+ {
+  "id": "student-7c95ceee",
+  "who": "student",
+  "text": "I would like to examine the external genitalia."
+ },
+ {
+  "id": "student-bf02be90",
+  "who": "student",
+  "text": "I would like to examine the rest of the neurological system."
+ },
+ {
+  "id": "student-19e61fd6",
+  "who": "student",
+  "text": "I would like to measure the ankle brachial pressure index."
+ },
+ {
+  "id": "student-b5f53db0",
+  "who": "student",
+  "text": "I would like to test the corneal reflex."
+ },
+ {
+  "id": "student-db637e39",
+  "who": "student",
+  "text": "Go floppy, and let me move you."
+ },
+ {
+  "id": "student-3415bd30",
+  "who": "student",
+  "text": "Push against me as hard as you can."
+ },
+ {
+  "id": "student-442e52ad",
+  "who": "student",
+  "text": "Clench your teeth when I say."
+ },
+ {
+  "id": "student-329cabfe",
+  "who": "student",
+  "text": "Close your eyes, and tell me when you feel it."
+ },
+ {
+  "id": "student-bc314b56",
+  "who": "student",
+  "text": "Cover one eye, look at my nose, and tell me when you see my finger wiggle."
+ },
+ {
+  "id": "student-31265ce1",
+  "who": "student",
+  "text": "How many fingers can you see?"
+ },
+ {
+  "id": "student-a352ed4c",
+  "who": "student",
+  "text": "Look at the far wall, then at my finger."
+ },
+ {
+  "id": "student-c962f953",
+  "who": "student",
+  "text": "Shut your eyes tight. Puff your cheeks. Show me your teeth."
+ },
+ {
+  "id": "student-edc4c85e",
+  "who": "student",
+  "text": "Clench your jaw, then open against my hand."
+ },
+ {
+  "id": "student-e66fbf4f",
+  "who": "student",
+  "text": "Open wide, and say ah."
+ },
+ {
+  "id": "student-e7cdee58",
+  "who": "student",
+  "text": "Stick out your tongue."
+ },
+ {
+  "id": "student-13cd33a9",
+  "who": "student",
+  "text": "Shrug your shoulders, and turn your head against my hand."
+ },
+ {
+  "id": "student-46e38460",
+  "who": "student",
+  "text": "Say British Constitution, and baby hippopotamus."
+ },
+ {
+  "id": "student-b11080b0",
+  "who": "student",
+  "text": "Hold both arms out, palms up, eyes closed."
+ },
+ {
+  "id": "student-e319280a",
+  "who": "student",
+  "text": "Elbow up. Touch my finger, then your nose, and keep going."
+ },
+ {
+  "id": "student-13d93237",
+  "who": "student",
+  "text": "Clap one hand on the other, flipping it as fast as you can."
+ },
+ {
+  "id": "student-44916652",
+  "who": "student",
+  "text": "Run your heel down your other shin."
+ },
+ {
+  "id": "student-3c7be311",
+  "who": "student",
+  "text": "Stand with your feet together, then close your eyes. I am right here."
+ },
+ {
+  "id": "student-e8661293",
+  "who": "student",
+  "text": "Walk to the curtain, turn, and come back."
+ },
+ {
+  "id": "student-8ca5455b",
+  "who": "student",
+  "text": "Walk heel to toe, in a straight line."
+ },
+ {
+  "id": "student-76671333",
+  "who": "student",
+  "text": "Sit on the edge of the bed, facing me."
+ },
+ {
+  "id": "student-6f354d8b",
+  "who": "student",
+  "text": "Lie back down for me."
+ },
+ {
+  "id": "student-f583ffe5",
+  "who": "student",
+  "text": "Stand up for me, please."
+ },
+ {
+  "id": "student-4717d12f",
+  "who": "student",
+  "text": "This is a pin. Tell me whether it feels sharp or dull."
+ },
+ {
+  "id": "student-20ee4d10",
+  "who": "student",
+  "text": "Make a fist, then open it slowly."
+ },
+ {
+  "id": "student-e3427961",
+  "who": "student",
+  "text": "Put your palms together, like a prayer."
+ },
+ {
+  "id": "student-5db1caae",
+  "who": "student",
+  "text": "Now the backs of your hands together."
+ },
+ {
+  "id": "student-0888443d",
+  "who": "student",
+  "text": "Bend and straighten your elbows fully."
+ },
+ {
+  "id": "student-2a024028",
+  "who": "student",
+  "text": "Cock your wrists back, and straighten your fingers."
+ },
+ {
+  "id": "student-050bc248",
+  "who": "student",
+  "text": "Unscrew this cap, then pick up this coin."
+ },
+ {
+  "id": "student-1e13d53c",
+  "who": "student",
+  "text": "Bend forward and touch the floor, knees straight."
+ },
+ {
+  "id": "student-c56df1b9",
+  "who": "student",
+  "text": "Slide your hand down the side of your leg, then the other side."
+ },
+ {
+  "id": "student-538fdc03",
+  "who": "student",
+  "text": "Heels and bottom against the wall, and look straight ahead."
+ },
+ {
+  "id": "student-c5e302d1",
+  "who": "student",
+  "text": "Chin to chest. Look up. Ear to shoulder. Look left and right."
+ },
+ {
+  "id": "student-be07f1a0",
+  "who": "student",
+  "text": "Cross your arms, and twist to each side."
+ },
+ {
+  "id": "student-f13e05df",
+  "who": "student",
+  "text": "Raise both arms above your head, and keep them there."
+ },
+ {
+  "id": "student-19f68357",
+  "who": "student",
+  "text": "Press your hands down on your hips."
+ },
+ {
+  "id": "student-7274fd43",
+  "who": "student",
+  "text": "Take a sip, hold it, and swallow when I say."
+ },
+ {
+  "id": "student-070ccf86",
+  "who": "student",
+  "text": "Turn your head, and cough."
+ },
+ {
+  "id": "student-2b7f5443",
+  "who": "student",
+  "text": "I am going to lift your legs and hold them up."
+ },
+ {
+  "id": "student-d2f8fc72",
+  "who": "student",
+  "text": "Now hang your legs over the edge of the bed."
+ },
+ {
+  "id": "student-2590263d",
+  "who": "student",
+  "text": "Go up and down on your toes, ten times."
+ },
+ {
+  "id": "student-a6e0a445",
+  "who": "student",
+  "text": "Can you push the lump back in yourself?"
+ },
+ {
+  "id": "student-84f85115",
+  "who": "student",
+  "text": "Any numbness, or pins and needles?"
+ },
+ {
+  "id": "student-fc7bc614",
+  "who": "student",
+  "text": "Arms straight out, palms down, fingers spread."
+ },
+ {
+  "id": "student-40c9cf62",
+  "who": "student",
+  "text": "I will take your blood pressure lying down, then again after you have been standing for three minutes."
+ },
+ {
+  "id": "student-11370d19",
+  "who": "student",
+  "text": "Now cover the other eye, and do the same."
+ },
+ {
+  "id": "student-de09d9d1",
+  "who": "student",
+  "text": "I would like to assess the first nerve, the sense of smell."
+ },
+ {
+  "id": "student-5f9e8926",
+  "who": "student",
+  "text": "I would like to test the jaw jerk."
+ },
+ {
+  "id": "student-6cf3747c",
+  "who": "student",
+  "text": "Spread your fingers, and do not let me squash them together."
+ },
+ {
+  "id": "student-82831f89",
+  "who": "student",
+  "text": "I would like to do a neurovascular examination of the upper limbs."
+ },
+ {
+  "id": "student-246ca790",
+  "who": "student",
+  "text": "I would like to examine the shoulders, and the joints of the lower limb."
+ },
+ {
+  "id": "student-abb880dd",
+  "who": "student",
+  "text": "I would like to measure chest expansion."
+ },
+ {
+  "id": "student-293dc65e",
+  "who": "student",
+  "text": "I would like to check the nails, behind the ears and the scalp line for psoriasis."
+ },
+ {
+  "id": "student-2a16e535",
+  "who": "student",
+  "text": "I would like to examine the peripheral joints and entheses, such as the Achilles tendon and plantar fascia."
+ },
+ {
+  "id": "student-6e7bbbf2",
+  "who": "student",
+  "text": "I will ask for a chaperone, and cover what I am not examining."
+ },
+ {
+  "id": "student-9034c6e4",
+  "who": "student",
+  "text": "Put your hands behind your head."
+ },
+ {
+  "id": "student-084f856b",
+  "who": "student",
+  "text": "I will describe the lump: site, size, shape, surface, consistency, mobility and inflammation."
+ },
+ {
+  "id": "student-86589e08",
+  "who": "student",
+  "text": "I will comment on the axillary lymph nodes."
+ },
+ {
+  "id": "student-a25d3e93",
+  "who": "student",
+  "text": "I would like to assess which duct the nipple discharge comes from, milking each quadrant towards the nipple."
+ },
+ {
+  "id": "student-f0482311",
+  "who": "student",
+  "text": "I would like to examine the supraclavicular lymph nodes."
+ },
+ {
+  "id": "student-d2469e6c",
+  "who": "student",
+  "text": "I would like to auscultate and percuss the chest for pleural effusions."
+ },
+ {
+  "id": "student-7959933e",
+  "who": "student",
+  "text": "I would like to percuss the spine for tenderness."
+ },
+ {
+  "id": "student-57d912a4",
+  "who": "student",
+  "text": "I would like to examine the carotid and upper limb pulses."
+ },
+ {
+  "id": "student-e5a53700",
+  "who": "student",
+  "text": "I would like to examine the abdomen for an abdominal aortic aneurysm."
+ },
+ {
+  "id": "student-8688310d",
+  "who": "student",
+  "text": "I would like to auscultate the heart, and listen for visceral and peripheral bruits."
+ },
+ {
+  "id": "student-6902f2c7",
+  "who": "student",
+  "text": "I would like to do a full arterial examination of the lower limbs."
+ },
+ {
+  "id": "student-99496642",
+  "who": "student",
+  "text": "I would like to examine the abdomen for a mass blocking venous return."
+ },
+ {
+  "id": "student-e911ae00",
+  "who": "student",
+  "text": "I would suggest a Doppler ultrasound of the venous system."
+ },
+ {
+  "id": "student-18f5fe57",
+  "who": "student",
+  "text": "I will describe the hernia: site, size, shape, surface, edges, consistency, fluctuance, pulsatility and skin."
+ },
+ {
+  "id": "student-6c67c167",
+  "who": "student",
+  "text": "I would do respiratory, abdominal and per rectal examinations, to look for a cause of straining."
+ },
+ {
+  "id": "student-956c7043",
+  "who": "student",
+  "text": "Tense the muscle under the lump."
+ },
+ {
+  "id": "student-5c1a3f76",
+  "who": "student",
+  "text": "I would like to give my differentials, and examine the other lymph node regions."
+ },
+ {
+  "id": "student-412c655f",
+  "who": "student",
+  "text": "Hello, I am a medical student. May I check your name, age, race and sex?"
+ },
+ {
+  "id": "student-5577e407",
+  "who": "student",
+  "text": "What brought you in today, and how long has it been going on?"
+ },
+ {
+  "id": "student-0b2bfa53",
+  "who": "student",
+  "text": "Where exactly is it, what does it feel like, and does it go anywhere?"
+ },
+ {
+  "id": "student-a2dec976",
+  "who": "student",
+  "text": "How did it start, and when does it come on?"
+ },
+ {
+  "id": "student-72477c88",
+  "who": "student",
+  "text": "What makes it better or worse, and how bad is it out of ten?"
+ },
+ {
+  "id": "student-169b0098",
+  "who": "student",
+  "text": "Have you noticed anything else along with it?"
+ },
+ {
+  "id": "student-ee57e4c7",
+  "who": "student",
+  "text": "Has anything like this happened before?"
+ },
+ {
+  "id": "student-529fafaa",
+  "who": "student",
+  "text": "Let me ask a few more questions to work out what this is."
+ },
+ {
+  "id": "student-85adcefe",
+  "who": "student",
+  "text": "How is this affecting you, at home, at work, in yourself?"
+ },
+ {
+  "id": "student-f048a03d",
+  "who": "student",
+  "text": "What have you taken or tried for this so far?"
+ },
+ {
+  "id": "student-31bf62e6",
+  "who": "student",
+  "text": "Did any of that help?"
+ },
+ {
+  "id": "student-f4811baa",
+  "who": "student",
+  "text": "What else do you take? Prescribed, over the counter, supplements, traditional medicine?"
+ },
+ {
+  "id": "student-eb874bca",
+  "who": "student",
+  "text": "Any medicines or treatments you used to be on and stopped?"
+ },
+ {
+  "id": "student-a0cdeffe",
+  "who": "student",
+  "text": "Any drug allergies or bad reactions? What happened?"
+ },
+ {
+  "id": "student-2e31364e",
+  "who": "student",
+  "text": "Any medical conditions, operations or hospital stays?"
+ },
+ {
+  "id": "student-14bc75b9",
+  "who": "student",
+  "text": "How was that condition found, and how is it being treated now?"
+ },
+ {
+  "id": "student-c3e7afa9",
+  "who": "student",
+  "text": "How well controlled is it? Any problems from the disease or from its medicines?"
+ },
+ {
+  "id": "student-173bfb81",
+  "who": "student",
+  "text": "Are your vaccinations up to date?"
+ },
+ {
+  "id": "student-e00a5a4f",
+  "who": "student",
+  "text": "May I ask about your periods and any gynaecological problems?"
+ },
+ {
+  "id": "student-c0fafd61",
+  "who": "student",
+  "text": "What do you do for work?"
+ },
+ {
+  "id": "student-69eb38b8",
+  "who": "student",
+  "text": "Tell me about your meals and how active you are."
+ },
+ {
+  "id": "student-ea4bb21d",
+  "who": "student",
+  "text": "Do you smoke, drink or use any recreational drugs? How much, and for how long?"
+ },
+ {
+  "id": "student-4208b987",
+  "who": "student",
+  "text": "Who is at home with you, and how are you managing with money?"
+ },
+ {
+  "id": "student-3c4e4856",
+  "who": "student",
+  "text": "Any hobbies or pets? Have you travelled recently, and where?"
+ },
+ {
+  "id": "student-956f45b7",
+  "who": "student",
+  "text": "I ask some patients this because it can matter: may I ask about your sexual health?"
+ },
+ {
+  "id": "student-48ede4af",
+  "who": "student",
+  "text": "Do you have any beliefs that we should know about when planning your care?"
+ },
+ {
+  "id": "student-faacdd2d",
+  "who": "student",
+  "text": "Are you married? Any children?"
+ },
+ {
+  "id": "student-c84cd328",
+  "who": "student",
+  "text": "Any illnesses that run in the family, or anyone unwell at home?"
+ },
+ {
+  "id": "student-f38a86f6",
+  "who": "student",
+  "text": "I will run through the body from head to toe. Stop me if anything rings a bell."
+ },
+ {
+  "id": "student-c4a522be",
+  "who": "student",
+  "text": "How has your mood been? And are you managing your usual day-to-day things?"
+ },
+ {
+  "id": "student-16b63b54",
+  "who": "student",
+  "text": "What worries you most about this?"
+ },
+ {
+  "id": "student-3724fe74",
+  "who": "student",
+  "text": "What were you hoping we could do for you today?"
+ },
+ {
+  "id": "student-5457d826",
+  "who": "student",
+  "text": "You told me what worries you. Let me explain what we will do about that. Does it answer your question?"
+ },
+ {
+  "id": "student-e29b49e5",
+  "who": "student",
+  "text": "It is just gas, right? You feel gassy?"
+ },
+ {
+  "id": "student-4ed83abc",
+  "who": "student",
+  "text": "Why did you wait so long to come?"
+ },
+ {
+  "id": "student-6a739696",
+  "who": "student",
+  "text": "Can you tell me what year it is?"
+ },
+ {
+  "id": "student-66660a00",
+  "who": "student",
+  "text": "What was your PSLE score?"
+ },
+ {
+  "id": "student-77318ff8",
+  "who": "student",
+  "text": "Do you need help when you bathe?"
+ },
+ {
+  "id": "student-1e2fa8ee",
+  "who": "student",
+  "text": "Where is the best chicken rice?"
+ },
+ {
+  "id": "student-eec35740",
+  "who": "student",
+  "text": "You googled this already, right?"
+ },
+ {
+  "id": "student-d6661610",
+  "who": "student",
+  "text": "Hello, I am a medical student. I would like to ask how you manage your daily activities. Is that all right?"
+ },
+ {
+  "id": "student-931e5a5b",
+  "who": "student",
+  "text": "Do you pick out your clothes and get dressed by yourself?"
+ },
+ {
+  "id": "student-85867102",
+  "who": "student",
+  "text": "When food is in front of you, can you feed yourself?"
+ },
+ {
+  "id": "student-a1b44b1c",
+  "who": "student",
+  "text": "How do you get around? Do you use an aid, or does someone help you?"
+ },
+ {
+  "id": "student-fa8fc127",
+  "who": "student",
+  "text": "Getting in and out of a bed or chair: can you do that alone?"
+ },
+ {
+  "id": "student-d910ba45",
+  "who": "student",
+  "text": "Can you get to the toilet, use it, and clean up on your own?"
+ },
+ {
+  "id": "student-79098fed",
+  "who": "student",
+  "text": "How about bathing? Which parts do you need help with?"
+ },
+ {
+  "id": "student-553e0c17",
+  "who": "student",
+  "text": "Any trouble swallowing? Any coughing or choking when you eat or drink?"
+ },
+ {
+  "id": "student-28d72bbe",
+  "who": "student",
+  "text": "Thank you for telling me all this. Do you have any questions for me?"
+ },
+ {
+  "id": "student-6d8a4c76",
+  "who": "student",
+  "text": "Do you do your own shopping?"
+ },
+ {
+  "id": "student-7d976c80",
+  "who": "student",
+  "text": "Who pays the bills at home?"
+ },
+ {
+  "id": "student-f2bdd6b5",
+  "who": "student",
+  "text": "Can you use the phone by yourself?"
+ },
+ {
+  "id": "student-d3e09050",
+  "who": "student",
+  "text": "Do you cook for yourself?"
+ },
+ {
+  "id": "student-b88fa90e",
+  "who": "student",
+  "text": "Can you count from 20 down to 1?"
+ },
+ {
+  "id": "student-a2e0dff0",
+  "who": "student",
+  "text": "Why do you take so long to do things?"
+ },
+ {
+  "id": "student-44047540",
+  "who": "student",
+  "text": "Hello, I am a medical student. May I ask how you manage things around the house and outside?"
+ },
+ {
+  "id": "student-f9796628",
+  "who": "student",
+  "text": "Do you do your own shopping for food and clothes?"
+ },
+ {
+  "id": "student-6377d1e8",
+  "who": "student",
+  "text": "Who does the housework? Can you do heavy jobs like mopping?"
+ },
+ {
+  "id": "student-f3f7539e",
+  "who": "student",
+  "text": "How do you manage your money and pay the bills?"
+ },
+ {
+  "id": "student-79a87b04",
+  "who": "student",
+  "text": "Do you prepare your own meals?"
+ },
+ {
+  "id": "student-2651af0b",
+  "who": "student",
+  "text": "How do you take your medicines? Does anyone help you?"
+ },
+ {
+  "id": "student-ab33ddcc",
+  "who": "student",
+  "text": "Can you use the telephone? Look up a number, dial, pick up?"
+ },
+ {
+  "id": "student-063abb1d",
+  "who": "student",
+  "text": "How do you travel when you go out?"
+ },
+ {
+  "id": "student-3e423567",
+  "who": "student",
+  "text": "Thank you for your time. Is there anything you would like to ask me?"
+ },
+ {
+  "id": "student-6a4f2fa7",
+  "who": "student",
+  "text": "Can you get dressed by yourself?"
+ },
+ {
+  "id": "student-77ace7d2",
+  "who": "student",
+  "text": "Can you use the toilet by yourself?"
+ },
+ {
+  "id": "student-798da720",
+  "who": "student",
+  "text": "Any trouble swallowing?"
+ },
+ {
+  "id": "student-32df32f2",
+  "who": "student",
+  "text": "Do you bathe by yourself?"
+ },
+ {
+  "id": "student-430a0cd4",
+  "who": "student",
+  "text": "Can you remember an address for me?"
+ },
+ {
+  "id": "student-ea99d88d",
+  "who": "student",
+  "text": "Aren't you too old to be doing that?"
+ },
+ {
+  "id": "student-519d6ade",
+  "who": "student",
+  "text": "Hello, I am a medical student. I have some questions to check your memory. Some are easy, some less so. Is that all right?"
+ },
+ {
+  "id": "student-0fe5dff6",
+  "who": "student",
+  "text": "What year is it now?"
+ },
+ {
+  "id": "student-3152b52a",
+  "who": "student",
+  "text": "Without looking at a clock, about what time is it?"
+ },
+ {
+  "id": "student-4d62bdfa",
+  "who": "student",
+  "text": "How old are you?"
+ },
+ {
+  "id": "student-1473910d",
+  "who": "student",
+  "text": "What is your date of birth?"
+ },
+ {
+  "id": "student-c3386030",
+  "who": "student",
+  "text": "What is your home address?"
+ },
+ {
+  "id": "student-5ac3e561",
+  "who": "student",
+  "text": "Please repeat after me and remember it, because I will ask again later: 37 Bukit Timah Road."
+ },
+ {
+  "id": "student-2ecb4c75",
+  "who": "student",
+  "text": "Can you tell me where we are now?"
+ },
+ {
+  "id": "student-bfd54084",
+  "who": "student",
+  "text": "Who is our country's Prime Minister?"
+ },
+ {
+  "id": "student-6e8b32a8",
+  "who": "student",
+  "text": "Please look at this picture. What are their jobs?"
+ },
+ {
+  "id": "student-ab7a8acc",
+  "who": "student",
+  "text": "Please count backwards from 20 down to 1."
+ },
+ {
+  "id": "student-630da7a1",
+  "who": "student",
+  "text": "Earlier I asked you to remember an address. What was it?"
+ },
+ {
+  "id": "student-6a30c7c4",
+  "who": "student",
+  "text": "That is all. Thank you for doing this with me."
+ },
+ {
+  "id": "student-4de21d73",
+  "who": "student",
+  "text": "Can you spell WORLD backwards?"
+ },
+ {
+  "id": "student-da6b9b57",
+  "who": "student",
+  "text": "What is 100 minus 7? Keep going."
+ },
+ {
+  "id": "student-549d4fc6",
+  "who": "student",
+  "text": "Can you draw a clock face for me?"
+ },
+ {
+  "id": "student-5faac898",
+  "who": "student",
+  "text": "It starts with “Buk”… “Bukit T”…"
+ },
+ {
+  "id": "student-9a0f8895",
+  "who": "student",
+  "text": "You forgot that already?"
+ },
+ {
   "id": "vivian-568133d1",
   "who": "vivian",
   "text": "Hold on as long as you like, darling. I cleared my afternoon."
@@ -4458,5 +5413,4285 @@
   "id": "regular-4d96af58",
   "who": "regular",
   "text": "You restarted my heart. You have to take me to dinner now."
+ },
+ {
+  "id": "vivian-67bbb624",
+  "who": "vivian",
+  "text": "Lim Boon Kiat, 58, Chinese. Female, last I checked."
+ },
+ {
+  "id": "vivian-87ee771b",
+  "who": "vivian",
+  "text": "Rajan, 46, Indian, female. Sorry, let me cough this way."
+ },
+ {
+  "id": "vivian-2575fa29",
+  "who": "vivian",
+  "text": "Hafiz, 34, Malay, female. Hungry, if that goes on the form."
+ },
+ {
+  "id": "vivian-b79b46da",
+  "who": "vivian",
+  "text": "Chest tightness, doctor. Three months already. I blamed the seat belt."
+ },
+ {
+  "id": "vivian-add62e91",
+  "who": "vivian",
+  "text": "This cough. Two months. My colleagues know I am coming before they see me."
+ },
+ {
+  "id": "vivian-8af1f609",
+  "who": "vivian",
+  "text": "Pain in the upper tummy, about six weeks. Bad advertisement for a chef."
+ },
+ {
+  "id": "vivian-c8882686",
+  "who": "vivian",
+  "text": "Middle of the chest, like someone sitting on it. Goes down the left arm."
+ },
+ {
+  "id": "vivian-8c184601",
+  "who": "vivian",
+  "text": "Deep in the chest. Wet cough, yellow phlegm. It goes nowhere, like my lane on the PIE."
+ },
+ {
+  "id": "vivian-ca83cf30",
+  "who": "vivian",
+  "text": "Here, just below the breastbone. Burning, gnawing. It stays put."
+ },
+ {
+  "id": "vivian-e53a14b7",
+  "who": "vivian",
+  "text": "When I climb the overhead bridge. Five minutes, then gone. Never when I am sitting."
+ },
+ {
+  "id": "vivian-9a377815",
+  "who": "vivian",
+  "text": "Crept up slowly. Worst at night and early morning. Every single day now."
+ },
+ {
+  "id": "vivian-be39443f",
+  "who": "vivian",
+  "text": "Comes on slowly, two or three hours after food. Wakes me at 2 am."
+ },
+ {
+  "id": "vivian-39e500fd",
+  "who": "vivian",
+  "text": "Rest fixes it. Stairs and big meals make it worse. Six out of ten."
+ },
+ {
+  "id": "vivian-17bc1dfd",
+  "who": "vivian",
+  "text": "Cough syrup does nothing. Talking makes it worse, so my husband is very happy. Four."
+ },
+ {
+  "id": "vivian-bea8764c",
+  "who": "vivian",
+  "text": "Food and antacid help, for a while. An empty stomach is the worst. Seven."
+ },
+ {
+  "id": "vivian-eda5fe36",
+  "who": "vivian",
+  "text": "A bit breathless and sweaty when it comes. No fainting, no palpitations."
+ },
+ {
+  "id": "vivian-284e0fe4",
+  "who": "vivian",
+  "text": "Night sweats, no appetite, lost six kilos. Last week, some blood in the phlegm."
+ },
+ {
+  "id": "vivian-c5011749",
+  "who": "vivian",
+  "text": "Bloated, a bit nauseous. No vomiting, no black stools, no weight loss. I checked. I am a chef."
+ },
+ {
+  "id": "vivian-a5b80204",
+  "who": "vivian",
+  "text": "Never. My chest and I have had a peaceful 58 years."
+ },
+ {
+  "id": "vivian-dd6b7d9c",
+  "who": "vivian",
+  "text": "No. Normal coughs last a week. This one has signed a lease."
+ },
+ {
+  "id": "vivian-2b4522bb",
+  "who": "vivian",
+  "text": "Once, two years ago, after a back injury. It went away by itself."
+ },
+ {
+  "id": "vivian-44bfd92a",
+  "who": "vivian",
+  "text": "Only when I exert myself, gone when I rest. Breathing in does not change it."
+ },
+ {
+  "id": "vivian-3cb6572e",
+  "who": "vivian",
+  "text": "My uncle at home had this same cough. She was on tablets for six months."
+ },
+ {
+  "id": "vivian-daf30091",
+  "who": "vivian",
+  "text": "Eating settles it, then it comes back hungry. I take painkillers for my back most days."
+ },
+ {
+  "id": "vivian-0f704782",
+  "who": "vivian",
+  "text": "I turn down fares with luggage now. And I am scared to carry my grandson."
+ },
+ {
+  "id": "vivian-0c69e33a",
+  "who": "vivian",
+  "text": "I sleep in the living room so the rest can sleep. A bit lonely, honestly."
+ },
+ {
+  "id": "vivian-f2fa0c81",
+  "who": "vivian",
+  "text": "I cannot taste-test properly. My laksa has lost its confidence. So have I."
+ },
+ {
+  "id": "vivian-a1dd93d3",
+  "who": "vivian",
+  "text": "Axe oil on the chest. My chest now smells excellent."
+ },
+ {
+  "id": "vivian-4448b985",
+  "who": "vivian",
+  "text": "Pharmacy cough syrup, then a week of antibiotics from the GP."
+ },
+ {
+  "id": "vivian-4eb05a7d",
+  "who": "vivian",
+  "text": "Antacid tablets. I go through a strip every two days."
+ },
+ {
+  "id": "vivian-ed7b06f6",
+  "who": "vivian",
+  "text": "The axe oil, no. Sitting down, yes."
+ },
+ {
+  "id": "vivian-51e0e06f",
+  "who": "vivian",
+  "text": "The antibiotics did nothing. The syrup made me sleepy and still coughing."
+ },
+ {
+  "id": "vivian-dcd92a87",
+  "who": "vivian",
+  "text": "Antacid gives me one good hour. Then it clocks back in."
+ },
+ {
+  "id": "vivian-6731a34e",
+  "who": "vivian",
+  "text": "Amlodipine 5 mg every morning for blood pressure, four years. No side effects. No herbs."
+ },
+ {
+  "id": "vivian-39824ef7",
+  "who": "vivian",
+  "text": "Metformin 500 mg twice a day for diabetes, when I remember. It upset my tummy at first."
+ },
+ {
+  "id": "vivian-10435a54",
+  "who": "vivian",
+  "text": "Preventer inhaler twice a day. And naproxen from the pharmacy, most days, for my back."
+ },
+ {
+  "id": "vivian-7288e39c",
+  "who": "vivian",
+  "text": "Another pressure pill, enalapril. It gave me a cough, so they changed it."
+ },
+ {
+  "id": "vivian-1f822144",
+  "who": "vivian",
+  "text": "No. This is my first time collecting medicine as a hobby."
+ },
+ {
+  "id": "vivian-7310f6b0",
+  "who": "vivian",
+  "text": "Omeprazole for two weeks, two years ago. It worked. Then I forgot about it."
+ },
+ {
+  "id": "vivian-d3345a78",
+  "who": "vivian",
+  "text": "Penicillin. When I was 20. Rash everywhere, face swollen, straight to A&E."
+ },
+ {
+  "id": "vivian-da3c430f",
+  "who": "vivian",
+  "text": "None at all. I am allergic to paperwork only."
+ },
+ {
+  "id": "vivian-d60d889a",
+  "who": "vivian",
+  "text": "Augmentin gave me loose stools. Just that. Finished the course on the toilet."
+ },
+ {
+  "id": "vivian-33a44662",
+  "who": "vivian",
+  "text": "High blood pressure. Appendix out at 19. That is the whole album."
+ },
+ {
+  "id": "vivian-a8c3cad8",
+  "who": "vivian",
+  "text": "Diabetes, five years. No operations. I do not like needles, so good choice of illness."
+ },
+ {
+  "id": "vivian-c9d0a234",
+  "who": "vivian",
+  "text": "Asthma since I was small. No operations. One night in hospital when I was nine."
+ },
+ {
+  "id": "vivian-d7bea665",
+  "who": "vivian",
+  "text": "Polyclinic health screening, four years ago. One tablet every morning."
+ },
+ {
+  "id": "vivian-3e833aac",
+  "who": "vivian",
+  "text": "Blood test at a work medical. Metformin, and they told me to cut the teh tarik."
+ },
+ {
+  "id": "vivian-61a30176",
+  "who": "vivian",
+  "text": "Childhood wheeze. The clinic diagnosed it. Preventer inhaler, morning and night."
+ },
+ {
+  "id": "vivian-06b3178f",
+  "who": "vivian",
+  "text": "I check at home. Always about 126 over 78. Eyes and kidneys tested fine. No side effects."
+ },
+ {
+  "id": "vivian-2abad4db",
+  "who": "vivian",
+  "text": "Last sugar test, HbA1c 9.8. I skip doses. Feet a bit numb. Eyes? Never checked."
+ },
+ {
+  "id": "vivian-9f42fcd0",
+  "who": "vivian",
+  "text": "Blue inhaler maybe twice a year. No attacks since school. No side effects."
+ },
+ {
+  "id": "vivian-68ab94e4",
+  "who": "vivian",
+  "text": "Flu jab every year. The nurse gives me a sweet. I am 58 and I take the sweet."
+ },
+ {
+  "id": "vivian-0b641aad",
+  "who": "vivian",
+  "text": "Childhood ones, yes. Flu, no. Always next month."
+ },
+ {
+  "id": "vivian-07dc19e1",
+  "who": "vivian",
+  "text": "All done. Food handlers have to take typhoid also."
+ },
+ {
+  "id": "vivian-cac6e44b",
+  "who": "vivian",
+  "text": "Stopped at 51. No bleeding since. No problems."
+ },
+ {
+  "id": "vivian-78479e9b",
+  "who": "vivian",
+  "text": "Regular, every 28 days. Last one two weeks ago."
+ },
+ {
+  "id": "vivian-73bb9da2",
+  "who": "vivian",
+  "text": "Regular. Last one was last week. Not pregnant."
+ },
+ {
+  "id": "vivian-371d9958",
+  "who": "vivian",
+  "text": "Taxi driver, 26 years. I know every toilet in Singapore."
+ },
+ {
+  "id": "vivian-1bc0ee20",
+  "who": "vivian",
+  "text": "Site supervisor. Dusty, noisy, and everyone needs me at once."
+ },
+ {
+  "id": "vivian-d7ab95c0",
+  "who": "vivian",
+  "text": "Chef at a hotel. Twelve hours standing. Very glamorous."
+ },
+ {
+  "id": "vivian-41959e0a",
+  "who": "vivian",
+  "text": "Char kway teow, mostly. Exercise is walking to the char kway teow."
+ },
+ {
+  "id": "vivian-b9d7c96a",
+  "who": "vivian",
+  "text": "Rice, curry, teh tarik. I used to play cricket. Now I watch cricket."
+ },
+ {
+  "id": "vivian-a61a9cb5",
+  "who": "vivian",
+  "text": "I eat standing up, at 4 pm and midnight. Exercise is carrying stock pots."
+ },
+ {
+  "id": "vivian-583d00ad",
+  "who": "vivian",
+  "text": "Smoke: 20 sticks a day for 30 years. One beer on Sunday. Drugs, no."
+ },
+ {
+  "id": "vivian-9c3be0f8",
+  "who": "vivian",
+  "text": "Smoke: 10 sticks a day for 20 years. No alcohol. Drugs, never."
+ },
+ {
+  "id": "vivian-82dba115",
+  "who": "vivian",
+  "text": "Never smoked. No alcohol. My only drug is sambal."
+ },
+ {
+  "id": "vivian-962dcd22",
+  "who": "vivian",
+  "text": "Four-room flat with my husband and son. If I do not drive, there is no income."
+ },
+ {
+  "id": "vivian-ed4ee57d",
+  "who": "vivian",
+  "text": "Seven of us in a three-room flat, my uncle also. We manage. We queue for the toilet."
+ },
+ {
+  "id": "vivian-4efeefd3",
+  "who": "vivian",
+  "text": "Rent a room near work. My sister helps if I am stuck. Money is okay."
+ },
+ {
+  "id": "vivian-014337eb",
+  "who": "vivian",
+  "text": "I keep songbirds. No travel. The birds would never forgive me."
+ },
+ {
+  "id": "vivian-1b1748c7",
+  "who": "vivian",
+  "text": "No pets. Went to Chennai in March for three weeks, for a wedding."
+ },
+ {
+  "id": "vivian-d32bc664",
+  "who": "vivian",
+  "text": "One cat, called Bawang. Batam for a weekend, two months ago."
+ },
+ {
+  "id": "vivian-83696456",
+  "who": "vivian",
+  "text": "Just me and my husband, 30 years. And no, I do not take the blue pill."
+ },
+ {
+  "id": "vivian-4e8d63db",
+  "who": "vivian",
+  "text": "Married, one partner. I had an HIV test for insurance. Negative."
+ },
+ {
+  "id": "vivian-1bcc10db",
+  "who": "vivian",
+  "text": "No partner now. Work is a jealous one."
+ },
+ {
+  "id": "vivian-5c02a6d6",
+  "who": "vivian",
+  "text": "I am Buddhist. I accept blood, medicine and most advice."
+ },
+ {
+  "id": "vivian-931dce62",
+  "who": "vivian",
+  "text": "Hindu. I would like to finish my prayers before any procedure, please."
+ },
+ {
+  "id": "vivian-3dae47ca",
+  "who": "vivian",
+  "text": "Muslim. Is the capsule gelatine halal? And I would like to fast next Ramadan."
+ },
+ {
+  "id": "vivian-81e5dc07",
+  "who": "vivian",
+  "text": "Married 30 years, one son, one grandson. The grandson is the boss."
+ },
+ {
+  "id": "vivian-cbca1b30",
+  "who": "vivian",
+  "text": "Married, three children. The youngest is four, always on my lap."
+ },
+ {
+  "id": "vivian-4649a24f",
+  "who": "vivian",
+  "text": "Single. My mother mentions it weekly."
+ },
+ {
+  "id": "vivian-0ed3fd83",
+  "who": "vivian",
+  "text": "My father had a heart attack at 52. She did not make it to hospital."
+ },
+ {
+  "id": "vivian-6791b118",
+  "who": "vivian",
+  "text": "My uncle who lives with us finished TB treatment last year."
+ },
+ {
+  "id": "vivian-5c6cc837",
+  "who": "vivian",
+  "text": "My grandmother had cataracts. She said I looked handsome until the day they fixed them."
+ },
+ {
+  "id": "vivian-58272196",
+  "who": "vivian",
+  "text": "Head okay, waterworks okay, bowels like clockwork. Knees complain, but they always do."
+ },
+ {
+  "id": "vivian-c8bbf84d",
+  "who": "vivian",
+  "text": "Tired, thirsty, up at night to pass urine. Nothing else."
+ },
+ {
+  "id": "vivian-4a6eed98",
+  "who": "vivian",
+  "text": "All okay. My back hurts, but you know about my back."
+ },
+ {
+  "id": "vivian-a0855b51",
+  "who": "vivian",
+  "text": "A bit worried, but I still sing in the taxi. I manage everything myself."
+ },
+ {
+  "id": "vivian-09ccdede",
+  "who": "vivian",
+  "text": "Low, some days. I still enjoy my kids. I can do everything, only slower."
+ },
+ {
+  "id": "vivian-a77a5fd8",
+  "who": "vivian",
+  "text": "Mood is fine once I have eaten. Same as everyone."
+ },
+ {
+  "id": "vivian-bc202b04",
+  "who": "vivian",
+  "text": "My father, doctor. One minute she was talking, next minute gone. I am older than she was."
+ },
+ {
+  "id": "vivian-5eac7b0e",
+  "who": "vivian",
+  "text": "My youngest sleeps next to me. What if I give it to her?"
+ },
+ {
+  "id": "vivian-d0b3cdec",
+  "who": "vivian",
+  "text": "My friend had the same pain. By the time they scoped her it had spread everywhere."
+ },
+ {
+  "id": "vivian-7e8d80ba",
+  "who": "vivian",
+  "text": "Check my heart properly. And tell me if I can still drive."
+ },
+ {
+  "id": "vivian-b69d5679",
+  "who": "vivian",
+  "text": "Tell me what it is, and whether my kids need a test."
+ },
+ {
+  "id": "vivian-a054eae1",
+  "who": "vivian",
+  "text": "A scope, if I need one. And something so I can sleep past 2 am."
+ },
+ {
+  "id": "vivian-26d22914",
+  "who": "vivian",
+  "text": "Yes. An ECG and a proper plan. I feel lighter already. Not my wallet, but me."
+ },
+ {
+  "id": "vivian-868dc941",
+  "who": "vivian",
+  "text": "So we test me, then test the family. Okay. That I can tell my husband."
+ },
+ {
+  "id": "vivian-4c19f88d",
+  "who": "vivian",
+  "text": "So probably an ulcer, but you will make sure. Thank you for not laughing."
+ },
+ {
+  "id": "vivian-0c1f2652",
+  "who": "vivian",
+  "text": "Er… if you say so, doctor."
+ },
+ {
+  "id": "vivian-3d9c5f6e",
+  "who": "vivian",
+  "text": "I was scared, lah."
+ },
+ {
+  "id": "vivian-239ff0b2",
+  "who": "vivian",
+  "text": "Is this a trick question?"
+ },
+ {
+  "id": "vivian-45e42632",
+  "who": "vivian",
+  "text": "Wah. Even my mother has stopped asking."
+ },
+ {
+  "id": "vivian-721ae24a",
+  "who": "vivian",
+  "text": "No thank you, I sing alone."
+ },
+ {
+  "id": "vivian-0c794f97",
+  "who": "vivian",
+  "text": "Finally, a serious question. But maybe after?"
+ },
+ {
+  "id": "vivian-6cd6c2b0",
+  "who": "vivian",
+  "text": "Maybe. A little. Do not be angry."
+ },
+ {
+  "id": "vivian-8950ea67",
+  "who": "vivian",
+  "text": "Can, can. Sit down first. You look more tired than me."
+ },
+ {
+  "id": "vivian-4db2c54d",
+  "who": "vivian",
+  "text": "Yes. I talk slowly now, but I still talk a lot."
+ },
+ {
+  "id": "vivian-ec3e5c13",
+  "who": "vivian",
+  "text": "Please do. It beats daytime television."
+ },
+ {
+  "id": "vivian-3a8c3d31",
+  "who": "vivian",
+  "text": "Shirt, no problem. Trousers, my husband helps me from the knee down."
+ },
+ {
+  "id": "vivian-aed0d358",
+  "who": "vivian",
+  "text": "My good arm goes in by itself. The other sleeve, and the buttons, my daughter does."
+ },
+ {
+  "id": "vivian-d3117287",
+  "who": "vivian",
+  "text": "Of course. Shirt ironed also. Standards, you know."
+ },
+ {
+  "id": "vivian-b238b230",
+  "who": "vivian",
+  "text": "Put the food down and step back, please. Nobody helps me eat."
+ },
+ {
+  "id": "vivian-0ab0a879",
+  "who": "vivian",
+  "text": "I use a spoon with my left hand. The meat, somebody must cut for me."
+ },
+ {
+  "id": "vivian-90709cdd",
+  "who": "vivian",
+  "text": "Fork, spoon, fingers, banana leaf. Fully qualified."
+ },
+ {
+  "id": "vivian-858a5f06",
+  "who": "vivian",
+  "text": "I have the frame, but my husband must hold me also. Otherwise I go like bowling pin."
+ },
+ {
+  "id": "vivian-f7287f2d",
+  "who": "vivian",
+  "text": "I do not walk since the stroke. The wheelchair and I are very close."
+ },
+ {
+  "id": "vivian-75aff45b",
+  "who": "vivian",
+  "text": "Quad stick, all by myself. To the market and back, faster than the bus."
+ },
+ {
+  "id": "vivian-95b5d90f",
+  "who": "vivian",
+  "text": "I count one, two, three, then somebody must pull. Counting alone does not work."
+ },
+ {
+  "id": "vivian-48845a0c",
+  "who": "vivian",
+  "text": "Two people lift me. They say I am light. They are being kind."
+ },
+ {
+  "id": "vivian-33afb221",
+  "who": "vivian",
+  "text": "Up and down by myself. My knees make a sound, but nobody is needed."
+ },
+ {
+  "id": "vivian-c7d37ba9",
+  "who": "vivian",
+  "text": "My husband walks me there and helps with the trousers. The rest is private."
+ },
+ {
+  "id": "vivian-9fe7b4a0",
+  "who": "vivian",
+  "text": "I use diapers now. The helper changes me. She sings while doing it, so okay."
+ },
+ {
+  "id": "vivian-1d513d98",
+  "who": "vivian",
+  "text": "On my own. With a newspaper. Do not rush me."
+ },
+ {
+  "id": "vivian-543da97c",
+  "who": "vivian",
+  "text": "Someone must help me step into the shower, then wash my legs and feet."
+ },
+ {
+  "id": "vivian-40407997",
+  "who": "vivian",
+  "text": "They bathe me on the trolley. Everything. I close my eyes and think of Sentosa."
+ },
+ {
+  "id": "vivian-8f15af65",
+  "who": "vivian",
+  "text": "All myself, only my back I cannot reach. My son scrubs it like a car."
+ },
+ {
+  "id": "vivian-b2e654e0",
+  "who": "vivian",
+  "text": "No problem. Water, rice, peanuts, my pride. All go down."
+ },
+ {
+  "id": "vivian-331f4be4",
+  "who": "vivian",
+  "text": "Water makes me cough every time. So I take small sips and hope."
+ },
+ {
+  "id": "vivian-10fc8916",
+  "who": "vivian",
+  "text": "Smooth. No coughing, no choking, not even with fish bone soup."
+ },
+ {
+  "id": "vivian-00739a8c",
+  "who": "vivian",
+  "text": "Yes. Have you eaten? You ask me, now I ask you."
+ },
+ {
+  "id": "vivian-214f2b8b",
+  "who": "vivian",
+  "text": "No questions. You were patient with me. Thank you."
+ },
+ {
+  "id": "vivian-0920e60b",
+  "who": "vivian",
+  "text": "Only one: did I pass?"
+ },
+ {
+  "id": "vivian-53392a70",
+  "who": "vivian",
+  "text": "I supervise. From here."
+ },
+ {
+  "id": "vivian-f602795d",
+  "who": "vivian",
+  "text": "Whoever opens the letter first."
+ },
+ {
+  "id": "vivian-e1982a37",
+  "who": "vivian",
+  "text": "Scammers call me more than my children."
+ },
+ {
+  "id": "vivian-001049d8",
+  "who": "vivian",
+  "text": "Why, are you hungry?"
+ },
+ {
+  "id": "vivian-9fa73af8",
+  "who": "vivian",
+  "text": "Is something going to launch?"
+ },
+ {
+  "id": "vivian-85842425",
+  "who": "vivian",
+  "text": "You wait until you are my age."
+ },
+ {
+  "id": "vivian-785b8248",
+  "who": "vivian",
+  "text": "Okay. But my daughter will say I am exaggerating."
+ },
+ {
+  "id": "vivian-db37a798",
+  "who": "vivian",
+  "text": "Go ahead. I have a bus to catch at four, but for you I have time."
+ },
+ {
+  "id": "vivian-b6245b68",
+  "who": "vivian",
+  "text": "Hello, hello. Have we met? Never mind, we have now."
+ },
+ {
+  "id": "vivian-31188db8",
+  "who": "vivian",
+  "text": "I choose the fish. My daughter comes along, in case I also choose the whole shop."
+ },
+ {
+  "id": "vivian-0e30ef1c",
+  "who": "vivian",
+  "text": "Yes, alone. Wet market at 6 am. If you go at 8, only sad vegetables are left."
+ },
+ {
+  "id": "vivian-fb4e5947",
+  "who": "vivian",
+  "text": "No more. The helper buys everything. I only eat the evidence."
+ },
+ {
+  "id": "vivian-8b1e8901",
+  "who": "vivian",
+  "text": "I mop the whole flat every Sunday. With oldies on the radio. It is a performance."
+ },
+ {
+  "id": "vivian-e4c84093",
+  "who": "vivian",
+  "text": "I wipe tables and fold clothes. Mopping, my son comes over to do. My back has resigned."
+ },
+ {
+  "id": "vivian-9d490b3b",
+  "who": "vivian",
+  "text": "I cannot do any now. I lift my feet when they sweep. That is teamwork."
+ },
+ {
+  "id": "vivian-01317dd1",
+  "who": "vivian",
+  "text": "Kopi money, I handle. The bills and the bank, my daughter does."
+ },
+ {
+  "id": "vivian-8f6e492b",
+  "who": "vivian",
+  "text": "All myself. GIRO, CPF, everything. I once argued with the bank over 12 cents. I won."
+ },
+ {
+  "id": "vivian-7eb89622",
+  "who": "vivian",
+  "text": "My children keep the money now. I was giving it all to the pigeon man."
+ },
+ {
+  "id": "vivian-1c08f7dc",
+  "who": "vivian",
+  "text": "Toast, Milo, half-boiled egg. For a real dinner, my daughter cooks."
+ },
+ {
+  "id": "vivian-9961efac",
+  "who": "vivian",
+  "text": "I plan it, I cook it, the family comes on Sunday. My rendang takes four hours. Nobody complains twice."
+ },
+ {
+  "id": "vivian-41852914",
+  "who": "vivian",
+  "text": "No, I cannot cook now. The stove and I are not allowed to be alone together."
+ },
+ {
+  "id": "vivian-f372d276",
+  "who": "vivian",
+  "text": "My daughter fills the box with the days on it. Then she calls to check. Then calls again."
+ },
+ {
+  "id": "vivian-604fcc75",
+  "who": "vivian",
+  "text": "I pack my own box on Sundays. Right pill, right time. I set an alarm. It is a rooster."
+ },
+ {
+  "id": "vivian-ab10effd",
+  "who": "vivian",
+  "text": "I cannot manage them at all. The helper puts them in my mouth and waits for me to swallow."
+ },
+ {
+  "id": "vivian-4103e7e4",
+  "who": "vivian",
+  "text": "Of course. I look up the number, I call, I forward good morning flowers to everyone."
+ },
+ {
+  "id": "vivian-a271a7eb",
+  "who": "vivian",
+  "text": "Yes. I video call my brother in Malacca. We mostly show each other our ceilings."
+ },
+ {
+  "id": "vivian-2bdb33be",
+  "who": "vivian",
+  "text": "When it rings I can answer. To call out, someone must find the number and press for me."
+ },
+ {
+  "id": "vivian-05ba7a1d",
+  "who": "vivian",
+  "text": "Bus is okay if my daughter sits next to me. Alone, I once ended up in Tuas."
+ },
+ {
+  "id": "vivian-31d851f2",
+  "who": "vivian",
+  "text": "Bus and MRT, by myself. I know which carriage door is nearest the escalator."
+ },
+ {
+  "id": "vivian-698d1a45",
+  "who": "vivian",
+  "text": "I go by taxi with the helper beside me. She talks to the driver. I look at trees."
+ },
+ {
+  "id": "vivian-d22a30c9",
+  "who": "vivian",
+  "text": "Tell my daughter I did well. Put it in writing."
+ },
+ {
+  "id": "vivian-fb862dff",
+  "who": "vivian",
+  "text": "No. But come and try the rendang."
+ },
+ {
+  "id": "vivian-94a60317",
+  "who": "vivian",
+  "text": "Thank you for visiting. Have we met?"
+ },
+ {
+  "id": "vivian-0ce68a04",
+  "who": "vivian",
+  "text": "This shirt? All my own work."
+ },
+ {
+  "id": "vivian-b97ff437",
+  "who": "vivian",
+  "text": "Yes. Next question, please."
+ },
+ {
+  "id": "vivian-7d8482c3",
+  "who": "vivian",
+  "text": "Only bad news."
+ },
+ {
+  "id": "vivian-12e3cda9",
+  "who": "vivian",
+  "text": "Yes, and I do not take requests."
+ },
+ {
+  "id": "vivian-26a9bf79",
+  "who": "vivian",
+  "text": "Why, are you moving house?"
+ },
+ {
+  "id": "vivian-bc7ac0a6",
+  "who": "vivian",
+  "text": "I have shoes older than you."
+ },
+ {
+  "id": "vivian-4372fee8",
+  "who": "vivian",
+  "text": "Can. If I get them all right, is there a prize?"
+ },
+ {
+  "id": "vivian-3a5e2a02",
+  "who": "vivian",
+  "text": "I taught for forty years. How strange to be on this side of the test."
+ },
+ {
+  "id": "vivian-7a811d40",
+  "who": "vivian",
+  "text": "Ask, ask. I like visitors."
+ },
+ {
+  "id": "vivian-e10aa592",
+  "who": "vivian",
+  "text": "2026. The calendar from the clan association is right there at home."
+ },
+ {
+  "id": "vivian-c3d7816f",
+  "who": "vivian",
+  "text": "2015, I believe. Yes. I am quite sure."
+ },
+ {
+  "id": "vivian-6f044839",
+  "who": "vivian",
+  "text": "Nineteen… nineteen eighty-something. Good year, good durians."
+ },
+ {
+  "id": "vivian-f8035de5",
+  "who": "vivian",
+  "text": "Feels like five. Before dinner, right?"
+ },
+ {
+  "id": "vivian-37cd62c6",
+  "who": "vivian",
+  "text": "Just after eight. They have cleared the dinner trays."
+ },
+ {
+  "id": "vivian-4c1db345",
+  "who": "vivian",
+  "text": "Morning. I am waiting for my breakfast."
+ },
+ {
+  "id": "vivian-f76f0115",
+  "who": "vivian",
+  "text": "Seventy-eight. But my hair says sixty."
+ },
+ {
+  "id": "vivian-52a82a20",
+  "who": "vivian",
+  "text": "Eighty-one. I have stopped rounding down."
+ },
+ {
+  "id": "vivian-12cbc9a7",
+  "who": "vivian",
+  "text": "Eighty-four. The number I remember. The birthday cake also."
+ },
+ {
+  "id": "vivian-44efb77e",
+  "who": "vivian",
+  "text": "Third of March… or fourth of April. My mother said it was raining."
+ },
+ {
+  "id": "vivian-3aa7f9bc",
+  "who": "vivian",
+  "text": "Twelfth of June, 1945. A Gemini, regrettably."
+ },
+ {
+  "id": "vivian-656145c4",
+  "who": "vivian",
+  "text": "Durian season. My father was very happy, two good things."
+ },
+ {
+  "id": "vivian-e8fff5d0",
+  "who": "vivian",
+  "text": "Block 9, Jalan Cempedak, number 04-12. Lift lobby C."
+ },
+ {
+  "id": "vivian-d5465e13",
+  "who": "vivian",
+  "text": "27 Lorong Rambai. The house with the bougainvillea."
+ },
+ {
+  "id": "vivian-db3013fd",
+  "who": "vivian",
+  "text": "Block 31, Jalan Kuini, number 02-08. Same flat, fifty years."
+ },
+ {
+  "id": "vivian-ec36b186",
+  "who": "vivian",
+  "text": "37 Bukit Timah Road. Okay. Locked in."
+ },
+ {
+  "id": "vivian-1d1150ff",
+  "who": "vivian",
+  "text": "37 Bukit Timah Road. Posh. Who lives there?"
+ },
+ {
+  "id": "vivian-f6af2797",
+  "who": "vivian",
+  "text": "37 Bukit Timah Road. I will put it here, next to the durians."
+ },
+ {
+  "id": "vivian-8bbaa3fd",
+  "who": "vivian",
+  "text": "Hospital, lah. Nobody else has curtains this colour."
+ },
+ {
+  "id": "vivian-c74e0a00",
+  "who": "vivian",
+  "text": "In a hospital ward. The food gave it away."
+ },
+ {
+  "id": "vivian-2d852f6e",
+  "who": "vivian",
+  "text": "Hospital. The nurse told me. Then I told her."
+ },
+ {
+  "id": "vivian-ca6651b6",
+  "who": "vivian",
+  "text": "This one doctor, with the bag. That one nurse, with the needle. I respect the needle."
+ },
+ {
+  "id": "vivian-433e333a",
+  "who": "vivian",
+  "text": "A doctor and a nurse. Drawn by neither."
+ },
+ {
+  "id": "vivian-35379e1e",
+  "who": "vivian",
+  "text": "Doctor. And nurse. The nurse looks fierce, like mine."
+ },
+ {
+  "id": "vivian-b0e273cd",
+  "who": "vivian",
+  "text": "20, 19, 18, 17… …3, 2, 1. Blast off."
+ },
+ {
+  "id": "vivian-a618aac5",
+  "who": "vivian",
+  "text": "20, 19, 18, 17… …2, 1. Full marks, I trust."
+ },
+ {
+  "id": "vivian-010cd2de",
+  "who": "vivian",
+  "text": "20, 19, 18… 19, 20, 21. Eh. I am going up again."
+ },
+ {
+  "id": "vivian-6065b075",
+  "who": "vivian",
+  "text": "Bukit… Bukit something. So many bukits in Singapore."
+ },
+ {
+  "id": "vivian-7e671f61",
+  "who": "vivian",
+  "text": "37… Bukit Batok Avenue. No?"
+ },
+ {
+  "id": "vivian-2b2a28a8",
+  "who": "vivian",
+  "text": "You gave me an address? Are we going out?"
+ },
+ {
+  "id": "vivian-d5de548a",
+  "who": "vivian",
+  "text": "No prize? Next time I bring my own."
+ },
+ {
+  "id": "vivian-ba468e30",
+  "who": "vivian",
+  "text": "You were very clear. I would have given you an A."
+ },
+ {
+  "id": "vivian-8d0b0e37",
+  "who": "vivian",
+  "text": "Thank you for coming. Come again. Bring durian."
+ },
+ {
+  "id": "vivian-ed93f851",
+  "who": "vivian",
+  "text": "Why? Is it going the wrong way?"
+ },
+ {
+  "id": "vivian-b6b83fad",
+  "who": "vivian",
+  "text": "You buy, I count the change."
+ },
+ {
+  "id": "vivian-406286e7",
+  "who": "vivian",
+  "text": "There is one on the wall, you know."
+ },
+ {
+  "id": "vivian-93d75d58",
+  "who": "vivian",
+  "text": "Is that a memory question or a complaint?"
+ },
+ {
+  "id": "vivian-6f0bb113",
+  "who": "vivian",
+  "text": "Oh! Is this charades?"
+ },
+ {
+  "id": "vivian-3ac3c9cf",
+  "who": "vivian",
+  "text": "I will not forget you said that."
+ },
+ {
+  "id": "marcus-f44a5ddf",
+  "who": "marcus",
+  "text": "Lim Boon Kiat, 58, Chinese. Male, last I checked."
+ },
+ {
+  "id": "marcus-adb8c670",
+  "who": "marcus",
+  "text": "Rajan, 46, Indian, male. Sorry, let me cough this way."
+ },
+ {
+  "id": "marcus-8d9a0b76",
+  "who": "marcus",
+  "text": "Hafiz, 34, Malay, male. Hungry, if that goes on the form."
+ },
+ {
+  "id": "marcus-b79b46da",
+  "who": "marcus",
+  "text": "Chest tightness, doctor. Three months already. I blamed the seat belt."
+ },
+ {
+  "id": "marcus-add62e91",
+  "who": "marcus",
+  "text": "This cough. Two months. My colleagues know I am coming before they see me."
+ },
+ {
+  "id": "marcus-8af1f609",
+  "who": "marcus",
+  "text": "Pain in the upper tummy, about six weeks. Bad advertisement for a chef."
+ },
+ {
+  "id": "marcus-c8882686",
+  "who": "marcus",
+  "text": "Middle of the chest, like someone sitting on it. Goes down the left arm."
+ },
+ {
+  "id": "marcus-8c184601",
+  "who": "marcus",
+  "text": "Deep in the chest. Wet cough, yellow phlegm. It goes nowhere, like my lane on the PIE."
+ },
+ {
+  "id": "marcus-ca83cf30",
+  "who": "marcus",
+  "text": "Here, just below the breastbone. Burning, gnawing. It stays put."
+ },
+ {
+  "id": "marcus-e53a14b7",
+  "who": "marcus",
+  "text": "When I climb the overhead bridge. Five minutes, then gone. Never when I am sitting."
+ },
+ {
+  "id": "marcus-9a377815",
+  "who": "marcus",
+  "text": "Crept up slowly. Worst at night and early morning. Every single day now."
+ },
+ {
+  "id": "marcus-be39443f",
+  "who": "marcus",
+  "text": "Comes on slowly, two or three hours after food. Wakes me at 2 am."
+ },
+ {
+  "id": "marcus-39e500fd",
+  "who": "marcus",
+  "text": "Rest fixes it. Stairs and big meals make it worse. Six out of ten."
+ },
+ {
+  "id": "marcus-6f778e7f",
+  "who": "marcus",
+  "text": "Cough syrup does nothing. Talking makes it worse, so my wife is very happy. Four."
+ },
+ {
+  "id": "marcus-bea8764c",
+  "who": "marcus",
+  "text": "Food and antacid help, for a while. An empty stomach is the worst. Seven."
+ },
+ {
+  "id": "marcus-eda5fe36",
+  "who": "marcus",
+  "text": "A bit breathless and sweaty when it comes. No fainting, no palpitations."
+ },
+ {
+  "id": "marcus-284e0fe4",
+  "who": "marcus",
+  "text": "Night sweats, no appetite, lost six kilos. Last week, some blood in the phlegm."
+ },
+ {
+  "id": "marcus-c5011749",
+  "who": "marcus",
+  "text": "Bloated, a bit nauseous. No vomiting, no black stools, no weight loss. I checked. I am a chef."
+ },
+ {
+  "id": "marcus-a5b80204",
+  "who": "marcus",
+  "text": "Never. My chest and I have had a peaceful 58 years."
+ },
+ {
+  "id": "marcus-dd6b7d9c",
+  "who": "marcus",
+  "text": "No. Normal coughs last a week. This one has signed a lease."
+ },
+ {
+  "id": "marcus-2b4522bb",
+  "who": "marcus",
+  "text": "Once, two years ago, after a back injury. It went away by itself."
+ },
+ {
+  "id": "marcus-44bfd92a",
+  "who": "marcus",
+  "text": "Only when I exert myself, gone when I rest. Breathing in does not change it."
+ },
+ {
+  "id": "marcus-0c36b6db",
+  "who": "marcus",
+  "text": "My uncle at home had this same cough. He was on tablets for six months."
+ },
+ {
+  "id": "marcus-daf30091",
+  "who": "marcus",
+  "text": "Eating settles it, then it comes back hungry. I take painkillers for my back most days."
+ },
+ {
+  "id": "marcus-0f704782",
+  "who": "marcus",
+  "text": "I turn down fares with luggage now. And I am scared to carry my grandson."
+ },
+ {
+  "id": "marcus-0c69e33a",
+  "who": "marcus",
+  "text": "I sleep in the living room so the rest can sleep. A bit lonely, honestly."
+ },
+ {
+  "id": "marcus-f2fa0c81",
+  "who": "marcus",
+  "text": "I cannot taste-test properly. My laksa has lost its confidence. So have I."
+ },
+ {
+  "id": "marcus-a1dd93d3",
+  "who": "marcus",
+  "text": "Axe oil on the chest. My chest now smells excellent."
+ },
+ {
+  "id": "marcus-4448b985",
+  "who": "marcus",
+  "text": "Pharmacy cough syrup, then a week of antibiotics from the GP."
+ },
+ {
+  "id": "marcus-4eb05a7d",
+  "who": "marcus",
+  "text": "Antacid tablets. I go through a strip every two days."
+ },
+ {
+  "id": "marcus-ed7b06f6",
+  "who": "marcus",
+  "text": "The axe oil, no. Sitting down, yes."
+ },
+ {
+  "id": "marcus-51e0e06f",
+  "who": "marcus",
+  "text": "The antibiotics did nothing. The syrup made me sleepy and still coughing."
+ },
+ {
+  "id": "marcus-dcd92a87",
+  "who": "marcus",
+  "text": "Antacid gives me one good hour. Then it clocks back in."
+ },
+ {
+  "id": "marcus-6731a34e",
+  "who": "marcus",
+  "text": "Amlodipine 5 mg every morning for blood pressure, four years. No side effects. No herbs."
+ },
+ {
+  "id": "marcus-39824ef7",
+  "who": "marcus",
+  "text": "Metformin 500 mg twice a day for diabetes, when I remember. It upset my tummy at first."
+ },
+ {
+  "id": "marcus-10435a54",
+  "who": "marcus",
+  "text": "Preventer inhaler twice a day. And naproxen from the pharmacy, most days, for my back."
+ },
+ {
+  "id": "marcus-7288e39c",
+  "who": "marcus",
+  "text": "Another pressure pill, enalapril. It gave me a cough, so they changed it."
+ },
+ {
+  "id": "marcus-1f822144",
+  "who": "marcus",
+  "text": "No. This is my first time collecting medicine as a hobby."
+ },
+ {
+  "id": "marcus-7310f6b0",
+  "who": "marcus",
+  "text": "Omeprazole for two weeks, two years ago. It worked. Then I forgot about it."
+ },
+ {
+  "id": "marcus-d3345a78",
+  "who": "marcus",
+  "text": "Penicillin. When I was 20. Rash everywhere, face swollen, straight to A&E."
+ },
+ {
+  "id": "marcus-da3c430f",
+  "who": "marcus",
+  "text": "None at all. I am allergic to paperwork only."
+ },
+ {
+  "id": "marcus-d60d889a",
+  "who": "marcus",
+  "text": "Augmentin gave me loose stools. Just that. Finished the course on the toilet."
+ },
+ {
+  "id": "marcus-33a44662",
+  "who": "marcus",
+  "text": "High blood pressure. Appendix out at 19. That is the whole album."
+ },
+ {
+  "id": "marcus-a8c3cad8",
+  "who": "marcus",
+  "text": "Diabetes, five years. No operations. I do not like needles, so good choice of illness."
+ },
+ {
+  "id": "marcus-c9d0a234",
+  "who": "marcus",
+  "text": "Asthma since I was small. No operations. One night in hospital when I was nine."
+ },
+ {
+  "id": "marcus-d7bea665",
+  "who": "marcus",
+  "text": "Polyclinic health screening, four years ago. One tablet every morning."
+ },
+ {
+  "id": "marcus-3e833aac",
+  "who": "marcus",
+  "text": "Blood test at a work medical. Metformin, and they told me to cut the teh tarik."
+ },
+ {
+  "id": "marcus-61a30176",
+  "who": "marcus",
+  "text": "Childhood wheeze. The clinic diagnosed it. Preventer inhaler, morning and night."
+ },
+ {
+  "id": "marcus-06b3178f",
+  "who": "marcus",
+  "text": "I check at home. Always about 126 over 78. Eyes and kidneys tested fine. No side effects."
+ },
+ {
+  "id": "marcus-2abad4db",
+  "who": "marcus",
+  "text": "Last sugar test, HbA1c 9.8. I skip doses. Feet a bit numb. Eyes? Never checked."
+ },
+ {
+  "id": "marcus-9f42fcd0",
+  "who": "marcus",
+  "text": "Blue inhaler maybe twice a year. No attacks since school. No side effects."
+ },
+ {
+  "id": "marcus-68ab94e4",
+  "who": "marcus",
+  "text": "Flu jab every year. The nurse gives me a sweet. I am 58 and I take the sweet."
+ },
+ {
+  "id": "marcus-0b641aad",
+  "who": "marcus",
+  "text": "Childhood ones, yes. Flu, no. Always next month."
+ },
+ {
+  "id": "marcus-07dc19e1",
+  "who": "marcus",
+  "text": "All done. Food handlers have to take typhoid also."
+ },
+ {
+  "id": "marcus-eb050f1a",
+  "who": "marcus",
+  "text": "Doctor, I think you have the wrong form."
+ },
+ {
+  "id": "marcus-e643dbe8",
+  "who": "marcus",
+  "text": "That one you must ask my wife."
+ },
+ {
+  "id": "marcus-11b1b809",
+  "who": "marcus",
+  "text": "Not my department, doctor."
+ },
+ {
+  "id": "marcus-371d9958",
+  "who": "marcus",
+  "text": "Taxi driver, 26 years. I know every toilet in Singapore."
+ },
+ {
+  "id": "marcus-1bc0ee20",
+  "who": "marcus",
+  "text": "Site supervisor. Dusty, noisy, and everyone needs me at once."
+ },
+ {
+  "id": "marcus-d7ab95c0",
+  "who": "marcus",
+  "text": "Chef at a hotel. Twelve hours standing. Very glamorous."
+ },
+ {
+  "id": "marcus-41959e0a",
+  "who": "marcus",
+  "text": "Char kway teow, mostly. Exercise is walking to the char kway teow."
+ },
+ {
+  "id": "marcus-b9d7c96a",
+  "who": "marcus",
+  "text": "Rice, curry, teh tarik. I used to play cricket. Now I watch cricket."
+ },
+ {
+  "id": "marcus-a61a9cb5",
+  "who": "marcus",
+  "text": "I eat standing up, at 4 pm and midnight. Exercise is carrying stock pots."
+ },
+ {
+  "id": "marcus-583d00ad",
+  "who": "marcus",
+  "text": "Smoke: 20 sticks a day for 30 years. One beer on Sunday. Drugs, no."
+ },
+ {
+  "id": "marcus-9c3be0f8",
+  "who": "marcus",
+  "text": "Smoke: 10 sticks a day for 20 years. No alcohol. Drugs, never."
+ },
+ {
+  "id": "marcus-82dba115",
+  "who": "marcus",
+  "text": "Never smoked. No alcohol. My only drug is sambal."
+ },
+ {
+  "id": "marcus-12fef184",
+  "who": "marcus",
+  "text": "Four-room flat with my wife and son. If I do not drive, there is no income."
+ },
+ {
+  "id": "marcus-ed4ee57d",
+  "who": "marcus",
+  "text": "Seven of us in a three-room flat, my uncle also. We manage. We queue for the toilet."
+ },
+ {
+  "id": "marcus-4efeefd3",
+  "who": "marcus",
+  "text": "Rent a room near work. My sister helps if I am stuck. Money is okay."
+ },
+ {
+  "id": "marcus-014337eb",
+  "who": "marcus",
+  "text": "I keep songbirds. No travel. The birds would never forgive me."
+ },
+ {
+  "id": "marcus-1b1748c7",
+  "who": "marcus",
+  "text": "No pets. Went to Chennai in March for three weeks, for a wedding."
+ },
+ {
+  "id": "marcus-d32bc664",
+  "who": "marcus",
+  "text": "One cat, called Bawang. Batam for a weekend, two months ago."
+ },
+ {
+  "id": "marcus-cdf59040",
+  "who": "marcus",
+  "text": "Just me and my wife, 30 years. And no, I do not take the blue pill."
+ },
+ {
+  "id": "marcus-4e8d63db",
+  "who": "marcus",
+  "text": "Married, one partner. I had an HIV test for insurance. Negative."
+ },
+ {
+  "id": "marcus-1bcc10db",
+  "who": "marcus",
+  "text": "No partner now. Work is a jealous one."
+ },
+ {
+  "id": "marcus-5c02a6d6",
+  "who": "marcus",
+  "text": "I am Buddhist. I accept blood, medicine and most advice."
+ },
+ {
+  "id": "marcus-931dce62",
+  "who": "marcus",
+  "text": "Hindu. I would like to finish my prayers before any procedure, please."
+ },
+ {
+  "id": "marcus-3dae47ca",
+  "who": "marcus",
+  "text": "Muslim. Is the capsule gelatine halal? And I would like to fast next Ramadan."
+ },
+ {
+  "id": "marcus-81e5dc07",
+  "who": "marcus",
+  "text": "Married 30 years, one son, one grandson. The grandson is the boss."
+ },
+ {
+  "id": "marcus-cbca1b30",
+  "who": "marcus",
+  "text": "Married, three children. The youngest is four, always on my lap."
+ },
+ {
+  "id": "marcus-4649a24f",
+  "who": "marcus",
+  "text": "Single. My mother mentions it weekly."
+ },
+ {
+  "id": "marcus-15b92b4e",
+  "who": "marcus",
+  "text": "My father had a heart attack at 52. He did not make it to hospital."
+ },
+ {
+  "id": "marcus-6791b118",
+  "who": "marcus",
+  "text": "My uncle who lives with us finished TB treatment last year."
+ },
+ {
+  "id": "marcus-5c6cc837",
+  "who": "marcus",
+  "text": "My grandmother had cataracts. She said I looked handsome until the day they fixed them."
+ },
+ {
+  "id": "marcus-58272196",
+  "who": "marcus",
+  "text": "Head okay, waterworks okay, bowels like clockwork. Knees complain, but they always do."
+ },
+ {
+  "id": "marcus-c8bbf84d",
+  "who": "marcus",
+  "text": "Tired, thirsty, up at night to pass urine. Nothing else."
+ },
+ {
+  "id": "marcus-4a6eed98",
+  "who": "marcus",
+  "text": "All okay. My back hurts, but you know about my back."
+ },
+ {
+  "id": "marcus-a0855b51",
+  "who": "marcus",
+  "text": "A bit worried, but I still sing in the taxi. I manage everything myself."
+ },
+ {
+  "id": "marcus-09ccdede",
+  "who": "marcus",
+  "text": "Low, some days. I still enjoy my kids. I can do everything, only slower."
+ },
+ {
+  "id": "marcus-a77a5fd8",
+  "who": "marcus",
+  "text": "Mood is fine once I have eaten. Same as everyone."
+ },
+ {
+  "id": "marcus-195d69ea",
+  "who": "marcus",
+  "text": "My father, doctor. One minute he was talking, next minute gone. I am older than he was."
+ },
+ {
+  "id": "marcus-5eac7b0e",
+  "who": "marcus",
+  "text": "My youngest sleeps next to me. What if I give it to her?"
+ },
+ {
+  "id": "marcus-4621b2d1",
+  "who": "marcus",
+  "text": "My friend had the same pain. By the time they scoped him it had spread everywhere."
+ },
+ {
+  "id": "marcus-7e8d80ba",
+  "who": "marcus",
+  "text": "Check my heart properly. And tell me if I can still drive."
+ },
+ {
+  "id": "marcus-b69d5679",
+  "who": "marcus",
+  "text": "Tell me what it is, and whether my kids need a test."
+ },
+ {
+  "id": "marcus-a054eae1",
+  "who": "marcus",
+  "text": "A scope, if I need one. And something so I can sleep past 2 am."
+ },
+ {
+  "id": "marcus-26d22914",
+  "who": "marcus",
+  "text": "Yes. An ECG and a proper plan. I feel lighter already. Not my wallet, but me."
+ },
+ {
+  "id": "marcus-32a22e77",
+  "who": "marcus",
+  "text": "So we test me, then test the family. Okay. That I can tell my wife."
+ },
+ {
+  "id": "marcus-4c19f88d",
+  "who": "marcus",
+  "text": "So probably an ulcer, but you will make sure. Thank you for not laughing."
+ },
+ {
+  "id": "marcus-0c1f2652",
+  "who": "marcus",
+  "text": "Er… if you say so, doctor."
+ },
+ {
+  "id": "marcus-3d9c5f6e",
+  "who": "marcus",
+  "text": "I was scared, lah."
+ },
+ {
+  "id": "marcus-239ff0b2",
+  "who": "marcus",
+  "text": "Is this a trick question?"
+ },
+ {
+  "id": "marcus-45e42632",
+  "who": "marcus",
+  "text": "Wah. Even my mother has stopped asking."
+ },
+ {
+  "id": "marcus-721ae24a",
+  "who": "marcus",
+  "text": "No thank you, I sing alone."
+ },
+ {
+  "id": "marcus-0c794f97",
+  "who": "marcus",
+  "text": "Finally, a serious question. But maybe after?"
+ },
+ {
+  "id": "marcus-6cd6c2b0",
+  "who": "marcus",
+  "text": "Maybe. A little. Do not be angry."
+ },
+ {
+  "id": "marcus-8950ea67",
+  "who": "marcus",
+  "text": "Can, can. Sit down first. You look more tired than me."
+ },
+ {
+  "id": "marcus-4db2c54d",
+  "who": "marcus",
+  "text": "Yes. I talk slowly now, but I still talk a lot."
+ },
+ {
+  "id": "marcus-ec3e5c13",
+  "who": "marcus",
+  "text": "Please do. It beats daytime television."
+ },
+ {
+  "id": "marcus-5805554b",
+  "who": "marcus",
+  "text": "Shirt, no problem. Trousers, my wife helps me from the knee down."
+ },
+ {
+  "id": "marcus-aed0d358",
+  "who": "marcus",
+  "text": "My good arm goes in by itself. The other sleeve, and the buttons, my daughter does."
+ },
+ {
+  "id": "marcus-d3117287",
+  "who": "marcus",
+  "text": "Of course. Shirt ironed also. Standards, you know."
+ },
+ {
+  "id": "marcus-b238b230",
+  "who": "marcus",
+  "text": "Put the food down and step back, please. Nobody helps me eat."
+ },
+ {
+  "id": "marcus-0ab0a879",
+  "who": "marcus",
+  "text": "I use a spoon with my left hand. The meat, somebody must cut for me."
+ },
+ {
+  "id": "marcus-90709cdd",
+  "who": "marcus",
+  "text": "Fork, spoon, fingers, banana leaf. Fully qualified."
+ },
+ {
+  "id": "marcus-ea5b2c62",
+  "who": "marcus",
+  "text": "I have the frame, but my wife must hold me also. Otherwise I go like bowling pin."
+ },
+ {
+  "id": "marcus-f7287f2d",
+  "who": "marcus",
+  "text": "I do not walk since the stroke. The wheelchair and I are very close."
+ },
+ {
+  "id": "marcus-75aff45b",
+  "who": "marcus",
+  "text": "Quad stick, all by myself. To the market and back, faster than the bus."
+ },
+ {
+  "id": "marcus-95b5d90f",
+  "who": "marcus",
+  "text": "I count one, two, three, then somebody must pull. Counting alone does not work."
+ },
+ {
+  "id": "marcus-48845a0c",
+  "who": "marcus",
+  "text": "Two people lift me. They say I am light. They are being kind."
+ },
+ {
+  "id": "marcus-33afb221",
+  "who": "marcus",
+  "text": "Up and down by myself. My knees make a sound, but nobody is needed."
+ },
+ {
+  "id": "marcus-06c25055",
+  "who": "marcus",
+  "text": "My wife walks me there and helps with the trousers. The rest is private."
+ },
+ {
+  "id": "marcus-9fe7b4a0",
+  "who": "marcus",
+  "text": "I use diapers now. The helper changes me. She sings while doing it, so okay."
+ },
+ {
+  "id": "marcus-1d513d98",
+  "who": "marcus",
+  "text": "On my own. With a newspaper. Do not rush me."
+ },
+ {
+  "id": "marcus-543da97c",
+  "who": "marcus",
+  "text": "Someone must help me step into the shower, then wash my legs and feet."
+ },
+ {
+  "id": "marcus-40407997",
+  "who": "marcus",
+  "text": "They bathe me on the trolley. Everything. I close my eyes and think of Sentosa."
+ },
+ {
+  "id": "marcus-8f15af65",
+  "who": "marcus",
+  "text": "All myself, only my back I cannot reach. My son scrubs it like a car."
+ },
+ {
+  "id": "marcus-b2e654e0",
+  "who": "marcus",
+  "text": "No problem. Water, rice, peanuts, my pride. All go down."
+ },
+ {
+  "id": "marcus-331f4be4",
+  "who": "marcus",
+  "text": "Water makes me cough every time. So I take small sips and hope."
+ },
+ {
+  "id": "marcus-10fc8916",
+  "who": "marcus",
+  "text": "Smooth. No coughing, no choking, not even with fish bone soup."
+ },
+ {
+  "id": "marcus-00739a8c",
+  "who": "marcus",
+  "text": "Yes. Have you eaten? You ask me, now I ask you."
+ },
+ {
+  "id": "marcus-214f2b8b",
+  "who": "marcus",
+  "text": "No questions. You were patient with me. Thank you."
+ },
+ {
+  "id": "marcus-0920e60b",
+  "who": "marcus",
+  "text": "Only one: did I pass?"
+ },
+ {
+  "id": "marcus-53392a70",
+  "who": "marcus",
+  "text": "I supervise. From here."
+ },
+ {
+  "id": "marcus-f602795d",
+  "who": "marcus",
+  "text": "Whoever opens the letter first."
+ },
+ {
+  "id": "marcus-e1982a37",
+  "who": "marcus",
+  "text": "Scammers call me more than my children."
+ },
+ {
+  "id": "marcus-001049d8",
+  "who": "marcus",
+  "text": "Why, are you hungry?"
+ },
+ {
+  "id": "marcus-9fa73af8",
+  "who": "marcus",
+  "text": "Is something going to launch?"
+ },
+ {
+  "id": "marcus-85842425",
+  "who": "marcus",
+  "text": "You wait until you are my age."
+ },
+ {
+  "id": "marcus-785b8248",
+  "who": "marcus",
+  "text": "Okay. But my daughter will say I am exaggerating."
+ },
+ {
+  "id": "marcus-db37a798",
+  "who": "marcus",
+  "text": "Go ahead. I have a bus to catch at four, but for you I have time."
+ },
+ {
+  "id": "marcus-b6245b68",
+  "who": "marcus",
+  "text": "Hello, hello. Have we met? Never mind, we have now."
+ },
+ {
+  "id": "marcus-31188db8",
+  "who": "marcus",
+  "text": "I choose the fish. My daughter comes along, in case I also choose the whole shop."
+ },
+ {
+  "id": "marcus-0e30ef1c",
+  "who": "marcus",
+  "text": "Yes, alone. Wet market at 6 am. If you go at 8, only sad vegetables are left."
+ },
+ {
+  "id": "marcus-fb4e5947",
+  "who": "marcus",
+  "text": "No more. The helper buys everything. I only eat the evidence."
+ },
+ {
+  "id": "marcus-8b1e8901",
+  "who": "marcus",
+  "text": "I mop the whole flat every Sunday. With oldies on the radio. It is a performance."
+ },
+ {
+  "id": "marcus-e4c84093",
+  "who": "marcus",
+  "text": "I wipe tables and fold clothes. Mopping, my son comes over to do. My back has resigned."
+ },
+ {
+  "id": "marcus-9d490b3b",
+  "who": "marcus",
+  "text": "I cannot do any now. I lift my feet when they sweep. That is teamwork."
+ },
+ {
+  "id": "marcus-01317dd1",
+  "who": "marcus",
+  "text": "Kopi money, I handle. The bills and the bank, my daughter does."
+ },
+ {
+  "id": "marcus-8f6e492b",
+  "who": "marcus",
+  "text": "All myself. GIRO, CPF, everything. I once argued with the bank over 12 cents. I won."
+ },
+ {
+  "id": "marcus-7eb89622",
+  "who": "marcus",
+  "text": "My children keep the money now. I was giving it all to the pigeon man."
+ },
+ {
+  "id": "marcus-1c08f7dc",
+  "who": "marcus",
+  "text": "Toast, Milo, half-boiled egg. For a real dinner, my daughter cooks."
+ },
+ {
+  "id": "marcus-9961efac",
+  "who": "marcus",
+  "text": "I plan it, I cook it, the family comes on Sunday. My rendang takes four hours. Nobody complains twice."
+ },
+ {
+  "id": "marcus-41852914",
+  "who": "marcus",
+  "text": "No, I cannot cook now. The stove and I are not allowed to be alone together."
+ },
+ {
+  "id": "marcus-f372d276",
+  "who": "marcus",
+  "text": "My daughter fills the box with the days on it. Then she calls to check. Then calls again."
+ },
+ {
+  "id": "marcus-604fcc75",
+  "who": "marcus",
+  "text": "I pack my own box on Sundays. Right pill, right time. I set an alarm. It is a rooster."
+ },
+ {
+  "id": "marcus-ab10effd",
+  "who": "marcus",
+  "text": "I cannot manage them at all. The helper puts them in my mouth and waits for me to swallow."
+ },
+ {
+  "id": "marcus-4103e7e4",
+  "who": "marcus",
+  "text": "Of course. I look up the number, I call, I forward good morning flowers to everyone."
+ },
+ {
+  "id": "marcus-a271a7eb",
+  "who": "marcus",
+  "text": "Yes. I video call my brother in Malacca. We mostly show each other our ceilings."
+ },
+ {
+  "id": "marcus-2bdb33be",
+  "who": "marcus",
+  "text": "When it rings I can answer. To call out, someone must find the number and press for me."
+ },
+ {
+  "id": "marcus-05ba7a1d",
+  "who": "marcus",
+  "text": "Bus is okay if my daughter sits next to me. Alone, I once ended up in Tuas."
+ },
+ {
+  "id": "marcus-31d851f2",
+  "who": "marcus",
+  "text": "Bus and MRT, by myself. I know which carriage door is nearest the escalator."
+ },
+ {
+  "id": "marcus-698d1a45",
+  "who": "marcus",
+  "text": "I go by taxi with the helper beside me. She talks to the driver. I look at trees."
+ },
+ {
+  "id": "marcus-d22a30c9",
+  "who": "marcus",
+  "text": "Tell my daughter I did well. Put it in writing."
+ },
+ {
+  "id": "marcus-fb862dff",
+  "who": "marcus",
+  "text": "No. But come and try the rendang."
+ },
+ {
+  "id": "marcus-94a60317",
+  "who": "marcus",
+  "text": "Thank you for visiting. Have we met?"
+ },
+ {
+  "id": "marcus-0ce68a04",
+  "who": "marcus",
+  "text": "This shirt? All my own work."
+ },
+ {
+  "id": "marcus-b97ff437",
+  "who": "marcus",
+  "text": "Yes. Next question, please."
+ },
+ {
+  "id": "marcus-7d8482c3",
+  "who": "marcus",
+  "text": "Only bad news."
+ },
+ {
+  "id": "marcus-12e3cda9",
+  "who": "marcus",
+  "text": "Yes, and I do not take requests."
+ },
+ {
+  "id": "marcus-26a9bf79",
+  "who": "marcus",
+  "text": "Why, are you moving house?"
+ },
+ {
+  "id": "marcus-bc7ac0a6",
+  "who": "marcus",
+  "text": "I have shoes older than you."
+ },
+ {
+  "id": "marcus-4372fee8",
+  "who": "marcus",
+  "text": "Can. If I get them all right, is there a prize?"
+ },
+ {
+  "id": "marcus-3a5e2a02",
+  "who": "marcus",
+  "text": "I taught for forty years. How strange to be on this side of the test."
+ },
+ {
+  "id": "marcus-7a811d40",
+  "who": "marcus",
+  "text": "Ask, ask. I like visitors."
+ },
+ {
+  "id": "marcus-e10aa592",
+  "who": "marcus",
+  "text": "2026. The calendar from the clan association is right there at home."
+ },
+ {
+  "id": "marcus-c3d7816f",
+  "who": "marcus",
+  "text": "2015, I believe. Yes. I am quite sure."
+ },
+ {
+  "id": "marcus-6f044839",
+  "who": "marcus",
+  "text": "Nineteen… nineteen eighty-something. Good year, good durians."
+ },
+ {
+  "id": "marcus-f8035de5",
+  "who": "marcus",
+  "text": "Feels like five. Before dinner, right?"
+ },
+ {
+  "id": "marcus-37cd62c6",
+  "who": "marcus",
+  "text": "Just after eight. They have cleared the dinner trays."
+ },
+ {
+  "id": "marcus-4c1db345",
+  "who": "marcus",
+  "text": "Morning. I am waiting for my breakfast."
+ },
+ {
+  "id": "marcus-f76f0115",
+  "who": "marcus",
+  "text": "Seventy-eight. But my hair says sixty."
+ },
+ {
+  "id": "marcus-52a82a20",
+  "who": "marcus",
+  "text": "Eighty-one. I have stopped rounding down."
+ },
+ {
+  "id": "marcus-12cbc9a7",
+  "who": "marcus",
+  "text": "Eighty-four. The number I remember. The birthday cake also."
+ },
+ {
+  "id": "marcus-44efb77e",
+  "who": "marcus",
+  "text": "Third of March… or fourth of April. My mother said it was raining."
+ },
+ {
+  "id": "marcus-3aa7f9bc",
+  "who": "marcus",
+  "text": "Twelfth of June, 1945. A Gemini, regrettably."
+ },
+ {
+  "id": "marcus-656145c4",
+  "who": "marcus",
+  "text": "Durian season. My father was very happy, two good things."
+ },
+ {
+  "id": "marcus-e8fff5d0",
+  "who": "marcus",
+  "text": "Block 9, Jalan Cempedak, number 04-12. Lift lobby C."
+ },
+ {
+  "id": "marcus-d5465e13",
+  "who": "marcus",
+  "text": "27 Lorong Rambai. The house with the bougainvillea."
+ },
+ {
+  "id": "marcus-db3013fd",
+  "who": "marcus",
+  "text": "Block 31, Jalan Kuini, number 02-08. Same flat, fifty years."
+ },
+ {
+  "id": "marcus-ec36b186",
+  "who": "marcus",
+  "text": "37 Bukit Timah Road. Okay. Locked in."
+ },
+ {
+  "id": "marcus-1d1150ff",
+  "who": "marcus",
+  "text": "37 Bukit Timah Road. Posh. Who lives there?"
+ },
+ {
+  "id": "marcus-f6af2797",
+  "who": "marcus",
+  "text": "37 Bukit Timah Road. I will put it here, next to the durians."
+ },
+ {
+  "id": "marcus-8bbaa3fd",
+  "who": "marcus",
+  "text": "Hospital, lah. Nobody else has curtains this colour."
+ },
+ {
+  "id": "marcus-c74e0a00",
+  "who": "marcus",
+  "text": "In a hospital ward. The food gave it away."
+ },
+ {
+  "id": "marcus-2d852f6e",
+  "who": "marcus",
+  "text": "Hospital. The nurse told me. Then I told her."
+ },
+ {
+  "id": "marcus-ca6651b6",
+  "who": "marcus",
+  "text": "This one doctor, with the bag. That one nurse, with the needle. I respect the needle."
+ },
+ {
+  "id": "marcus-433e333a",
+  "who": "marcus",
+  "text": "A doctor and a nurse. Drawn by neither."
+ },
+ {
+  "id": "marcus-35379e1e",
+  "who": "marcus",
+  "text": "Doctor. And nurse. The nurse looks fierce, like mine."
+ },
+ {
+  "id": "marcus-b0e273cd",
+  "who": "marcus",
+  "text": "20, 19, 18, 17… …3, 2, 1. Blast off."
+ },
+ {
+  "id": "marcus-a618aac5",
+  "who": "marcus",
+  "text": "20, 19, 18, 17… …2, 1. Full marks, I trust."
+ },
+ {
+  "id": "marcus-010cd2de",
+  "who": "marcus",
+  "text": "20, 19, 18… 19, 20, 21. Eh. I am going up again."
+ },
+ {
+  "id": "marcus-6065b075",
+  "who": "marcus",
+  "text": "Bukit… Bukit something. So many bukits in Singapore."
+ },
+ {
+  "id": "marcus-7e671f61",
+  "who": "marcus",
+  "text": "37… Bukit Batok Avenue. No?"
+ },
+ {
+  "id": "marcus-2b2a28a8",
+  "who": "marcus",
+  "text": "You gave me an address? Are we going out?"
+ },
+ {
+  "id": "marcus-d5de548a",
+  "who": "marcus",
+  "text": "No prize? Next time I bring my own."
+ },
+ {
+  "id": "marcus-ba468e30",
+  "who": "marcus",
+  "text": "You were very clear. I would have given you an A."
+ },
+ {
+  "id": "marcus-8d0b0e37",
+  "who": "marcus",
+  "text": "Thank you for coming. Come again. Bring durian."
+ },
+ {
+  "id": "marcus-ed93f851",
+  "who": "marcus",
+  "text": "Why? Is it going the wrong way?"
+ },
+ {
+  "id": "marcus-b6b83fad",
+  "who": "marcus",
+  "text": "You buy, I count the change."
+ },
+ {
+  "id": "marcus-406286e7",
+  "who": "marcus",
+  "text": "There is one on the wall, you know."
+ },
+ {
+  "id": "marcus-93d75d58",
+  "who": "marcus",
+  "text": "Is that a memory question or a complaint?"
+ },
+ {
+  "id": "marcus-6f0bb113",
+  "who": "marcus",
+  "text": "Oh! Is this charades?"
+ },
+ {
+  "id": "marcus-3ac3c9cf",
+  "who": "marcus",
+  "text": "I will not forget you said that."
+ },
+ {
+  "id": "mochi-f44a5ddf",
+  "who": "mochi",
+  "text": "Lim Boon Kiat, 58, Chinese. Male, last I checked."
+ },
+ {
+  "id": "mochi-adb8c670",
+  "who": "mochi",
+  "text": "Rajan, 46, Indian, male. Sorry, let me cough this way."
+ },
+ {
+  "id": "mochi-8d9a0b76",
+  "who": "mochi",
+  "text": "Hafiz, 34, Malay, male. Hungry, if that goes on the form."
+ },
+ {
+  "id": "mochi-b79b46da",
+  "who": "mochi",
+  "text": "Chest tightness, doctor. Three months already. I blamed the seat belt."
+ },
+ {
+  "id": "mochi-add62e91",
+  "who": "mochi",
+  "text": "This cough. Two months. My colleagues know I am coming before they see me."
+ },
+ {
+  "id": "mochi-8af1f609",
+  "who": "mochi",
+  "text": "Pain in the upper tummy, about six weeks. Bad advertisement for a chef."
+ },
+ {
+  "id": "mochi-c8882686",
+  "who": "mochi",
+  "text": "Middle of the chest, like someone sitting on it. Goes down the left arm."
+ },
+ {
+  "id": "mochi-8c184601",
+  "who": "mochi",
+  "text": "Deep in the chest. Wet cough, yellow phlegm. It goes nowhere, like my lane on the PIE."
+ },
+ {
+  "id": "mochi-ca83cf30",
+  "who": "mochi",
+  "text": "Here, just below the breastbone. Burning, gnawing. It stays put."
+ },
+ {
+  "id": "mochi-e53a14b7",
+  "who": "mochi",
+  "text": "When I climb the overhead bridge. Five minutes, then gone. Never when I am sitting."
+ },
+ {
+  "id": "mochi-9a377815",
+  "who": "mochi",
+  "text": "Crept up slowly. Worst at night and early morning. Every single day now."
+ },
+ {
+  "id": "mochi-be39443f",
+  "who": "mochi",
+  "text": "Comes on slowly, two or three hours after food. Wakes me at 2 am."
+ },
+ {
+  "id": "mochi-39e500fd",
+  "who": "mochi",
+  "text": "Rest fixes it. Stairs and big meals make it worse. Six out of ten."
+ },
+ {
+  "id": "mochi-6f778e7f",
+  "who": "mochi",
+  "text": "Cough syrup does nothing. Talking makes it worse, so my wife is very happy. Four."
+ },
+ {
+  "id": "mochi-bea8764c",
+  "who": "mochi",
+  "text": "Food and antacid help, for a while. An empty stomach is the worst. Seven."
+ },
+ {
+  "id": "mochi-eda5fe36",
+  "who": "mochi",
+  "text": "A bit breathless and sweaty when it comes. No fainting, no palpitations."
+ },
+ {
+  "id": "mochi-284e0fe4",
+  "who": "mochi",
+  "text": "Night sweats, no appetite, lost six kilos. Last week, some blood in the phlegm."
+ },
+ {
+  "id": "mochi-c5011749",
+  "who": "mochi",
+  "text": "Bloated, a bit nauseous. No vomiting, no black stools, no weight loss. I checked. I am a chef."
+ },
+ {
+  "id": "mochi-a5b80204",
+  "who": "mochi",
+  "text": "Never. My chest and I have had a peaceful 58 years."
+ },
+ {
+  "id": "mochi-dd6b7d9c",
+  "who": "mochi",
+  "text": "No. Normal coughs last a week. This one has signed a lease."
+ },
+ {
+  "id": "mochi-2b4522bb",
+  "who": "mochi",
+  "text": "Once, two years ago, after a back injury. It went away by itself."
+ },
+ {
+  "id": "mochi-44bfd92a",
+  "who": "mochi",
+  "text": "Only when I exert myself, gone when I rest. Breathing in does not change it."
+ },
+ {
+  "id": "mochi-0c36b6db",
+  "who": "mochi",
+  "text": "My uncle at home had this same cough. He was on tablets for six months."
+ },
+ {
+  "id": "mochi-daf30091",
+  "who": "mochi",
+  "text": "Eating settles it, then it comes back hungry. I take painkillers for my back most days."
+ },
+ {
+  "id": "mochi-0f704782",
+  "who": "mochi",
+  "text": "I turn down fares with luggage now. And I am scared to carry my grandson."
+ },
+ {
+  "id": "mochi-0c69e33a",
+  "who": "mochi",
+  "text": "I sleep in the living room so the rest can sleep. A bit lonely, honestly."
+ },
+ {
+  "id": "mochi-f2fa0c81",
+  "who": "mochi",
+  "text": "I cannot taste-test properly. My laksa has lost its confidence. So have I."
+ },
+ {
+  "id": "mochi-a1dd93d3",
+  "who": "mochi",
+  "text": "Axe oil on the chest. My chest now smells excellent."
+ },
+ {
+  "id": "mochi-4448b985",
+  "who": "mochi",
+  "text": "Pharmacy cough syrup, then a week of antibiotics from the GP."
+ },
+ {
+  "id": "mochi-4eb05a7d",
+  "who": "mochi",
+  "text": "Antacid tablets. I go through a strip every two days."
+ },
+ {
+  "id": "mochi-ed7b06f6",
+  "who": "mochi",
+  "text": "The axe oil, no. Sitting down, yes."
+ },
+ {
+  "id": "mochi-51e0e06f",
+  "who": "mochi",
+  "text": "The antibiotics did nothing. The syrup made me sleepy and still coughing."
+ },
+ {
+  "id": "mochi-dcd92a87",
+  "who": "mochi",
+  "text": "Antacid gives me one good hour. Then it clocks back in."
+ },
+ {
+  "id": "mochi-6731a34e",
+  "who": "mochi",
+  "text": "Amlodipine 5 mg every morning for blood pressure, four years. No side effects. No herbs."
+ },
+ {
+  "id": "mochi-39824ef7",
+  "who": "mochi",
+  "text": "Metformin 500 mg twice a day for diabetes, when I remember. It upset my tummy at first."
+ },
+ {
+  "id": "mochi-10435a54",
+  "who": "mochi",
+  "text": "Preventer inhaler twice a day. And naproxen from the pharmacy, most days, for my back."
+ },
+ {
+  "id": "mochi-7288e39c",
+  "who": "mochi",
+  "text": "Another pressure pill, enalapril. It gave me a cough, so they changed it."
+ },
+ {
+  "id": "mochi-1f822144",
+  "who": "mochi",
+  "text": "No. This is my first time collecting medicine as a hobby."
+ },
+ {
+  "id": "mochi-7310f6b0",
+  "who": "mochi",
+  "text": "Omeprazole for two weeks, two years ago. It worked. Then I forgot about it."
+ },
+ {
+  "id": "mochi-d3345a78",
+  "who": "mochi",
+  "text": "Penicillin. When I was 20. Rash everywhere, face swollen, straight to A&E."
+ },
+ {
+  "id": "mochi-da3c430f",
+  "who": "mochi",
+  "text": "None at all. I am allergic to paperwork only."
+ },
+ {
+  "id": "mochi-d60d889a",
+  "who": "mochi",
+  "text": "Augmentin gave me loose stools. Just that. Finished the course on the toilet."
+ },
+ {
+  "id": "mochi-33a44662",
+  "who": "mochi",
+  "text": "High blood pressure. Appendix out at 19. That is the whole album."
+ },
+ {
+  "id": "mochi-a8c3cad8",
+  "who": "mochi",
+  "text": "Diabetes, five years. No operations. I do not like needles, so good choice of illness."
+ },
+ {
+  "id": "mochi-c9d0a234",
+  "who": "mochi",
+  "text": "Asthma since I was small. No operations. One night in hospital when I was nine."
+ },
+ {
+  "id": "mochi-d7bea665",
+  "who": "mochi",
+  "text": "Polyclinic health screening, four years ago. One tablet every morning."
+ },
+ {
+  "id": "mochi-3e833aac",
+  "who": "mochi",
+  "text": "Blood test at a work medical. Metformin, and they told me to cut the teh tarik."
+ },
+ {
+  "id": "mochi-61a30176",
+  "who": "mochi",
+  "text": "Childhood wheeze. The clinic diagnosed it. Preventer inhaler, morning and night."
+ },
+ {
+  "id": "mochi-06b3178f",
+  "who": "mochi",
+  "text": "I check at home. Always about 126 over 78. Eyes and kidneys tested fine. No side effects."
+ },
+ {
+  "id": "mochi-2abad4db",
+  "who": "mochi",
+  "text": "Last sugar test, HbA1c 9.8. I skip doses. Feet a bit numb. Eyes? Never checked."
+ },
+ {
+  "id": "mochi-9f42fcd0",
+  "who": "mochi",
+  "text": "Blue inhaler maybe twice a year. No attacks since school. No side effects."
+ },
+ {
+  "id": "mochi-68ab94e4",
+  "who": "mochi",
+  "text": "Flu jab every year. The nurse gives me a sweet. I am 58 and I take the sweet."
+ },
+ {
+  "id": "mochi-0b641aad",
+  "who": "mochi",
+  "text": "Childhood ones, yes. Flu, no. Always next month."
+ },
+ {
+  "id": "mochi-07dc19e1",
+  "who": "mochi",
+  "text": "All done. Food handlers have to take typhoid also."
+ },
+ {
+  "id": "mochi-eb050f1a",
+  "who": "mochi",
+  "text": "Doctor, I think you have the wrong form."
+ },
+ {
+  "id": "mochi-e643dbe8",
+  "who": "mochi",
+  "text": "That one you must ask my wife."
+ },
+ {
+  "id": "mochi-11b1b809",
+  "who": "mochi",
+  "text": "Not my department, doctor."
+ },
+ {
+  "id": "mochi-371d9958",
+  "who": "mochi",
+  "text": "Taxi driver, 26 years. I know every toilet in Singapore."
+ },
+ {
+  "id": "mochi-1bc0ee20",
+  "who": "mochi",
+  "text": "Site supervisor. Dusty, noisy, and everyone needs me at once."
+ },
+ {
+  "id": "mochi-d7ab95c0",
+  "who": "mochi",
+  "text": "Chef at a hotel. Twelve hours standing. Very glamorous."
+ },
+ {
+  "id": "mochi-41959e0a",
+  "who": "mochi",
+  "text": "Char kway teow, mostly. Exercise is walking to the char kway teow."
+ },
+ {
+  "id": "mochi-b9d7c96a",
+  "who": "mochi",
+  "text": "Rice, curry, teh tarik. I used to play cricket. Now I watch cricket."
+ },
+ {
+  "id": "mochi-a61a9cb5",
+  "who": "mochi",
+  "text": "I eat standing up, at 4 pm and midnight. Exercise is carrying stock pots."
+ },
+ {
+  "id": "mochi-583d00ad",
+  "who": "mochi",
+  "text": "Smoke: 20 sticks a day for 30 years. One beer on Sunday. Drugs, no."
+ },
+ {
+  "id": "mochi-9c3be0f8",
+  "who": "mochi",
+  "text": "Smoke: 10 sticks a day for 20 years. No alcohol. Drugs, never."
+ },
+ {
+  "id": "mochi-82dba115",
+  "who": "mochi",
+  "text": "Never smoked. No alcohol. My only drug is sambal."
+ },
+ {
+  "id": "mochi-12fef184",
+  "who": "mochi",
+  "text": "Four-room flat with my wife and son. If I do not drive, there is no income."
+ },
+ {
+  "id": "mochi-ed4ee57d",
+  "who": "mochi",
+  "text": "Seven of us in a three-room flat, my uncle also. We manage. We queue for the toilet."
+ },
+ {
+  "id": "mochi-4efeefd3",
+  "who": "mochi",
+  "text": "Rent a room near work. My sister helps if I am stuck. Money is okay."
+ },
+ {
+  "id": "mochi-014337eb",
+  "who": "mochi",
+  "text": "I keep songbirds. No travel. The birds would never forgive me."
+ },
+ {
+  "id": "mochi-1b1748c7",
+  "who": "mochi",
+  "text": "No pets. Went to Chennai in March for three weeks, for a wedding."
+ },
+ {
+  "id": "mochi-d32bc664",
+  "who": "mochi",
+  "text": "One cat, called Bawang. Batam for a weekend, two months ago."
+ },
+ {
+  "id": "mochi-cdf59040",
+  "who": "mochi",
+  "text": "Just me and my wife, 30 years. And no, I do not take the blue pill."
+ },
+ {
+  "id": "mochi-4e8d63db",
+  "who": "mochi",
+  "text": "Married, one partner. I had an HIV test for insurance. Negative."
+ },
+ {
+  "id": "mochi-1bcc10db",
+  "who": "mochi",
+  "text": "No partner now. Work is a jealous one."
+ },
+ {
+  "id": "mochi-5c02a6d6",
+  "who": "mochi",
+  "text": "I am Buddhist. I accept blood, medicine and most advice."
+ },
+ {
+  "id": "mochi-931dce62",
+  "who": "mochi",
+  "text": "Hindu. I would like to finish my prayers before any procedure, please."
+ },
+ {
+  "id": "mochi-3dae47ca",
+  "who": "mochi",
+  "text": "Muslim. Is the capsule gelatine halal? And I would like to fast next Ramadan."
+ },
+ {
+  "id": "mochi-81e5dc07",
+  "who": "mochi",
+  "text": "Married 30 years, one son, one grandson. The grandson is the boss."
+ },
+ {
+  "id": "mochi-cbca1b30",
+  "who": "mochi",
+  "text": "Married, three children. The youngest is four, always on my lap."
+ },
+ {
+  "id": "mochi-4649a24f",
+  "who": "mochi",
+  "text": "Single. My mother mentions it weekly."
+ },
+ {
+  "id": "mochi-15b92b4e",
+  "who": "mochi",
+  "text": "My father had a heart attack at 52. He did not make it to hospital."
+ },
+ {
+  "id": "mochi-6791b118",
+  "who": "mochi",
+  "text": "My uncle who lives with us finished TB treatment last year."
+ },
+ {
+  "id": "mochi-5c6cc837",
+  "who": "mochi",
+  "text": "My grandmother had cataracts. She said I looked handsome until the day they fixed them."
+ },
+ {
+  "id": "mochi-58272196",
+  "who": "mochi",
+  "text": "Head okay, waterworks okay, bowels like clockwork. Knees complain, but they always do."
+ },
+ {
+  "id": "mochi-c8bbf84d",
+  "who": "mochi",
+  "text": "Tired, thirsty, up at night to pass urine. Nothing else."
+ },
+ {
+  "id": "mochi-4a6eed98",
+  "who": "mochi",
+  "text": "All okay. My back hurts, but you know about my back."
+ },
+ {
+  "id": "mochi-a0855b51",
+  "who": "mochi",
+  "text": "A bit worried, but I still sing in the taxi. I manage everything myself."
+ },
+ {
+  "id": "mochi-09ccdede",
+  "who": "mochi",
+  "text": "Low, some days. I still enjoy my kids. I can do everything, only slower."
+ },
+ {
+  "id": "mochi-a77a5fd8",
+  "who": "mochi",
+  "text": "Mood is fine once I have eaten. Same as everyone."
+ },
+ {
+  "id": "mochi-195d69ea",
+  "who": "mochi",
+  "text": "My father, doctor. One minute he was talking, next minute gone. I am older than he was."
+ },
+ {
+  "id": "mochi-5eac7b0e",
+  "who": "mochi",
+  "text": "My youngest sleeps next to me. What if I give it to her?"
+ },
+ {
+  "id": "mochi-4621b2d1",
+  "who": "mochi",
+  "text": "My friend had the same pain. By the time they scoped him it had spread everywhere."
+ },
+ {
+  "id": "mochi-7e8d80ba",
+  "who": "mochi",
+  "text": "Check my heart properly. And tell me if I can still drive."
+ },
+ {
+  "id": "mochi-b69d5679",
+  "who": "mochi",
+  "text": "Tell me what it is, and whether my kids need a test."
+ },
+ {
+  "id": "mochi-a054eae1",
+  "who": "mochi",
+  "text": "A scope, if I need one. And something so I can sleep past 2 am."
+ },
+ {
+  "id": "mochi-26d22914",
+  "who": "mochi",
+  "text": "Yes. An ECG and a proper plan. I feel lighter already. Not my wallet, but me."
+ },
+ {
+  "id": "mochi-32a22e77",
+  "who": "mochi",
+  "text": "So we test me, then test the family. Okay. That I can tell my wife."
+ },
+ {
+  "id": "mochi-4c19f88d",
+  "who": "mochi",
+  "text": "So probably an ulcer, but you will make sure. Thank you for not laughing."
+ },
+ {
+  "id": "mochi-0c1f2652",
+  "who": "mochi",
+  "text": "Er… if you say so, doctor."
+ },
+ {
+  "id": "mochi-3d9c5f6e",
+  "who": "mochi",
+  "text": "I was scared, lah."
+ },
+ {
+  "id": "mochi-239ff0b2",
+  "who": "mochi",
+  "text": "Is this a trick question?"
+ },
+ {
+  "id": "mochi-45e42632",
+  "who": "mochi",
+  "text": "Wah. Even my mother has stopped asking."
+ },
+ {
+  "id": "mochi-721ae24a",
+  "who": "mochi",
+  "text": "No thank you, I sing alone."
+ },
+ {
+  "id": "mochi-0c794f97",
+  "who": "mochi",
+  "text": "Finally, a serious question. But maybe after?"
+ },
+ {
+  "id": "mochi-6cd6c2b0",
+  "who": "mochi",
+  "text": "Maybe. A little. Do not be angry."
+ },
+ {
+  "id": "mochi-8950ea67",
+  "who": "mochi",
+  "text": "Can, can. Sit down first. You look more tired than me."
+ },
+ {
+  "id": "mochi-4db2c54d",
+  "who": "mochi",
+  "text": "Yes. I talk slowly now, but I still talk a lot."
+ },
+ {
+  "id": "mochi-ec3e5c13",
+  "who": "mochi",
+  "text": "Please do. It beats daytime television."
+ },
+ {
+  "id": "mochi-5805554b",
+  "who": "mochi",
+  "text": "Shirt, no problem. Trousers, my wife helps me from the knee down."
+ },
+ {
+  "id": "mochi-aed0d358",
+  "who": "mochi",
+  "text": "My good arm goes in by itself. The other sleeve, and the buttons, my daughter does."
+ },
+ {
+  "id": "mochi-d3117287",
+  "who": "mochi",
+  "text": "Of course. Shirt ironed also. Standards, you know."
+ },
+ {
+  "id": "mochi-b238b230",
+  "who": "mochi",
+  "text": "Put the food down and step back, please. Nobody helps me eat."
+ },
+ {
+  "id": "mochi-0ab0a879",
+  "who": "mochi",
+  "text": "I use a spoon with my left hand. The meat, somebody must cut for me."
+ },
+ {
+  "id": "mochi-90709cdd",
+  "who": "mochi",
+  "text": "Fork, spoon, fingers, banana leaf. Fully qualified."
+ },
+ {
+  "id": "mochi-ea5b2c62",
+  "who": "mochi",
+  "text": "I have the frame, but my wife must hold me also. Otherwise I go like bowling pin."
+ },
+ {
+  "id": "mochi-f7287f2d",
+  "who": "mochi",
+  "text": "I do not walk since the stroke. The wheelchair and I are very close."
+ },
+ {
+  "id": "mochi-75aff45b",
+  "who": "mochi",
+  "text": "Quad stick, all by myself. To the market and back, faster than the bus."
+ },
+ {
+  "id": "mochi-95b5d90f",
+  "who": "mochi",
+  "text": "I count one, two, three, then somebody must pull. Counting alone does not work."
+ },
+ {
+  "id": "mochi-48845a0c",
+  "who": "mochi",
+  "text": "Two people lift me. They say I am light. They are being kind."
+ },
+ {
+  "id": "mochi-33afb221",
+  "who": "mochi",
+  "text": "Up and down by myself. My knees make a sound, but nobody is needed."
+ },
+ {
+  "id": "mochi-06c25055",
+  "who": "mochi",
+  "text": "My wife walks me there and helps with the trousers. The rest is private."
+ },
+ {
+  "id": "mochi-9fe7b4a0",
+  "who": "mochi",
+  "text": "I use diapers now. The helper changes me. She sings while doing it, so okay."
+ },
+ {
+  "id": "mochi-1d513d98",
+  "who": "mochi",
+  "text": "On my own. With a newspaper. Do not rush me."
+ },
+ {
+  "id": "mochi-543da97c",
+  "who": "mochi",
+  "text": "Someone must help me step into the shower, then wash my legs and feet."
+ },
+ {
+  "id": "mochi-40407997",
+  "who": "mochi",
+  "text": "They bathe me on the trolley. Everything. I close my eyes and think of Sentosa."
+ },
+ {
+  "id": "mochi-8f15af65",
+  "who": "mochi",
+  "text": "All myself, only my back I cannot reach. My son scrubs it like a car."
+ },
+ {
+  "id": "mochi-b2e654e0",
+  "who": "mochi",
+  "text": "No problem. Water, rice, peanuts, my pride. All go down."
+ },
+ {
+  "id": "mochi-331f4be4",
+  "who": "mochi",
+  "text": "Water makes me cough every time. So I take small sips and hope."
+ },
+ {
+  "id": "mochi-10fc8916",
+  "who": "mochi",
+  "text": "Smooth. No coughing, no choking, not even with fish bone soup."
+ },
+ {
+  "id": "mochi-00739a8c",
+  "who": "mochi",
+  "text": "Yes. Have you eaten? You ask me, now I ask you."
+ },
+ {
+  "id": "mochi-214f2b8b",
+  "who": "mochi",
+  "text": "No questions. You were patient with me. Thank you."
+ },
+ {
+  "id": "mochi-0920e60b",
+  "who": "mochi",
+  "text": "Only one: did I pass?"
+ },
+ {
+  "id": "mochi-53392a70",
+  "who": "mochi",
+  "text": "I supervise. From here."
+ },
+ {
+  "id": "mochi-f602795d",
+  "who": "mochi",
+  "text": "Whoever opens the letter first."
+ },
+ {
+  "id": "mochi-e1982a37",
+  "who": "mochi",
+  "text": "Scammers call me more than my children."
+ },
+ {
+  "id": "mochi-001049d8",
+  "who": "mochi",
+  "text": "Why, are you hungry?"
+ },
+ {
+  "id": "mochi-9fa73af8",
+  "who": "mochi",
+  "text": "Is something going to launch?"
+ },
+ {
+  "id": "mochi-85842425",
+  "who": "mochi",
+  "text": "You wait until you are my age."
+ },
+ {
+  "id": "mochi-785b8248",
+  "who": "mochi",
+  "text": "Okay. But my daughter will say I am exaggerating."
+ },
+ {
+  "id": "mochi-db37a798",
+  "who": "mochi",
+  "text": "Go ahead. I have a bus to catch at four, but for you I have time."
+ },
+ {
+  "id": "mochi-b6245b68",
+  "who": "mochi",
+  "text": "Hello, hello. Have we met? Never mind, we have now."
+ },
+ {
+  "id": "mochi-31188db8",
+  "who": "mochi",
+  "text": "I choose the fish. My daughter comes along, in case I also choose the whole shop."
+ },
+ {
+  "id": "mochi-0e30ef1c",
+  "who": "mochi",
+  "text": "Yes, alone. Wet market at 6 am. If you go at 8, only sad vegetables are left."
+ },
+ {
+  "id": "mochi-fb4e5947",
+  "who": "mochi",
+  "text": "No more. The helper buys everything. I only eat the evidence."
+ },
+ {
+  "id": "mochi-8b1e8901",
+  "who": "mochi",
+  "text": "I mop the whole flat every Sunday. With oldies on the radio. It is a performance."
+ },
+ {
+  "id": "mochi-e4c84093",
+  "who": "mochi",
+  "text": "I wipe tables and fold clothes. Mopping, my son comes over to do. My back has resigned."
+ },
+ {
+  "id": "mochi-9d490b3b",
+  "who": "mochi",
+  "text": "I cannot do any now. I lift my feet when they sweep. That is teamwork."
+ },
+ {
+  "id": "mochi-01317dd1",
+  "who": "mochi",
+  "text": "Kopi money, I handle. The bills and the bank, my daughter does."
+ },
+ {
+  "id": "mochi-8f6e492b",
+  "who": "mochi",
+  "text": "All myself. GIRO, CPF, everything. I once argued with the bank over 12 cents. I won."
+ },
+ {
+  "id": "mochi-7eb89622",
+  "who": "mochi",
+  "text": "My children keep the money now. I was giving it all to the pigeon man."
+ },
+ {
+  "id": "mochi-1c08f7dc",
+  "who": "mochi",
+  "text": "Toast, Milo, half-boiled egg. For a real dinner, my daughter cooks."
+ },
+ {
+  "id": "mochi-9961efac",
+  "who": "mochi",
+  "text": "I plan it, I cook it, the family comes on Sunday. My rendang takes four hours. Nobody complains twice."
+ },
+ {
+  "id": "mochi-41852914",
+  "who": "mochi",
+  "text": "No, I cannot cook now. The stove and I are not allowed to be alone together."
+ },
+ {
+  "id": "mochi-f372d276",
+  "who": "mochi",
+  "text": "My daughter fills the box with the days on it. Then she calls to check. Then calls again."
+ },
+ {
+  "id": "mochi-604fcc75",
+  "who": "mochi",
+  "text": "I pack my own box on Sundays. Right pill, right time. I set an alarm. It is a rooster."
+ },
+ {
+  "id": "mochi-ab10effd",
+  "who": "mochi",
+  "text": "I cannot manage them at all. The helper puts them in my mouth and waits for me to swallow."
+ },
+ {
+  "id": "mochi-4103e7e4",
+  "who": "mochi",
+  "text": "Of course. I look up the number, I call, I forward good morning flowers to everyone."
+ },
+ {
+  "id": "mochi-a271a7eb",
+  "who": "mochi",
+  "text": "Yes. I video call my brother in Malacca. We mostly show each other our ceilings."
+ },
+ {
+  "id": "mochi-2bdb33be",
+  "who": "mochi",
+  "text": "When it rings I can answer. To call out, someone must find the number and press for me."
+ },
+ {
+  "id": "mochi-05ba7a1d",
+  "who": "mochi",
+  "text": "Bus is okay if my daughter sits next to me. Alone, I once ended up in Tuas."
+ },
+ {
+  "id": "mochi-31d851f2",
+  "who": "mochi",
+  "text": "Bus and MRT, by myself. I know which carriage door is nearest the escalator."
+ },
+ {
+  "id": "mochi-698d1a45",
+  "who": "mochi",
+  "text": "I go by taxi with the helper beside me. She talks to the driver. I look at trees."
+ },
+ {
+  "id": "mochi-d22a30c9",
+  "who": "mochi",
+  "text": "Tell my daughter I did well. Put it in writing."
+ },
+ {
+  "id": "mochi-fb862dff",
+  "who": "mochi",
+  "text": "No. But come and try the rendang."
+ },
+ {
+  "id": "mochi-94a60317",
+  "who": "mochi",
+  "text": "Thank you for visiting. Have we met?"
+ },
+ {
+  "id": "mochi-0ce68a04",
+  "who": "mochi",
+  "text": "This shirt? All my own work."
+ },
+ {
+  "id": "mochi-b97ff437",
+  "who": "mochi",
+  "text": "Yes. Next question, please."
+ },
+ {
+  "id": "mochi-7d8482c3",
+  "who": "mochi",
+  "text": "Only bad news."
+ },
+ {
+  "id": "mochi-12e3cda9",
+  "who": "mochi",
+  "text": "Yes, and I do not take requests."
+ },
+ {
+  "id": "mochi-26a9bf79",
+  "who": "mochi",
+  "text": "Why, are you moving house?"
+ },
+ {
+  "id": "mochi-bc7ac0a6",
+  "who": "mochi",
+  "text": "I have shoes older than you."
+ },
+ {
+  "id": "mochi-4372fee8",
+  "who": "mochi",
+  "text": "Can. If I get them all right, is there a prize?"
+ },
+ {
+  "id": "mochi-3a5e2a02",
+  "who": "mochi",
+  "text": "I taught for forty years. How strange to be on this side of the test."
+ },
+ {
+  "id": "mochi-7a811d40",
+  "who": "mochi",
+  "text": "Ask, ask. I like visitors."
+ },
+ {
+  "id": "mochi-e10aa592",
+  "who": "mochi",
+  "text": "2026. The calendar from the clan association is right there at home."
+ },
+ {
+  "id": "mochi-c3d7816f",
+  "who": "mochi",
+  "text": "2015, I believe. Yes. I am quite sure."
+ },
+ {
+  "id": "mochi-6f044839",
+  "who": "mochi",
+  "text": "Nineteen… nineteen eighty-something. Good year, good durians."
+ },
+ {
+  "id": "mochi-f8035de5",
+  "who": "mochi",
+  "text": "Feels like five. Before dinner, right?"
+ },
+ {
+  "id": "mochi-37cd62c6",
+  "who": "mochi",
+  "text": "Just after eight. They have cleared the dinner trays."
+ },
+ {
+  "id": "mochi-4c1db345",
+  "who": "mochi",
+  "text": "Morning. I am waiting for my breakfast."
+ },
+ {
+  "id": "mochi-f76f0115",
+  "who": "mochi",
+  "text": "Seventy-eight. But my hair says sixty."
+ },
+ {
+  "id": "mochi-52a82a20",
+  "who": "mochi",
+  "text": "Eighty-one. I have stopped rounding down."
+ },
+ {
+  "id": "mochi-12cbc9a7",
+  "who": "mochi",
+  "text": "Eighty-four. The number I remember. The birthday cake also."
+ },
+ {
+  "id": "mochi-44efb77e",
+  "who": "mochi",
+  "text": "Third of March… or fourth of April. My mother said it was raining."
+ },
+ {
+  "id": "mochi-3aa7f9bc",
+  "who": "mochi",
+  "text": "Twelfth of June, 1945. A Gemini, regrettably."
+ },
+ {
+  "id": "mochi-656145c4",
+  "who": "mochi",
+  "text": "Durian season. My father was very happy, two good things."
+ },
+ {
+  "id": "mochi-e8fff5d0",
+  "who": "mochi",
+  "text": "Block 9, Jalan Cempedak, number 04-12. Lift lobby C."
+ },
+ {
+  "id": "mochi-d5465e13",
+  "who": "mochi",
+  "text": "27 Lorong Rambai. The house with the bougainvillea."
+ },
+ {
+  "id": "mochi-db3013fd",
+  "who": "mochi",
+  "text": "Block 31, Jalan Kuini, number 02-08. Same flat, fifty years."
+ },
+ {
+  "id": "mochi-ec36b186",
+  "who": "mochi",
+  "text": "37 Bukit Timah Road. Okay. Locked in."
+ },
+ {
+  "id": "mochi-1d1150ff",
+  "who": "mochi",
+  "text": "37 Bukit Timah Road. Posh. Who lives there?"
+ },
+ {
+  "id": "mochi-f6af2797",
+  "who": "mochi",
+  "text": "37 Bukit Timah Road. I will put it here, next to the durians."
+ },
+ {
+  "id": "mochi-8bbaa3fd",
+  "who": "mochi",
+  "text": "Hospital, lah. Nobody else has curtains this colour."
+ },
+ {
+  "id": "mochi-c74e0a00",
+  "who": "mochi",
+  "text": "In a hospital ward. The food gave it away."
+ },
+ {
+  "id": "mochi-2d852f6e",
+  "who": "mochi",
+  "text": "Hospital. The nurse told me. Then I told her."
+ },
+ {
+  "id": "mochi-ca6651b6",
+  "who": "mochi",
+  "text": "This one doctor, with the bag. That one nurse, with the needle. I respect the needle."
+ },
+ {
+  "id": "mochi-433e333a",
+  "who": "mochi",
+  "text": "A doctor and a nurse. Drawn by neither."
+ },
+ {
+  "id": "mochi-35379e1e",
+  "who": "mochi",
+  "text": "Doctor. And nurse. The nurse looks fierce, like mine."
+ },
+ {
+  "id": "mochi-b0e273cd",
+  "who": "mochi",
+  "text": "20, 19, 18, 17… …3, 2, 1. Blast off."
+ },
+ {
+  "id": "mochi-a618aac5",
+  "who": "mochi",
+  "text": "20, 19, 18, 17… …2, 1. Full marks, I trust."
+ },
+ {
+  "id": "mochi-010cd2de",
+  "who": "mochi",
+  "text": "20, 19, 18… 19, 20, 21. Eh. I am going up again."
+ },
+ {
+  "id": "mochi-6065b075",
+  "who": "mochi",
+  "text": "Bukit… Bukit something. So many bukits in Singapore."
+ },
+ {
+  "id": "mochi-7e671f61",
+  "who": "mochi",
+  "text": "37… Bukit Batok Avenue. No?"
+ },
+ {
+  "id": "mochi-2b2a28a8",
+  "who": "mochi",
+  "text": "You gave me an address? Are we going out?"
+ },
+ {
+  "id": "mochi-d5de548a",
+  "who": "mochi",
+  "text": "No prize? Next time I bring my own."
+ },
+ {
+  "id": "mochi-ba468e30",
+  "who": "mochi",
+  "text": "You were very clear. I would have given you an A."
+ },
+ {
+  "id": "mochi-8d0b0e37",
+  "who": "mochi",
+  "text": "Thank you for coming. Come again. Bring durian."
+ },
+ {
+  "id": "mochi-ed93f851",
+  "who": "mochi",
+  "text": "Why? Is it going the wrong way?"
+ },
+ {
+  "id": "mochi-b6b83fad",
+  "who": "mochi",
+  "text": "You buy, I count the change."
+ },
+ {
+  "id": "mochi-406286e7",
+  "who": "mochi",
+  "text": "There is one on the wall, you know."
+ },
+ {
+  "id": "mochi-93d75d58",
+  "who": "mochi",
+  "text": "Is that a memory question or a complaint?"
+ },
+ {
+  "id": "mochi-6f0bb113",
+  "who": "mochi",
+  "text": "Oh! Is this charades?"
+ },
+ {
+  "id": "mochi-3ac3c9cf",
+  "who": "mochi",
+  "text": "I will not forget you said that."
+ },
+ {
+  "id": "regular-f44a5ddf",
+  "who": "regular",
+  "text": "Lim Boon Kiat, 58, Chinese. Male, last I checked."
+ },
+ {
+  "id": "regular-adb8c670",
+  "who": "regular",
+  "text": "Rajan, 46, Indian, male. Sorry, let me cough this way."
+ },
+ {
+  "id": "regular-8d9a0b76",
+  "who": "regular",
+  "text": "Hafiz, 34, Malay, male. Hungry, if that goes on the form."
+ },
+ {
+  "id": "regular-b79b46da",
+  "who": "regular",
+  "text": "Chest tightness, doctor. Three months already. I blamed the seat belt."
+ },
+ {
+  "id": "regular-add62e91",
+  "who": "regular",
+  "text": "This cough. Two months. My colleagues know I am coming before they see me."
+ },
+ {
+  "id": "regular-8af1f609",
+  "who": "regular",
+  "text": "Pain in the upper tummy, about six weeks. Bad advertisement for a chef."
+ },
+ {
+  "id": "regular-c8882686",
+  "who": "regular",
+  "text": "Middle of the chest, like someone sitting on it. Goes down the left arm."
+ },
+ {
+  "id": "regular-8c184601",
+  "who": "regular",
+  "text": "Deep in the chest. Wet cough, yellow phlegm. It goes nowhere, like my lane on the PIE."
+ },
+ {
+  "id": "regular-ca83cf30",
+  "who": "regular",
+  "text": "Here, just below the breastbone. Burning, gnawing. It stays put."
+ },
+ {
+  "id": "regular-e53a14b7",
+  "who": "regular",
+  "text": "When I climb the overhead bridge. Five minutes, then gone. Never when I am sitting."
+ },
+ {
+  "id": "regular-9a377815",
+  "who": "regular",
+  "text": "Crept up slowly. Worst at night and early morning. Every single day now."
+ },
+ {
+  "id": "regular-be39443f",
+  "who": "regular",
+  "text": "Comes on slowly, two or three hours after food. Wakes me at 2 am."
+ },
+ {
+  "id": "regular-39e500fd",
+  "who": "regular",
+  "text": "Rest fixes it. Stairs and big meals make it worse. Six out of ten."
+ },
+ {
+  "id": "regular-6f778e7f",
+  "who": "regular",
+  "text": "Cough syrup does nothing. Talking makes it worse, so my wife is very happy. Four."
+ },
+ {
+  "id": "regular-bea8764c",
+  "who": "regular",
+  "text": "Food and antacid help, for a while. An empty stomach is the worst. Seven."
+ },
+ {
+  "id": "regular-eda5fe36",
+  "who": "regular",
+  "text": "A bit breathless and sweaty when it comes. No fainting, no palpitations."
+ },
+ {
+  "id": "regular-284e0fe4",
+  "who": "regular",
+  "text": "Night sweats, no appetite, lost six kilos. Last week, some blood in the phlegm."
+ },
+ {
+  "id": "regular-c5011749",
+  "who": "regular",
+  "text": "Bloated, a bit nauseous. No vomiting, no black stools, no weight loss. I checked. I am a chef."
+ },
+ {
+  "id": "regular-a5b80204",
+  "who": "regular",
+  "text": "Never. My chest and I have had a peaceful 58 years."
+ },
+ {
+  "id": "regular-dd6b7d9c",
+  "who": "regular",
+  "text": "No. Normal coughs last a week. This one has signed a lease."
+ },
+ {
+  "id": "regular-2b4522bb",
+  "who": "regular",
+  "text": "Once, two years ago, after a back injury. It went away by itself."
+ },
+ {
+  "id": "regular-44bfd92a",
+  "who": "regular",
+  "text": "Only when I exert myself, gone when I rest. Breathing in does not change it."
+ },
+ {
+  "id": "regular-0c36b6db",
+  "who": "regular",
+  "text": "My uncle at home had this same cough. He was on tablets for six months."
+ },
+ {
+  "id": "regular-daf30091",
+  "who": "regular",
+  "text": "Eating settles it, then it comes back hungry. I take painkillers for my back most days."
+ },
+ {
+  "id": "regular-0f704782",
+  "who": "regular",
+  "text": "I turn down fares with luggage now. And I am scared to carry my grandson."
+ },
+ {
+  "id": "regular-0c69e33a",
+  "who": "regular",
+  "text": "I sleep in the living room so the rest can sleep. A bit lonely, honestly."
+ },
+ {
+  "id": "regular-f2fa0c81",
+  "who": "regular",
+  "text": "I cannot taste-test properly. My laksa has lost its confidence. So have I."
+ },
+ {
+  "id": "regular-a1dd93d3",
+  "who": "regular",
+  "text": "Axe oil on the chest. My chest now smells excellent."
+ },
+ {
+  "id": "regular-4448b985",
+  "who": "regular",
+  "text": "Pharmacy cough syrup, then a week of antibiotics from the GP."
+ },
+ {
+  "id": "regular-4eb05a7d",
+  "who": "regular",
+  "text": "Antacid tablets. I go through a strip every two days."
+ },
+ {
+  "id": "regular-ed7b06f6",
+  "who": "regular",
+  "text": "The axe oil, no. Sitting down, yes."
+ },
+ {
+  "id": "regular-51e0e06f",
+  "who": "regular",
+  "text": "The antibiotics did nothing. The syrup made me sleepy and still coughing."
+ },
+ {
+  "id": "regular-dcd92a87",
+  "who": "regular",
+  "text": "Antacid gives me one good hour. Then it clocks back in."
+ },
+ {
+  "id": "regular-6731a34e",
+  "who": "regular",
+  "text": "Amlodipine 5 mg every morning for blood pressure, four years. No side effects. No herbs."
+ },
+ {
+  "id": "regular-39824ef7",
+  "who": "regular",
+  "text": "Metformin 500 mg twice a day for diabetes, when I remember. It upset my tummy at first."
+ },
+ {
+  "id": "regular-10435a54",
+  "who": "regular",
+  "text": "Preventer inhaler twice a day. And naproxen from the pharmacy, most days, for my back."
+ },
+ {
+  "id": "regular-7288e39c",
+  "who": "regular",
+  "text": "Another pressure pill, enalapril. It gave me a cough, so they changed it."
+ },
+ {
+  "id": "regular-1f822144",
+  "who": "regular",
+  "text": "No. This is my first time collecting medicine as a hobby."
+ },
+ {
+  "id": "regular-7310f6b0",
+  "who": "regular",
+  "text": "Omeprazole for two weeks, two years ago. It worked. Then I forgot about it."
+ },
+ {
+  "id": "regular-d3345a78",
+  "who": "regular",
+  "text": "Penicillin. When I was 20. Rash everywhere, face swollen, straight to A&E."
+ },
+ {
+  "id": "regular-da3c430f",
+  "who": "regular",
+  "text": "None at all. I am allergic to paperwork only."
+ },
+ {
+  "id": "regular-d60d889a",
+  "who": "regular",
+  "text": "Augmentin gave me loose stools. Just that. Finished the course on the toilet."
+ },
+ {
+  "id": "regular-33a44662",
+  "who": "regular",
+  "text": "High blood pressure. Appendix out at 19. That is the whole album."
+ },
+ {
+  "id": "regular-a8c3cad8",
+  "who": "regular",
+  "text": "Diabetes, five years. No operations. I do not like needles, so good choice of illness."
+ },
+ {
+  "id": "regular-c9d0a234",
+  "who": "regular",
+  "text": "Asthma since I was small. No operations. One night in hospital when I was nine."
+ },
+ {
+  "id": "regular-d7bea665",
+  "who": "regular",
+  "text": "Polyclinic health screening, four years ago. One tablet every morning."
+ },
+ {
+  "id": "regular-3e833aac",
+  "who": "regular",
+  "text": "Blood test at a work medical. Metformin, and they told me to cut the teh tarik."
+ },
+ {
+  "id": "regular-61a30176",
+  "who": "regular",
+  "text": "Childhood wheeze. The clinic diagnosed it. Preventer inhaler, morning and night."
+ },
+ {
+  "id": "regular-06b3178f",
+  "who": "regular",
+  "text": "I check at home. Always about 126 over 78. Eyes and kidneys tested fine. No side effects."
+ },
+ {
+  "id": "regular-2abad4db",
+  "who": "regular",
+  "text": "Last sugar test, HbA1c 9.8. I skip doses. Feet a bit numb. Eyes? Never checked."
+ },
+ {
+  "id": "regular-9f42fcd0",
+  "who": "regular",
+  "text": "Blue inhaler maybe twice a year. No attacks since school. No side effects."
+ },
+ {
+  "id": "regular-68ab94e4",
+  "who": "regular",
+  "text": "Flu jab every year. The nurse gives me a sweet. I am 58 and I take the sweet."
+ },
+ {
+  "id": "regular-0b641aad",
+  "who": "regular",
+  "text": "Childhood ones, yes. Flu, no. Always next month."
+ },
+ {
+  "id": "regular-07dc19e1",
+  "who": "regular",
+  "text": "All done. Food handlers have to take typhoid also."
+ },
+ {
+  "id": "regular-eb050f1a",
+  "who": "regular",
+  "text": "Doctor, I think you have the wrong form."
+ },
+ {
+  "id": "regular-e643dbe8",
+  "who": "regular",
+  "text": "That one you must ask my wife."
+ },
+ {
+  "id": "regular-11b1b809",
+  "who": "regular",
+  "text": "Not my department, doctor."
+ },
+ {
+  "id": "regular-371d9958",
+  "who": "regular",
+  "text": "Taxi driver, 26 years. I know every toilet in Singapore."
+ },
+ {
+  "id": "regular-1bc0ee20",
+  "who": "regular",
+  "text": "Site supervisor. Dusty, noisy, and everyone needs me at once."
+ },
+ {
+  "id": "regular-d7ab95c0",
+  "who": "regular",
+  "text": "Chef at a hotel. Twelve hours standing. Very glamorous."
+ },
+ {
+  "id": "regular-41959e0a",
+  "who": "regular",
+  "text": "Char kway teow, mostly. Exercise is walking to the char kway teow."
+ },
+ {
+  "id": "regular-b9d7c96a",
+  "who": "regular",
+  "text": "Rice, curry, teh tarik. I used to play cricket. Now I watch cricket."
+ },
+ {
+  "id": "regular-a61a9cb5",
+  "who": "regular",
+  "text": "I eat standing up, at 4 pm and midnight. Exercise is carrying stock pots."
+ },
+ {
+  "id": "regular-583d00ad",
+  "who": "regular",
+  "text": "Smoke: 20 sticks a day for 30 years. One beer on Sunday. Drugs, no."
+ },
+ {
+  "id": "regular-9c3be0f8",
+  "who": "regular",
+  "text": "Smoke: 10 sticks a day for 20 years. No alcohol. Drugs, never."
+ },
+ {
+  "id": "regular-82dba115",
+  "who": "regular",
+  "text": "Never smoked. No alcohol. My only drug is sambal."
+ },
+ {
+  "id": "regular-12fef184",
+  "who": "regular",
+  "text": "Four-room flat with my wife and son. If I do not drive, there is no income."
+ },
+ {
+  "id": "regular-ed4ee57d",
+  "who": "regular",
+  "text": "Seven of us in a three-room flat, my uncle also. We manage. We queue for the toilet."
+ },
+ {
+  "id": "regular-4efeefd3",
+  "who": "regular",
+  "text": "Rent a room near work. My sister helps if I am stuck. Money is okay."
+ },
+ {
+  "id": "regular-014337eb",
+  "who": "regular",
+  "text": "I keep songbirds. No travel. The birds would never forgive me."
+ },
+ {
+  "id": "regular-1b1748c7",
+  "who": "regular",
+  "text": "No pets. Went to Chennai in March for three weeks, for a wedding."
+ },
+ {
+  "id": "regular-d32bc664",
+  "who": "regular",
+  "text": "One cat, called Bawang. Batam for a weekend, two months ago."
+ },
+ {
+  "id": "regular-cdf59040",
+  "who": "regular",
+  "text": "Just me and my wife, 30 years. And no, I do not take the blue pill."
+ },
+ {
+  "id": "regular-4e8d63db",
+  "who": "regular",
+  "text": "Married, one partner. I had an HIV test for insurance. Negative."
+ },
+ {
+  "id": "regular-1bcc10db",
+  "who": "regular",
+  "text": "No partner now. Work is a jealous one."
+ },
+ {
+  "id": "regular-5c02a6d6",
+  "who": "regular",
+  "text": "I am Buddhist. I accept blood, medicine and most advice."
+ },
+ {
+  "id": "regular-931dce62",
+  "who": "regular",
+  "text": "Hindu. I would like to finish my prayers before any procedure, please."
+ },
+ {
+  "id": "regular-3dae47ca",
+  "who": "regular",
+  "text": "Muslim. Is the capsule gelatine halal? And I would like to fast next Ramadan."
+ },
+ {
+  "id": "regular-81e5dc07",
+  "who": "regular",
+  "text": "Married 30 years, one son, one grandson. The grandson is the boss."
+ },
+ {
+  "id": "regular-cbca1b30",
+  "who": "regular",
+  "text": "Married, three children. The youngest is four, always on my lap."
+ },
+ {
+  "id": "regular-4649a24f",
+  "who": "regular",
+  "text": "Single. My mother mentions it weekly."
+ },
+ {
+  "id": "regular-15b92b4e",
+  "who": "regular",
+  "text": "My father had a heart attack at 52. He did not make it to hospital."
+ },
+ {
+  "id": "regular-6791b118",
+  "who": "regular",
+  "text": "My uncle who lives with us finished TB treatment last year."
+ },
+ {
+  "id": "regular-5c6cc837",
+  "who": "regular",
+  "text": "My grandmother had cataracts. She said I looked handsome until the day they fixed them."
+ },
+ {
+  "id": "regular-58272196",
+  "who": "regular",
+  "text": "Head okay, waterworks okay, bowels like clockwork. Knees complain, but they always do."
+ },
+ {
+  "id": "regular-c8bbf84d",
+  "who": "regular",
+  "text": "Tired, thirsty, up at night to pass urine. Nothing else."
+ },
+ {
+  "id": "regular-4a6eed98",
+  "who": "regular",
+  "text": "All okay. My back hurts, but you know about my back."
+ },
+ {
+  "id": "regular-a0855b51",
+  "who": "regular",
+  "text": "A bit worried, but I still sing in the taxi. I manage everything myself."
+ },
+ {
+  "id": "regular-09ccdede",
+  "who": "regular",
+  "text": "Low, some days. I still enjoy my kids. I can do everything, only slower."
+ },
+ {
+  "id": "regular-a77a5fd8",
+  "who": "regular",
+  "text": "Mood is fine once I have eaten. Same as everyone."
+ },
+ {
+  "id": "regular-195d69ea",
+  "who": "regular",
+  "text": "My father, doctor. One minute he was talking, next minute gone. I am older than he was."
+ },
+ {
+  "id": "regular-5eac7b0e",
+  "who": "regular",
+  "text": "My youngest sleeps next to me. What if I give it to her?"
+ },
+ {
+  "id": "regular-4621b2d1",
+  "who": "regular",
+  "text": "My friend had the same pain. By the time they scoped him it had spread everywhere."
+ },
+ {
+  "id": "regular-7e8d80ba",
+  "who": "regular",
+  "text": "Check my heart properly. And tell me if I can still drive."
+ },
+ {
+  "id": "regular-b69d5679",
+  "who": "regular",
+  "text": "Tell me what it is, and whether my kids need a test."
+ },
+ {
+  "id": "regular-a054eae1",
+  "who": "regular",
+  "text": "A scope, if I need one. And something so I can sleep past 2 am."
+ },
+ {
+  "id": "regular-26d22914",
+  "who": "regular",
+  "text": "Yes. An ECG and a proper plan. I feel lighter already. Not my wallet, but me."
+ },
+ {
+  "id": "regular-32a22e77",
+  "who": "regular",
+  "text": "So we test me, then test the family. Okay. That I can tell my wife."
+ },
+ {
+  "id": "regular-4c19f88d",
+  "who": "regular",
+  "text": "So probably an ulcer, but you will make sure. Thank you for not laughing."
+ },
+ {
+  "id": "regular-0c1f2652",
+  "who": "regular",
+  "text": "Er… if you say so, doctor."
+ },
+ {
+  "id": "regular-3d9c5f6e",
+  "who": "regular",
+  "text": "I was scared, lah."
+ },
+ {
+  "id": "regular-239ff0b2",
+  "who": "regular",
+  "text": "Is this a trick question?"
+ },
+ {
+  "id": "regular-45e42632",
+  "who": "regular",
+  "text": "Wah. Even my mother has stopped asking."
+ },
+ {
+  "id": "regular-721ae24a",
+  "who": "regular",
+  "text": "No thank you, I sing alone."
+ },
+ {
+  "id": "regular-0c794f97",
+  "who": "regular",
+  "text": "Finally, a serious question. But maybe after?"
+ },
+ {
+  "id": "regular-6cd6c2b0",
+  "who": "regular",
+  "text": "Maybe. A little. Do not be angry."
+ },
+ {
+  "id": "regular-8950ea67",
+  "who": "regular",
+  "text": "Can, can. Sit down first. You look more tired than me."
+ },
+ {
+  "id": "regular-4db2c54d",
+  "who": "regular",
+  "text": "Yes. I talk slowly now, but I still talk a lot."
+ },
+ {
+  "id": "regular-ec3e5c13",
+  "who": "regular",
+  "text": "Please do. It beats daytime television."
+ },
+ {
+  "id": "regular-5805554b",
+  "who": "regular",
+  "text": "Shirt, no problem. Trousers, my wife helps me from the knee down."
+ },
+ {
+  "id": "regular-aed0d358",
+  "who": "regular",
+  "text": "My good arm goes in by itself. The other sleeve, and the buttons, my daughter does."
+ },
+ {
+  "id": "regular-d3117287",
+  "who": "regular",
+  "text": "Of course. Shirt ironed also. Standards, you know."
+ },
+ {
+  "id": "regular-b238b230",
+  "who": "regular",
+  "text": "Put the food down and step back, please. Nobody helps me eat."
+ },
+ {
+  "id": "regular-0ab0a879",
+  "who": "regular",
+  "text": "I use a spoon with my left hand. The meat, somebody must cut for me."
+ },
+ {
+  "id": "regular-90709cdd",
+  "who": "regular",
+  "text": "Fork, spoon, fingers, banana leaf. Fully qualified."
+ },
+ {
+  "id": "regular-ea5b2c62",
+  "who": "regular",
+  "text": "I have the frame, but my wife must hold me also. Otherwise I go like bowling pin."
+ },
+ {
+  "id": "regular-f7287f2d",
+  "who": "regular",
+  "text": "I do not walk since the stroke. The wheelchair and I are very close."
+ },
+ {
+  "id": "regular-75aff45b",
+  "who": "regular",
+  "text": "Quad stick, all by myself. To the market and back, faster than the bus."
+ },
+ {
+  "id": "regular-95b5d90f",
+  "who": "regular",
+  "text": "I count one, two, three, then somebody must pull. Counting alone does not work."
+ },
+ {
+  "id": "regular-48845a0c",
+  "who": "regular",
+  "text": "Two people lift me. They say I am light. They are being kind."
+ },
+ {
+  "id": "regular-33afb221",
+  "who": "regular",
+  "text": "Up and down by myself. My knees make a sound, but nobody is needed."
+ },
+ {
+  "id": "regular-06c25055",
+  "who": "regular",
+  "text": "My wife walks me there and helps with the trousers. The rest is private."
+ },
+ {
+  "id": "regular-9fe7b4a0",
+  "who": "regular",
+  "text": "I use diapers now. The helper changes me. She sings while doing it, so okay."
+ },
+ {
+  "id": "regular-1d513d98",
+  "who": "regular",
+  "text": "On my own. With a newspaper. Do not rush me."
+ },
+ {
+  "id": "regular-543da97c",
+  "who": "regular",
+  "text": "Someone must help me step into the shower, then wash my legs and feet."
+ },
+ {
+  "id": "regular-40407997",
+  "who": "regular",
+  "text": "They bathe me on the trolley. Everything. I close my eyes and think of Sentosa."
+ },
+ {
+  "id": "regular-8f15af65",
+  "who": "regular",
+  "text": "All myself, only my back I cannot reach. My son scrubs it like a car."
+ },
+ {
+  "id": "regular-b2e654e0",
+  "who": "regular",
+  "text": "No problem. Water, rice, peanuts, my pride. All go down."
+ },
+ {
+  "id": "regular-331f4be4",
+  "who": "regular",
+  "text": "Water makes me cough every time. So I take small sips and hope."
+ },
+ {
+  "id": "regular-10fc8916",
+  "who": "regular",
+  "text": "Smooth. No coughing, no choking, not even with fish bone soup."
+ },
+ {
+  "id": "regular-00739a8c",
+  "who": "regular",
+  "text": "Yes. Have you eaten? You ask me, now I ask you."
+ },
+ {
+  "id": "regular-214f2b8b",
+  "who": "regular",
+  "text": "No questions. You were patient with me. Thank you."
+ },
+ {
+  "id": "regular-0920e60b",
+  "who": "regular",
+  "text": "Only one: did I pass?"
+ },
+ {
+  "id": "regular-53392a70",
+  "who": "regular",
+  "text": "I supervise. From here."
+ },
+ {
+  "id": "regular-f602795d",
+  "who": "regular",
+  "text": "Whoever opens the letter first."
+ },
+ {
+  "id": "regular-e1982a37",
+  "who": "regular",
+  "text": "Scammers call me more than my children."
+ },
+ {
+  "id": "regular-001049d8",
+  "who": "regular",
+  "text": "Why, are you hungry?"
+ },
+ {
+  "id": "regular-9fa73af8",
+  "who": "regular",
+  "text": "Is something going to launch?"
+ },
+ {
+  "id": "regular-85842425",
+  "who": "regular",
+  "text": "You wait until you are my age."
+ },
+ {
+  "id": "regular-785b8248",
+  "who": "regular",
+  "text": "Okay. But my daughter will say I am exaggerating."
+ },
+ {
+  "id": "regular-db37a798",
+  "who": "regular",
+  "text": "Go ahead. I have a bus to catch at four, but for you I have time."
+ },
+ {
+  "id": "regular-b6245b68",
+  "who": "regular",
+  "text": "Hello, hello. Have we met? Never mind, we have now."
+ },
+ {
+  "id": "regular-31188db8",
+  "who": "regular",
+  "text": "I choose the fish. My daughter comes along, in case I also choose the whole shop."
+ },
+ {
+  "id": "regular-0e30ef1c",
+  "who": "regular",
+  "text": "Yes, alone. Wet market at 6 am. If you go at 8, only sad vegetables are left."
+ },
+ {
+  "id": "regular-fb4e5947",
+  "who": "regular",
+  "text": "No more. The helper buys everything. I only eat the evidence."
+ },
+ {
+  "id": "regular-8b1e8901",
+  "who": "regular",
+  "text": "I mop the whole flat every Sunday. With oldies on the radio. It is a performance."
+ },
+ {
+  "id": "regular-e4c84093",
+  "who": "regular",
+  "text": "I wipe tables and fold clothes. Mopping, my son comes over to do. My back has resigned."
+ },
+ {
+  "id": "regular-9d490b3b",
+  "who": "regular",
+  "text": "I cannot do any now. I lift my feet when they sweep. That is teamwork."
+ },
+ {
+  "id": "regular-01317dd1",
+  "who": "regular",
+  "text": "Kopi money, I handle. The bills and the bank, my daughter does."
+ },
+ {
+  "id": "regular-8f6e492b",
+  "who": "regular",
+  "text": "All myself. GIRO, CPF, everything. I once argued with the bank over 12 cents. I won."
+ },
+ {
+  "id": "regular-7eb89622",
+  "who": "regular",
+  "text": "My children keep the money now. I was giving it all to the pigeon man."
+ },
+ {
+  "id": "regular-1c08f7dc",
+  "who": "regular",
+  "text": "Toast, Milo, half-boiled egg. For a real dinner, my daughter cooks."
+ },
+ {
+  "id": "regular-9961efac",
+  "who": "regular",
+  "text": "I plan it, I cook it, the family comes on Sunday. My rendang takes four hours. Nobody complains twice."
+ },
+ {
+  "id": "regular-41852914",
+  "who": "regular",
+  "text": "No, I cannot cook now. The stove and I are not allowed to be alone together."
+ },
+ {
+  "id": "regular-f372d276",
+  "who": "regular",
+  "text": "My daughter fills the box with the days on it. Then she calls to check. Then calls again."
+ },
+ {
+  "id": "regular-604fcc75",
+  "who": "regular",
+  "text": "I pack my own box on Sundays. Right pill, right time. I set an alarm. It is a rooster."
+ },
+ {
+  "id": "regular-ab10effd",
+  "who": "regular",
+  "text": "I cannot manage them at all. The helper puts them in my mouth and waits for me to swallow."
+ },
+ {
+  "id": "regular-4103e7e4",
+  "who": "regular",
+  "text": "Of course. I look up the number, I call, I forward good morning flowers to everyone."
+ },
+ {
+  "id": "regular-a271a7eb",
+  "who": "regular",
+  "text": "Yes. I video call my brother in Malacca. We mostly show each other our ceilings."
+ },
+ {
+  "id": "regular-2bdb33be",
+  "who": "regular",
+  "text": "When it rings I can answer. To call out, someone must find the number and press for me."
+ },
+ {
+  "id": "regular-05ba7a1d",
+  "who": "regular",
+  "text": "Bus is okay if my daughter sits next to me. Alone, I once ended up in Tuas."
+ },
+ {
+  "id": "regular-31d851f2",
+  "who": "regular",
+  "text": "Bus and MRT, by myself. I know which carriage door is nearest the escalator."
+ },
+ {
+  "id": "regular-698d1a45",
+  "who": "regular",
+  "text": "I go by taxi with the helper beside me. She talks to the driver. I look at trees."
+ },
+ {
+  "id": "regular-d22a30c9",
+  "who": "regular",
+  "text": "Tell my daughter I did well. Put it in writing."
+ },
+ {
+  "id": "regular-fb862dff",
+  "who": "regular",
+  "text": "No. But come and try the rendang."
+ },
+ {
+  "id": "regular-94a60317",
+  "who": "regular",
+  "text": "Thank you for visiting. Have we met?"
+ },
+ {
+  "id": "regular-0ce68a04",
+  "who": "regular",
+  "text": "This shirt? All my own work."
+ },
+ {
+  "id": "regular-b97ff437",
+  "who": "regular",
+  "text": "Yes. Next question, please."
+ },
+ {
+  "id": "regular-7d8482c3",
+  "who": "regular",
+  "text": "Only bad news."
+ },
+ {
+  "id": "regular-12e3cda9",
+  "who": "regular",
+  "text": "Yes, and I do not take requests."
+ },
+ {
+  "id": "regular-26a9bf79",
+  "who": "regular",
+  "text": "Why, are you moving house?"
+ },
+ {
+  "id": "regular-bc7ac0a6",
+  "who": "regular",
+  "text": "I have shoes older than you."
+ },
+ {
+  "id": "regular-4372fee8",
+  "who": "regular",
+  "text": "Can. If I get them all right, is there a prize?"
+ },
+ {
+  "id": "regular-3a5e2a02",
+  "who": "regular",
+  "text": "I taught for forty years. How strange to be on this side of the test."
+ },
+ {
+  "id": "regular-7a811d40",
+  "who": "regular",
+  "text": "Ask, ask. I like visitors."
+ },
+ {
+  "id": "regular-e10aa592",
+  "who": "regular",
+  "text": "2026. The calendar from the clan association is right there at home."
+ },
+ {
+  "id": "regular-c3d7816f",
+  "who": "regular",
+  "text": "2015, I believe. Yes. I am quite sure."
+ },
+ {
+  "id": "regular-6f044839",
+  "who": "regular",
+  "text": "Nineteen… nineteen eighty-something. Good year, good durians."
+ },
+ {
+  "id": "regular-f8035de5",
+  "who": "regular",
+  "text": "Feels like five. Before dinner, right?"
+ },
+ {
+  "id": "regular-37cd62c6",
+  "who": "regular",
+  "text": "Just after eight. They have cleared the dinner trays."
+ },
+ {
+  "id": "regular-4c1db345",
+  "who": "regular",
+  "text": "Morning. I am waiting for my breakfast."
+ },
+ {
+  "id": "regular-f76f0115",
+  "who": "regular",
+  "text": "Seventy-eight. But my hair says sixty."
+ },
+ {
+  "id": "regular-52a82a20",
+  "who": "regular",
+  "text": "Eighty-one. I have stopped rounding down."
+ },
+ {
+  "id": "regular-12cbc9a7",
+  "who": "regular",
+  "text": "Eighty-four. The number I remember. The birthday cake also."
+ },
+ {
+  "id": "regular-44efb77e",
+  "who": "regular",
+  "text": "Third of March… or fourth of April. My mother said it was raining."
+ },
+ {
+  "id": "regular-3aa7f9bc",
+  "who": "regular",
+  "text": "Twelfth of June, 1945. A Gemini, regrettably."
+ },
+ {
+  "id": "regular-656145c4",
+  "who": "regular",
+  "text": "Durian season. My father was very happy, two good things."
+ },
+ {
+  "id": "regular-e8fff5d0",
+  "who": "regular",
+  "text": "Block 9, Jalan Cempedak, number 04-12. Lift lobby C."
+ },
+ {
+  "id": "regular-d5465e13",
+  "who": "regular",
+  "text": "27 Lorong Rambai. The house with the bougainvillea."
+ },
+ {
+  "id": "regular-db3013fd",
+  "who": "regular",
+  "text": "Block 31, Jalan Kuini, number 02-08. Same flat, fifty years."
+ },
+ {
+  "id": "regular-ec36b186",
+  "who": "regular",
+  "text": "37 Bukit Timah Road. Okay. Locked in."
+ },
+ {
+  "id": "regular-1d1150ff",
+  "who": "regular",
+  "text": "37 Bukit Timah Road. Posh. Who lives there?"
+ },
+ {
+  "id": "regular-f6af2797",
+  "who": "regular",
+  "text": "37 Bukit Timah Road. I will put it here, next to the durians."
+ },
+ {
+  "id": "regular-8bbaa3fd",
+  "who": "regular",
+  "text": "Hospital, lah. Nobody else has curtains this colour."
+ },
+ {
+  "id": "regular-c74e0a00",
+  "who": "regular",
+  "text": "In a hospital ward. The food gave it away."
+ },
+ {
+  "id": "regular-2d852f6e",
+  "who": "regular",
+  "text": "Hospital. The nurse told me. Then I told her."
+ },
+ {
+  "id": "regular-ca6651b6",
+  "who": "regular",
+  "text": "This one doctor, with the bag. That one nurse, with the needle. I respect the needle."
+ },
+ {
+  "id": "regular-433e333a",
+  "who": "regular",
+  "text": "A doctor and a nurse. Drawn by neither."
+ },
+ {
+  "id": "regular-35379e1e",
+  "who": "regular",
+  "text": "Doctor. And nurse. The nurse looks fierce, like mine."
+ },
+ {
+  "id": "regular-b0e273cd",
+  "who": "regular",
+  "text": "20, 19, 18, 17… …3, 2, 1. Blast off."
+ },
+ {
+  "id": "regular-a618aac5",
+  "who": "regular",
+  "text": "20, 19, 18, 17… …2, 1. Full marks, I trust."
+ },
+ {
+  "id": "regular-010cd2de",
+  "who": "regular",
+  "text": "20, 19, 18… 19, 20, 21. Eh. I am going up again."
+ },
+ {
+  "id": "regular-6065b075",
+  "who": "regular",
+  "text": "Bukit… Bukit something. So many bukits in Singapore."
+ },
+ {
+  "id": "regular-7e671f61",
+  "who": "regular",
+  "text": "37… Bukit Batok Avenue. No?"
+ },
+ {
+  "id": "regular-2b2a28a8",
+  "who": "regular",
+  "text": "You gave me an address? Are we going out?"
+ },
+ {
+  "id": "regular-d5de548a",
+  "who": "regular",
+  "text": "No prize? Next time I bring my own."
+ },
+ {
+  "id": "regular-ba468e30",
+  "who": "regular",
+  "text": "You were very clear. I would have given you an A."
+ },
+ {
+  "id": "regular-8d0b0e37",
+  "who": "regular",
+  "text": "Thank you for coming. Come again. Bring durian."
+ },
+ {
+  "id": "regular-ed93f851",
+  "who": "regular",
+  "text": "Why? Is it going the wrong way?"
+ },
+ {
+  "id": "regular-b6b83fad",
+  "who": "regular",
+  "text": "You buy, I count the change."
+ },
+ {
+  "id": "regular-406286e7",
+  "who": "regular",
+  "text": "There is one on the wall, you know."
+ },
+ {
+  "id": "regular-93d75d58",
+  "who": "regular",
+  "text": "Is that a memory question or a complaint?"
+ },
+ {
+  "id": "regular-6f0bb113",
+  "who": "regular",
+  "text": "Oh! Is this charades?"
+ },
+ {
+  "id": "regular-3ac3c9cf",
+  "who": "regular",
+  "text": "I will not forget you said that."
  }
 ]

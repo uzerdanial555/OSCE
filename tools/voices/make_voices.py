@@ -5,10 +5,11 @@
   2. python3 tools/voices/make_voices.py --sample     one line per voice, to check you like them
      python3 tools/voices/make_voices.py              everything; stop any time, it carries on where it left off
      python3 tools/voices/make_voices.py --only vivian --redo    record one voice again
+     python3 tools/voices/make_voices.py --work 3 --rest 4    record 3 minutes, cool 4, repeat
 
 Uses Phosphene's ready-made voices only. Nobody's real voice is copied.
 """
-import argparse, glob, json, os, pathlib, subprocess, sys, tempfile, urllib.error, urllib.request
+import argparse, glob, json, os, pathlib, subprocess, sys, tempfile, time, urllib.error, urllib.request
 
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE.parent.parent / "public" / "voices"
@@ -16,10 +17,11 @@ VOICES = {  # who: (preset, how to say it, speed)
     "vivian": ("serena", "A glamorous, self-assured woman in her forties. Low, velvety and teasing, smiling as she flirts, in no hurry.", 0.95),
     "marcus": ("aiden", "A confident, good-looking man in his thirties. Deep, smooth and playful, flirting with a grin.", 0.97),
     "mochi": ("ono_anna", "A tiny, adorable, mischievous cat character. Bright, cute and a little purry.", 1.05),
+    "student": ("vivian", "Speak with a Singaporean English accent, syllable-timed and clipped. A polite, friendly young medical student.", 1.0),
     "regular": ("eric", "A friendly patient in a hospital bed. Warm, dry sense of humour, gently cheeky.", 1.0),
-    "checks": ("uncle_fu", "A wise, kind senior professor. Calm, deep and encouraging.", 0.97),
-    "stripes": ("dylan", "A cheerful young professor cheering on a student. Bright, warm and energetic.", 1.05),
-    "redtie": ("ryan", "A stern professor who is secretly proud. Dry, measured, with a hint of a smile.", 0.97),
+    "checks": ("uncle_fu", "Speak English with a heavy Turkish, Middle Eastern accent, rolled R sounds and hard consonants. A warm older professor, encouraging.", 0.97),
+    "stripes": ("ryan", "Speak English with a mild British accent. A calm, warm, encouraging professor.", 1.0),
+    "redtie": ("aiden", "Speak English with a strong Indian accent, like a professor from India. Dry and measured, secretly proud, encouraging.", 0.98),
 }
 
 def call(url, body=None, timeout=900):
@@ -56,6 +58,8 @@ def main():
     ap.add_argument("--only", choices=VOICES, action="append")
     ap.add_argument("--sample", action="store_true", help="one line per voice")
     ap.add_argument("--redo", action="store_true", help="record again even if the file exists")
+    ap.add_argument("--work", type=float, default=0, help="minutes of recording before a rest (0 = never rest)")
+    ap.add_argument("--rest", type=float, default=5, help="minutes to let the Mac cool")
     a = ap.parse_args()
     lines = [l for l in json.loads((HERE / "lines.json").read_text()) if not a.only or l["who"] in a.only]
     if a.sample:
@@ -65,7 +69,13 @@ def main():
     base = studio()
     print(f"{len(todo)} lines to record, {len(lines) - len(todo)} already done.")
     try:
+        began = time.monotonic()
         for n, l in enumerate(todo, 1):
+            if a.work and time.monotonic() - began >= a.work * 60:
+                index()
+                print(f"Cooling for {a.rest:g} minutes.")
+                time.sleep(a.rest * 60)
+                began = time.monotonic()
             voice, how, speed = VOICES[l["who"]]
             try:
                 r = call(base + "/speech/generate", {"text": l["text"], "voice": voice, "instruct": how, "speed": speed, "seed": 7, "title": l["id"], "wait": True})
